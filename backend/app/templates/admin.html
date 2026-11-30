@@ -8,211 +8,986 @@
 <link rel="icon" type="image/png" href="/images/cari-sehat-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <title>CariSehat — Panel Operasional</title>
 <style>
 :root{
-  --ink:#0f172a;--ink-soft:#334155;--mute:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#ffffff;
-  --brand:#0f766e;--brand-2:#115e59;--brand-deep:#0b4a45;--brand-deeper:#083935;
-  --brand-soft:#ccfbf1;--brand-mist:#f0fdfa;--accent:#0d9488;
-  --ok:#059669;--warn:#d97706;--bad:#e11d48
+  --bg:#f6f8f8;
+  --card:#ffffff;
+  --surface-sub:#f1f5f5;
+  --ink:#0f172a;
+  --ink-soft:#334155;
+  --mute:#64748b;
+  --line:rgba(15,23,42,.08);
+  --line-strong:rgba(15,23,42,.15);
+
+  --side-bg:#121a1a;
+  --side-hover:rgba(255,255,255,.06);
+  --side-active:#1b2626;
+  --side-line:rgba(255,255,255,.08);
+  --side-ink:#e2e8f0;
+  --side-mute:#94a3b8;
+
+  --brand:#0f766e;
+  --brand-2:#115e59;
+  --brand-bright:#2dd4bf;
+  --brand-tint:rgba(15,118,110,.07);
+  --brand-line:rgba(15,118,110,.22);
+
+  --ok:#047857;
+  --ok-bg:rgba(4,120,87,.09);
+  --warn:#b45309;
+  --warn-bg:rgba(180,83,9,.10);
+  --bad:#be123c;
+  --bad-bg:rgba(190,18,60,.09);
+
+  --r-sm:6px;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+
+  --font-sans:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
+
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:400 14px/1.5 var(--font-sans);
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
 button,input,select,textarea{font:inherit}
 .hidden{display:none!important}
-
-/* Login */
-#login{min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:linear-gradient(160deg,#f0fdfa 0%,#e6f4f1 55%,#f8fafc 100%)}
-.login-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem;width:100%;max-width:410px;box-shadow:0 18px 40px rgba(15,118,110,.09)}
-.brand-pill{display:inline-flex;align-items:center;gap:.5rem;font-size:12px;font-weight:700;color:var(--brand-2);background:var(--brand-mist);border:1px solid #99f6e4;padding:.3rem .75rem;border-radius:99px;margin-bottom:.85rem}
-.brand-pill img{width:18px;height:18px;border-radius:5px;object-fit:contain}
-.login-card h1{margin:0 0 .3rem;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink)}
-.login-card p{margin:0 0 1.25rem;color:var(--mute);font-size:13px}
-.pw-wrap{position:relative}
-.pw-wrap input{padding-right:2.6rem}
-.pw-wrap input::-ms-reveal,.pw-wrap input::-ms-clear{display:none}
-.pw-toggle{position:absolute;top:50%;right:.35rem;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
-.pw-toggle:hover{background:var(--brand-mist);color:var(--brand)}
-.pw-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,118,110,.2);color:var(--brand)}
-label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:.75rem 0 .25rem}
-input,select,textarea{width:100%;padding:.56rem .78rem;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
-.locked-input{background:#f1f5f9!important;color:#475569!important;border-color:#cbd5e1!important;cursor:not-allowed!important}
-.field-hint{display:block;font-size:11px;color:var(--mute);margin-top:.22rem}
-.lock-tag{display:inline-flex;align-items:center;gap:.25rem;font-size:10.5px;font-weight:700;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;padding:.05rem .45rem;border-radius:99px;margin-left:.35rem;vertical-align:middle}
-
-/* Buttons */
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.48rem .88rem;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-soft);transition:background .15s,border-color .15s,color .15s}
-.btn:hover{background:#f8fafc;border-color:#cbd5e1;color:var(--ink)}
-.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
-.btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
-.btn.danger{color:var(--bad);border-color:#fecdd3;background:#fff}
-.btn.danger:hover{background:#fff1f2;border-color:#fda4af;color:#be123c}
-.btn.sm{padding:.28rem .62rem;font-size:12px;border-radius:8px}
-.btn:disabled{opacity:.5;cursor:default}
-
-/* Layout */
-#app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
-aside{background:linear-gradient(180deg,var(--brand-deep) 0%,var(--brand-deeper) 100%);color:#ccfbf1;padding:1.15rem .85rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.aside-brand{display:flex;align-items:center;gap:.65rem;padding:.2rem .45rem 1rem;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:.85rem}
-.aside-logo{width:36px;height:36px;border-radius:11px;background:#fff;border:1px solid rgba(204,251,241,.4);display:grid;place-items:center;overflow:hidden;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.12);flex-shrink:0}
-.aside-logo img{width:100%;height:100%;object-fit:contain}
-aside h2{color:#fff;margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
-aside h2 span{color:#5eead4}
-aside .sub{display:block;font-size:11px;color:#99f6e4;font-weight:500;opacity:.9}
-aside nav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:.24rem}
-aside nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ccfbf1;padding:.6rem .85rem;border-radius:11px;cursor:pointer;font-weight:600;font-size:13px;transition:background .15s,color .15s}
-aside nav button:hover{background:rgba(255,255,255,.1);color:#fff}
-aside nav button.on{background:#fff;color:var(--brand);box-shadow:0 3px 10px rgba(0,0,0,.14);font-weight:700}
-.who{border-top:1px solid rgba(255,255,255,.12);padding:.85rem .45rem 0;font-size:12px}
-.who b{color:#fff;display:block;font-weight:700}
-.who .who-sub{color:#99f6e4;opacity:.85}
-.who-actions{display:flex;align-items:center;justify-content:space-between;margin-top:.65rem;gap:.5rem}
-.who-actions .btn.sm{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
-.who-actions .btn.sm:hover{background:#fff;color:var(--brand-2)}
-.portal-link{color:#99f6e4;text-decoration:none;font-weight:600;font-size:12px}
-.portal-link:hover{color:#fff;text-decoration:underline}
-main{padding:1.65rem 1.9rem;min-width:0}
-.head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.15rem}
-.head h1{margin:0;font-size:1.38rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-
-/* Cards & Panels */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.85rem;margin-bottom:1.1rem}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.15rem;box-shadow:0 2px 10px rgba(15,118,110,.04)}
-.stat span{display:block;color:var(--mute);font-size:12px;font-weight:600}
-.stat b{display:block;margin-top:.25rem;font-size:1.65rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.25rem;margin-bottom:1rem;box-shadow:0 2px 10px rgba(15,118,110,.04)}
-.panel h3{margin:0 0 .8rem;font-size:.98rem;font-weight:700;color:var(--ink)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem}
-.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}
-.filters>*{width:auto;min-width:170px}
-
-/* Tabs */
-.tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.95rem;border-bottom:1px solid var(--line);padding-bottom:.65rem}
-.tab-btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.48rem .95rem;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
-.tab-btn:hover{border-color:var(--brand);color:var(--brand-2);background:var(--brand-mist)}
-.tab-btn.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.22)}
-.tab-count{display:inline-block;padding:.05rem .45rem;border-radius:99px;font-size:11px;font-weight:700;background:rgba(15,23,42,.08);color:inherit}
-.tab-btn.on .tab-count{background:rgba(255,255,255,.22);color:#fff}
-
-/* Table */
-.tablewrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(15,118,110,.04)}
-table{border-collapse:collapse;width:100%}
-th,td{padding:.68rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f8fafc;font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-tr:hover td{background:#f0fdfa55}
-td.act{white-space:nowrap}
-
-/* Badges & Pills */
-.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .58rem;border-radius:99px;font-size:11px;font-weight:700;background:#e2e8f0;color:#334155}
-.b-menunggu{background:#fef3c7;color:#92400e}
-.b-dikonfirmasi,.b-selesai,.b-ok{background:#d1fae5;color:#065f46}
-.b-dibatalkan,.b-off{background:#ffe4e6;color:#9f1239}
-.b-google{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
-.b-local{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
-.b-role-staff{background:#ccfbf1;color:#115e59}
-.b-role-pasien{background:#f1f5f9;color:#334155}
-.perm-pill{display:inline-block;padding:.16rem .56rem;border-radius:99px;font-size:11px;font-weight:600;background:var(--brand-mist);color:var(--brand-2);border:1px solid #99f6e4;margin:.14rem .18rem .14rem 0}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.fw-med{font-weight:500}
+.fw-semi{font-weight:600}
 .mute{color:var(--mute)}
 .small{font-size:12px}
-.bar{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:.3rem;margin-bottom:.65rem}
-.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
 
-/* Pagination Terpadu */
-.table-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(15,118,110,.04)}
-.table-card .tablewrap{border:0;border-radius:0;box-shadow:none}
-.table-card .table-empty{padding:1.25rem;color:var(--mute);font-size:13.5px}
-.pg-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.75rem 1rem;border-top:1px solid var(--line);background:#fcfefe}
-.pg-left{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-.pg-info{font-size:12.5px;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
-.pg-size{display:inline-flex;align-items:center;gap:.4rem;font-size:12.5px;color:var(--ink-soft);font-weight:600}
-.pg-size select{width:auto;padding:.26rem .55rem;font-size:12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
-.pg-nav{display:flex;align-items:center;gap:.28rem;flex-wrap:wrap}
-.pg-btn{min-width:32px;height:32px;padding:0 .62rem;border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
-.pg-btn:hover:not(:disabled):not(.active){border-color:var(--brand);color:var(--brand-2);background:var(--brand-mist)}
-.pg-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(15,118,110,.22);cursor:default}
-.pg-btn:disabled{opacity:.45;cursor:not-allowed}
-.pg-ellipsis{padding:0 .32rem;color:var(--mute);font-weight:700;font-size:12.5px;user-select:none}
-
-/* Avatar & Patient Summary */
-.user-cell{display:flex;align-items:center;gap:.65rem}
-.avatar{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.patient-banner{display:flex;align-items:center;gap:.85rem;background:var(--brand-mist);border:1px solid #99f6e4;border-radius:12px;padding:.75rem .9rem;margin:.6rem 0 .9rem}
-.patient-banner .avatar{width:44px;height:44px;border-radius:12px;font-size:15px}
-.patient-meta{font-size:12px;color:var(--ink-soft);line-height:1.45}
-.patient-meta b{color:var(--ink);font-size:13.5px}
-
-/* Modal & Toast */
-#overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:none;place-items:center;padding:1rem;z-index:50}
-#overlay.on{display:grid}
-.modal{background:#fff;border:1px solid var(--line);border-radius:18px;width:100%;max-width:540px;max-height:92vh;overflow:auto;padding:1.45rem;box-shadow:0 24px 54px rgba(15,23,42,.22)}
-.modal h3{margin:0 0 .35rem;font-size:1.12rem;font-weight:800;color:var(--ink)}
-.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
-.modal .foot{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.15rem}
-#toast{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:60}
-.t{background:var(--ink);color:#fff;padding:.68rem 1rem;border-radius:11px;max-width:360px;font-size:13px;font-weight:500;box-shadow:0 10px 24px rgba(15,23,42,.2)}
-.t.err,.t.bad{background:var(--bad)}
-.t.ok{background:var(--brand)}
-pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:.5rem;max-height:220px;overflow:auto}
-.err-msg{color:var(--bad);font-size:13px;font-weight:500;margin-top:.6rem;min-height:1.2em}
-
-@media(max-width:820px){
-  #app{grid-template-columns:1fr}
-  aside{position:static;height:auto}
-  aside nav{flex-direction:row;flex-wrap:wrap;gap:.3rem}
-  aside nav button{width:auto}
-  main{padding:1.1rem}
-  .modal .row{grid-template-columns:1fr}
+/* Unified 16px line icons */
+.ico{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
-/* Visual Diff & Grafik Tren */
-.diff-list{display:flex;flex-direction:column;gap:.35rem;margin:.35rem 0}
-.diff-item{font-size:12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;line-height:1.4}
-.diff-key{font-weight:700;color:var(--brand-2);margin-right:.35rem}
-.diff-old{background:#ffe4e6;color:#9f1239;padding:1px 5px;border-radius:4px;text-decoration:line-through}
-.diff-new{background:#d1fae5;color:#065f46;padding:1px 5px;border-radius:4px;font-weight:600}
-.trend-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:.65rem;align-items:end;height:145px;padding-top:1rem}
-.trend-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%;justify-content:flex-end}
-.trend-pair{display:flex;align-items:flex-end;gap:4px;height:96px;width:100%;justify-content:center}
-.trend-bar-b{width:12px;background:var(--brand);border-radius:4px 4px 0 0;min-height:3px;transition:height .2s}
-.trend-bar-p{width:12px;background:#2dd4bf;border-radius:4px 4px 0 0;min-height:3px;transition:height .2s}
-.trend-lbl{font-size:11px;color:var(--mute);white-space:nowrap}
+/* Top scroll progress rail */
+.scroll-rail{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  z-index:70;
+  pointer-events:none;
+}
+.scroll-rail-fill{
+  height:100%;
+  width:100%;
+  background:var(--brand);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+}
 
-.stepper{display:inline-flex;align-items:center;gap:.35rem}
-.step-btn{width:26px;height:26px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer;display:inline-grid;place-items:center;line-height:1;color:var(--ink-soft)}
-.step-btn:hover{background:var(--brand-mist);border-color:var(--brand);color:var(--brand-2)}
-.igd-normal{background:#d1fae5;color:#065f46}
-.igd-siaga{background:#fef3c7;color:#92400e}
-.igd-penuh{background:#ffe4e6;color:#9f1239}
-.alert-bar{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:.75rem 1rem;margin-bottom:1rem;font-size:13px}
+/* Login Screen with Subtle Coordinate Grid Parallax */
+#login{
+  position:relative;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:var(--bg);
+  overflow:hidden;
+}
+.login-grid-bg{
+  position:absolute;
+  inset:-32px;
+  background-image:
+    linear-gradient(to right,rgba(15,23,42,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(circle at 50% 45%,#000 28%,transparent 76%);
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 28%,transparent 76%);
+  pointer-events:none;
+  will-change:transform;
+}
+.login-card{
+  position:relative;
+  z-index:1;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-xl);
+  padding:28px;
+  width:100%;
+  max-width:400px;
+  box-shadow:0 12px 28px rgba(15,23,42,.06);
+  animation:panelEnter 320ms var(--ease) both;
+}
+.brand-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--brand-2);
+  background:var(--brand-tint);
+  border:1px solid var(--brand-line);
+  padding:4px 10px;
+  border-radius:var(--r-sm);
+  margin-bottom:16px;
+}
+.brand-tag img{width:16px;height:16px;border-radius:4px;object-fit:contain}
+.login-card h1{
+  margin:0 0 4px;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.login-card p{
+  margin:0 0 20px;
+  color:var(--mute);
+  font-size:13px;
+  line-height:1.5;
+}
+.login-foot{
+  margin:16px 0 0;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--mute);
+  line-height:1.5;
+}
+
+/* Form Controls */
+label{
+  display:block;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-soft);
+  margin:12px 0 4px;
+}
+input,select,textarea{
+  width:100%;
+  min-height:36px;
+  padding:6px 12px;
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-md);
+  background:var(--card);
+  color:var(--ink);
+  transition:border-color 140ms var(--ease),background-color 140ms var(--ease);
+}
+textarea{min-height:76px;padding:8px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px rgba(15,118,110,.12);
+}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:40px}
+.pw-wrap input::-ms-reveal,.pw-wrap input::-ms-clear{display:none}
+.pw-toggle{
+  position:absolute;
+  top:50%;
+  right:4px;
+  transform:translateY(-50%);
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:var(--r-sm);
+  background:transparent;
+  color:var(--mute);
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease);
+}
+.pw-toggle:hover{background:var(--surface-sub);color:var(--ink)}
+.pw-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.locked-input{
+  background:var(--surface-sub)!important;
+  color:var(--mute)!important;
+  border-color:var(--line)!important;
+  cursor:not-allowed!important;
+}
+.field-hint{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.lock-tag{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:500;
+  color:var(--mute);
+  background:var(--surface-sub);
+  border:1px solid var(--line);
+  padding:0 6px;
+  border-radius:4px;
+  margin-left:6px;
+}
+
+/* Search Input with Keycap */
+.search-box{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-width:240px;
+}
+.search-box .ico{
+  position:absolute;
+  left:12px;
+  color:var(--mute);
+  pointer-events:none;
+}
+.search-box input{padding-left:34px;padding-right:32px}
+.kbd{
+  position:absolute;
+  right:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:20px;
+  padding:0 4px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--mute);
+  background:var(--surface-sub);
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  pointer-events:none;
+}
+.search-box input:focus ~ .kbd{opacity:0}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:36px;
+  padding:0 12px;
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  border-radius:var(--r-md);
+  cursor:pointer;
+  font-weight:500;
+  font-size:13px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease),transform 100ms var(--ease);
+}
+.btn:hover:not(:disabled){
+  background:var(--surface-sub);
+  border-color:rgba(15,23,42,.24);
+  color:var(--ink);
+}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn.primary{
+  background:var(--brand);
+  color:#ffffff;
+  border-color:var(--brand);
+}
+.btn.primary:hover:not(:disabled){
+  background:var(--brand-2);
+  border-color:var(--brand-2);
+  color:#ffffff;
+}
+.btn.danger{
+  color:var(--bad);
+  border-color:rgba(190,18,60,.25);
+  background:var(--card);
+}
+.btn.danger:hover:not(:disabled){
+  background:var(--bad-bg);
+  border-color:rgba(190,18,60,.4);
+  color:var(--bad);
+}
+.btn.sm{
+  height:28px;
+  padding:0 8px;
+  font-size:12px;
+  border-radius:var(--r-sm);
+  gap:6px;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.act-group{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+/* App Shell */
+#app{
+  display:grid;
+  grid-template-columns:256px minmax(0,1fr);
+  min-height:100vh;
+}
+aside{
+  background:var(--side-bg);
+  color:var(--side-ink);
+  padding:16px 12px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid var(--side-line);
+}
+.aside-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:4px 8px 16px;
+  border-bottom:1px solid var(--side-line);
+}
+.aside-logo{
+  width:32px;
+  height:32px;
+  border-radius:var(--r-md);
+  background:#ffffff;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:4px;
+  flex-shrink:0;
+}
+.aside-logo img{width:100%;height:100%;object-fit:contain}
+aside h2{
+  color:#ffffff;
+  margin:0;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+aside h2 span{color:var(--brand-bright)}
+aside .sub{
+  display:block;
+  font-size:12px;
+  color:var(--side-mute);
+}
+.nav-label{
+  font-size:12px;
+  font-weight:500;
+  color:var(--side-mute);
+  padding:0 8px;
+  margin:16px 0 8px;
+}
+aside nav{
+  flex:1;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+aside nav button{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  height:36px;
+  text-align:left;
+  background:transparent;
+  border:0;
+  color:var(--side-ink);
+  padding:0 12px;
+  border-radius:var(--r-md);
+  cursor:pointer;
+  font-weight:400;
+  font-size:13.5px;
+  transition:background-color 140ms var(--ease),color 140ms var(--ease);
+}
+aside nav button .ico{color:var(--side-mute);transition:color 140ms var(--ease)}
+aside nav button:hover{background:var(--side-hover);color:#ffffff}
+aside nav button:hover .ico{color:#ffffff}
+aside nav button.on{
+  background:var(--side-active);
+  color:#ffffff;
+  font-weight:500;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+aside nav button.on::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:8px;
+  bottom:8px;
+  width:3px;
+  border-radius:0 2px 2px 0;
+  background:var(--brand-bright);
+}
+aside nav button.on .ico{color:var(--brand-bright)}
+aside nav button:focus-visible{outline:2px solid var(--brand-bright);outline-offset:-2px}
+
+.who{
+  border-top:1px solid var(--side-line);
+  padding:12px 8px 4px;
+  font-size:12px;
+}
+.who b{color:#ffffff;display:block;font-weight:500;font-size:13px}
+.who .who-sub{color:var(--side-mute);display:block;margin-top:2px}
+.who-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12px;
+  gap:8px;
+}
+.who-actions .btn.sm{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.14);
+  color:var(--side-ink);
+}
+.who-actions .btn.sm:hover{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.24);
+  color:#ffffff;
+}
+.portal-link{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:var(--side-mute);
+  text-decoration:none;
+  font-weight:500;
+  font-size:12px;
+  transition:color 140ms var(--ease);
+}
+.portal-link:hover{color:#ffffff}
+
+/* Workspace & Sticky Context Bar */
+.workspace{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:52px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(246,248,248,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid transparent;
+  transition:border-color 160ms var(--ease),background-color 160ms var(--ease);
+}
+.topbar.scrolled{
+  border-bottom-color:var(--line);
+  background:rgba(255,255,255,.94);
+}
+.crumb{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--mute);
+}
+.crumb .cur{color:var(--ink);font-weight:500}
+.live-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--ink-soft);
+  padding:4px 10px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+}
+
+main{
+  width:100%;
+  max-width:1440px;
+  padding:24px 24px 40px;
+  min-width:0;
+}
+.view-shell{animation:viewEnter 220ms var(--ease) both}
+
+.head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  will-change:transform;
+}
+.head-title h1{
+  margin:0;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.head-sub{
+  margin:4px 0 0;
+  font-size:13px;
+  color:var(--mute);
+}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Cards & Panels */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:16px;
+  will-change:transform;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:20px;
+}
+.stat-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  color:var(--mute);
+  font-size:12.5px;
+  font-weight:500;
+}
+.stat b{
+  display:block;
+  margin-top:8px;
+  font-family:var(--font-mono);
+  font-size:24px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.stat-meta{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--mute);
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:20px;
+  margin-bottom:16px;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.panel-head h3{
+  margin:0;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+}
+.split-main{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:16px;
+  margin-bottom:16px;
+  will-change:transform;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.filters{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.filters>*{width:auto;min-width:180px}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+}
+.tab-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  color:var(--ink-soft);
+  padding:0 12px;
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand-2);background:var(--brand-tint)}
+.tab-btn.on{background:var(--brand);border-color:var(--brand);color:#ffffff}
+.tab-count{
+  display:inline-block;
+  padding:0 6px;
+  border-radius:4px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  font-weight:500;
+  background:var(--surface-sub);
+  color:var(--ink-soft);
+}
+.tab-btn.on .tab-count{background:rgba(255,255,255,.18);color:#ffffff}
+
+/* Tables */
+.tablewrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{
+  background:var(--surface-sub);
+  font-size:12px;
+  font-weight:500;
+  color:var(--mute);
+  white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background-color 120ms var(--ease)}
+tbody tr:hover td{background:rgba(15,118,110,.03)}
+td.act{white-space:nowrap}
+
+/* Clinical Status Dots, Badges & Bars */
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
+  flex-shrink:0;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:2px 8px;
+  border-radius:var(--r-sm);
+  font-size:12px;
+  font-weight:500;
+  background:var(--surface-sub);
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+}
+.b-menunggu,.igd-siaga{background:var(--warn-bg);color:var(--warn);border-color:rgba(180,83,9,.2)}
+.b-dikonfirmasi,.b-selesai,.b-ok,.igd-normal{background:var(--ok-bg);color:var(--ok);border-color:rgba(4,120,87,.2)}
+.b-dibatalkan,.b-off,.igd-penuh{background:var(--bad-bg);color:var(--bad);border-color:rgba(190,18,60,.2)}
+.b-google,.b-role-staff{background:var(--brand-tint);color:var(--brand-2);border-color:var(--brand-line)}
+.b-local,.b-role-pasien{background:var(--surface-sub);color:var(--ink-soft)}
+.perm-pill{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:4px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  background:var(--surface-sub);
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+  margin:4px 4px 0 0;
+}
+.bar{height:6px;border-radius:3px;background:var(--surface-sub);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.rank-row{margin-bottom:12px}
+.rank-row:last-child{margin-bottom:0}
+.rank-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+
+/* Unified Table Card & Pagination */
+.table-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.table-card .tablewrap{border:0;border-radius:0}
+.table-card .table-empty{padding:24px 20px;color:var(--mute);font-size:13px}
+.pg-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:12px 16px;
+  border-top:1px solid var(--line);
+  background:var(--surface-sub);
+}
+.pg-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pg-info{font-family:var(--font-mono);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pg-size{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);font-weight:500;margin:0}
+.pg-size select{width:auto;height:32px;min-height:32px;padding:0 8px;font-size:12px;border-radius:var(--r-sm)}
+.pg-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pg-btn{
+  min-width:32px;
+  height:32px;
+  padding:0 8px;
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  color:var(--ink-soft);
+  border-radius:var(--r-sm);
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.pg-btn:hover:not(:disabled):not(.active){border-color:var(--brand);color:var(--brand-2);background:var(--brand-tint)}
+.pg-btn.active{background:var(--brand);border-color:var(--brand);color:#ffffff;cursor:default}
+.pg-btn:disabled{opacity:.45;cursor:not-allowed}
+.pg-ellipsis{padding:0 4px;color:var(--mute);font-size:12px;user-select:none}
+
+/* Avatar & Patient Summary */
+.user-cell{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:32px;
+  height:32px;
+  border-radius:var(--r-md);
+  background:var(--brand);
+  color:#ffffff;
+  font-size:12px;
+  font-weight:600;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.patient-banner{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--brand-tint);
+  border:1px solid var(--brand-line);
+  border-radius:var(--r-md);
+  padding:12px;
+  margin:8px 0 16px;
+}
+.patient-banner .avatar{width:40px;height:40px;font-size:14px}
+.patient-meta{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.patient-meta b{color:var(--ink);font-size:13.5px;font-weight:600}
+
+/* Modal & Toast */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.48);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  display:none;
+  place-items:center;
+  padding:16px;
+  z-index:50;
+}
+#overlay.on{display:grid;animation:fadeIn 150ms var(--ease) both}
+.modal{
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-xl);
+  width:100%;
+  max-width:540px;
+  max-height:90vh;
+  overflow:auto;
+  padding:24px;
+  box-shadow:0 20px 44px rgba(15,23,42,.18);
+  animation:modalEnter 200ms var(--ease) both;
+}
+.modal.confirm-modal{max-width:420px}
+.modal h3{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
+.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:60}
+.t{
+  background:var(--ink);
+  color:#ffffff;
+  padding:10px 16px;
+  border-radius:var(--r-md);
+  max-width:360px;
+  font-size:13px;
+  font-weight:500;
+  box-shadow:0 8px 20px rgba(15,23,42,.16);
+  animation:panelEnter 180ms var(--ease) both;
+}
+.t.err,.t.bad{background:var(--bad)}
+.t.ok{background:var(--brand)}
+pre{
+  margin:4px 0 0;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  background:var(--surface-sub);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  padding:8px;
+  max-height:200px;
+  overflow:auto;
+}
+.err-msg{color:var(--bad);font-size:13px;font-weight:500;margin-top:8px;min-height:20px}
+
+/* SVG Trend Chart Focal Moment */
+.chart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:12px;
+}
+.chart-legend{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-size:12px;
+  color:var(--ink-soft);
+}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:10px;height:10px;border-radius:2px}
+.chart-readout{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:4px 10px;
+  background:var(--surface-sub);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--ink-soft);
+}
+.trend-svg{display:block;width:100%;height:auto;overflow:visible}
+.trend-col-hit{cursor:crosshair}
+
+/* Visual Diff, Stepper & Alert */
+.diff-list{display:flex;flex-direction:column;gap:4px;margin:4px 0}
+.diff-item{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:12px;
+  background:var(--surface-sub);
+  border:1px solid var(--line);
+  border-radius:var(--r-sm);
+  padding:4px 8px;
+  line-height:1.4;
+}
+.diff-key{font-family:var(--font-mono);font-weight:500;color:var(--ink)}
+.diff-old{background:var(--bad-bg);color:var(--bad);padding:0 6px;border-radius:4px;text-decoration:line-through;font-family:var(--font-mono);font-size:11.5px}
+.diff-new{background:var(--ok-bg);color:var(--ok);padding:0 6px;border-radius:4px;font-weight:500;font-family:var(--font-mono);font-size:11.5px}
+
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.step-btn{
+  width:32px;
+  height:32px;
+  border-radius:var(--r-md);
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  cursor:pointer;
+  display:inline-grid;
+  place-items:center;
+  color:var(--ink-soft);
+  transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease);
+}
+.step-btn:hover:not(:disabled){
+  background:var(--brand-tint);
+  border-color:var(--brand);
+  color:var(--brand-2);
+}
+.step-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.alert-bar{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--warn-bg);
+  border:1px solid rgba(180,83,9,.24);
+  color:var(--warn);
+  border-radius:var(--r-lg);
+  padding:12px 16px;
+  margin-bottom:16px;
+  font-size:13px;
+}
+.alert-bar .ico{margin-top:2px;color:var(--warn)}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes panelEnter{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes viewEnter{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes modalEnter{from{opacity:0;transform:translate3d(0,6px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:1ms!important;
+    transition-duration:1ms!important;
+  }
+  [data-parallax],.login-grid-bg,.head{transform:none!important}
+}
+
+@media(max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split-main,.grid2{grid-template-columns:1fr}
+}
+
+@media(max-width:860px){
+  #app{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:12px 16px}
+  .aside-brand{padding-bottom:12px;margin-bottom:12px}
+  .nav-label{display:none}
+  aside nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  aside nav button{width:auto}
+  aside nav button.on::before{display:none}
+  .topbar{padding:0 16px}
+  main{padding:16px 16px 32px}
+  .modal .row{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
+
 <section id="login">
+  <div class="login-grid-bg" id="login-grid-bg" aria-hidden="true"></div>
   <form class="login-card" id="login-form" autocomplete="on">
-    <div class="brand-pill">
+    <div class="brand-tag">
       <img src="/images/cari-sehat-icon.png" alt="Logo CariSehat" onerror="this.style.display='none'">
       <span>CariSehat Sumatera Utara</span>
     </div>
     <h1>Panel Operasional</h1>
-    <p>Masuk untuk mengelola pemesanan kamar, kuota fasilitas, jadwal dokter, dan layanan pasien.</p>
-    <label for="lu">Nama Pengguna</label>
+    <p>Masuk untuk mengelola pemesanan kamar, kuota fasilitas, jadwal dokter, dan layanan pasien</p>
+    <label for="lu">Nama pengguna</label>
     <input id="lu" name="username" autocomplete="username" required>
-    <label for="lp">Kata Sandi</label>
+    <label for="lp">Kata sandi</label>
     <div class="pw-wrap">
       <input id="lp" name="password" type="password" autocomplete="current-password" required>
       <button type="button" class="pw-toggle" id="lp-toggle" aria-label="Tampilkan kata sandi" aria-controls="lp" aria-pressed="false" title="Tampilkan kata sandi">
-        <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        <svg class="eye-off hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.4 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        <svg class="ico eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="ico eye-off hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.4 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
       </button>
     </div>
     <div class="err-msg" id="login-err" role="alert"></div>
-    <button class="btn primary" style="width:100%;margin-top:.5rem;padding:.65rem" id="login-btn">Masuk ke Panel</button>
-    <p class="small mute" style="margin-top:1rem">Akses khusus staf dan operator terotorisasi. Hubungi administrator jika membutuhkan pengaturan ulang akun.</p>
+    <button class="btn primary" style="width:100%;margin-top:8px;height:40px" id="login-btn">Masuk ke panel</button>
+    <p class="login-foot">Akses khusus staf dan operator terotorisasi. Hubungi administrator apabila memerlukan pengaturan ulang akun.</p>
   </form>
 </section>
 
@@ -227,17 +1002,37 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11px;backgroun
         <span class="sub">Panel Operasional</span>
       </div>
     </div>
-    <nav id="nav"></nav>
+    <div class="nav-label">Menu operasional</div>
+    <nav id="nav" aria-label="Navigasi utama"></nav>
     <div class="who">
       <b id="who-name"></b>
-      <span id="who-role" class="who-sub"></span>
+      <span id="who-role" class="who-sub mono"></span>
       <div class="who-actions">
-        <button class="btn sm" id="logout">Keluar</button>
-        <a class="portal-link" href="/">Lihat Portal &rarr;</a>
+        <button class="btn sm" id="logout">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Keluar</span>
+        </button>
+        <a class="portal-link" href="/">
+          <span>Lihat portal</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
       </div>
     </div>
   </aside>
-  <main id="view"></main>
+  <div class="workspace">
+    <header class="topbar" id="topbar">
+      <div class="crumb">
+        <span>CariSehat</span>
+        <span>/</span>
+        <span class="cur" id="crumb-cur">Ringkasan Operasional</span>
+      </div>
+      <div class="live-status" style="color:var(--ok)">
+        <span class="dot" aria-hidden="true"></span>
+        <span style="color:var(--ink-soft)">Operasional aktif</span>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
 </div>
 
 <div id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
@@ -252,12 +1047,33 @@ const S = { token: localStorage.getItem(TOKEN_KEY), me: null, rs: [], rsMap: {},
 const ROOMS = ['VIP', 'Kelas I', 'Kelas II', 'Kelas III', 'ICU'];
 const HARI = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
+/* Unified 16px stroke-1.6 SVG icon set */
+const ICONS = {
+  dashboard: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
+  booking: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>',
+  kuota: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  jadwal: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  reservasi: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+  users: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  audit: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  search: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  plus: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  minus: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  refresh: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+  download: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  copy: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  alert: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  arrowRight: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  chevLeft: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevRight: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+};
+
 function toast(msg, kind = '') {
   const el = document.createElement('div');
   el.className = 't ' + kind;
   el.textContent = msg;
   $('#toast').appendChild(el);
-  setTimeout(() => el.remove(), 4200);
+  setTimeout(() => el.remove(), 4000);
 }
 
 async function api(path, opt = {}) {
@@ -282,7 +1098,7 @@ async function api(path, opt = {}) {
 const can = p => S.me && S.me.permissions.includes(p);
 const qs = o => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString();
 const fmtDT = v => v ? new Date(v).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
-const badge = s => `<span class="badge b-${esc(s)}">${esc(s)}</span>`;
+const badge = s => `<span class="badge b-${esc(s)}"><span class="dot" aria-hidden="true"></span>${esc(s)}</span>`;
 const initials = name => String(name || 'P').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'P';
 const avatarHtml = (url, name) => url
   ? `<span class="avatar"><img src="${esc(url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${esc(initials(name))}'"></span>`
@@ -291,10 +1107,10 @@ const avatarHtml = (url, name) => url
 function renderAuditDiff(oldObj, newObj) {
   if (!oldObj && !newObj) return '<span class="mute small">-</span>';
   if (!oldObj && newObj) {
-    return `<div class="diff-item"><span class="diff-key">Entri Baru</span><span class="diff-new">${esc(newObj.kode_booking || newObj.kode_reservasi || newObj.username || newObj.nama_poli || ('ID ' + (newObj.id ?? '')))}</span></div>`;
+    return `<div class="diff-item"><span class="diff-key">Entri baru</span><span class="diff-new">${esc(newObj.kode_booking || newObj.kode_reservasi || newObj.username || newObj.nama_poli || ('ID ' + (newObj.id ?? '')))}</span></div>`;
   }
   if (oldObj && !newObj) {
-    return `<div class="diff-item"><span class="diff-key">Data Dihapus</span><span class="diff-old">${esc(oldObj.kode_booking || oldObj.kode_reservasi || oldObj.username || oldObj.nama_poli || ('ID ' + (oldObj.id ?? '')))}</span></div>`;
+    return `<div class="diff-item"><span class="diff-key">Data dihapus</span><span class="diff-old">${esc(oldObj.kode_booking || oldObj.kode_reservasi || oldObj.username || oldObj.nama_poli || ('ID ' + (oldObj.id ?? '')))}</span></div>`;
   }
   const keys = Array.from(new Set([...Object.keys(oldObj), ...Object.keys(newObj)])).filter(k => k !== 'updated_at');
   const diffs = keys.filter(k => JSON.stringify(oldObj[k]) !== JSON.stringify(newObj[k]));
@@ -302,15 +1118,110 @@ function renderAuditDiff(oldObj, newObj) {
   return `<div class="diff-list">${diffs.map(k => {
     const vOld = oldObj[k] == null ? 'null' : String(oldObj[k]);
     const vNew = newObj[k] == null ? 'null' : String(newObj[k]);
-    return `<div class="diff-item"><span class="diff-key">${esc(k)}:</span> <span class="diff-old">${esc(vOld)}</span> &rarr; <span class="diff-new">${esc(vNew)}</span></div>`;
+    return `<div class="diff-item"><span class="diff-key">${esc(k)}</span><span class="diff-old">${esc(vOld)}</span>${ICONS.arrowRight}<span class="diff-new">${esc(vNew)}</span></div>`;
   }).join('')}</div>`;
 }
-const rsLabel = (id, name) => `<b>${esc(name || S.rsMap[id] || id)}</b><br><span class="mute small">${esc(id)}</span>`;
+const rsLabel = (id, name) => `<span class="fw-med">${esc(name || S.rsMap[id] || id)}</span><br><span class="mute small mono">${esc(id)}</span>`;
 
-/* ---------- Modal & form ---------- */
+/* ---------- Restrained Spatial Parallax & Motion Engine ---------- */
+const motionPrefs = window.matchMedia('(prefers-reduced-motion: reduce)');
+let scrollTicking = false;
+
+function updateScrollDepth() {
+  scrollTicking = false;
+  const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const ratio = Math.min(1, Math.max(0, scrollY / docH));
+  const fill = $('#scroll-rail-fill');
+  if (fill) fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+  const topbar = $('#topbar');
+  if (topbar) topbar.classList.toggle('scrolled', scrollY > 10);
+
+  if (motionPrefs.matches) return;
+  const head = $('#view .head');
+  if (head) {
+    const headShift = Math.min(6, scrollY * 0.08);
+    head.style.transform = `translate3d(0, ${headShift.toFixed(2)}px, 0)`;
+  }
+  document.querySelectorAll('[data-parallax]').forEach(node => {
+    const speed = Number(node.dataset.parallax) || 0;
+    const shift = Math.max(-8, Math.min(8, scrollY * speed));
+    node.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+  });
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollDepth);
+  }
+}, { passive: true });
+
+/* Subtle coordinate-grid pointer depth on Login */
+(() => {
+  const loginEl = $('#login');
+  const gridBg = $('#login-grid-bg');
+  if (!loginEl || !gridBg) return;
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  const tick = () => {
+    cx += (tx - cx) * 0.1;
+    cy += (ty - cy) * 0.1;
+    gridBg.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = null;
+    }
+  };
+  loginEl.addEventListener('pointermove', e => {
+    if (motionPrefs.matches || loginEl.classList.contains('hidden')) return;
+    const rect = loginEl.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    tx = -nx * 16;
+    ty = -ny * 16;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+})();
+
+/* Keyboard shortcut '/' to focus active search input */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    const searchInput = $('#view input[data-shortcut-search]');
+    if (searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+});
+
+/* Smooth number count-up tween for KPI cards */
+function animateNumbers(root) {
+  if (motionPrefs.matches || !root) return;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target) || target <= 0) return;
+    const duration = 300;
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('id-ID');
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('id-ID');
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- Modal, Form & Custom Confirmation ---------- */
 function closeModal() { $('#overlay').classList.remove('on'); $('#modal').innerHTML = ''; }
 $('#overlay').addEventListener('mousedown', e => { if (e.target.id === 'overlay') closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 function field(f) {
   const v = f.value ?? '', id = 'f_' + f.name;
@@ -329,7 +1240,7 @@ function field(f) {
   } else if (f.type === 'textarea') {
     input = `<textarea id="${id}" rows="3" ${lockCls} ${lockAttr} ${req}>${esc(v)}</textarea>`;
   } else if (f.type === 'checkbox') {
-    input = `<label style="display:flex;gap:.5rem;align-items:center;font-weight:500"><input style="width:auto" type="checkbox" id="${id}" ${v ? 'checked' : ''} ${f.locked ? 'disabled' : ''}> ${esc(f.hint || 'Aktif')}</label>`;
+    input = `<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input style="width:auto;min-height:auto" type="checkbox" id="${id}" ${v ? 'checked' : ''} ${f.locked ? 'disabled' : ''}> <span>${esc(f.hint || 'Aktif')}</span></label>`;
   } else {
     input = `<input id="${id}" type="${f.type || 'text'}" value="${esc(v)}" ${f.placeholder ? `placeholder="${esc(f.placeholder)}"` : ''} ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''} ${f.minlength ? `minlength="${f.minlength}"` : ''} ${lockCls} ${lockAttr} ${req} ${f.autocomplete ? `autocomplete="${f.autocomplete}"` : ''}>`;
   }
@@ -339,7 +1250,9 @@ function field(f) {
 
 function openForm({ title, fields, submitText = 'Simpan', onSubmit, note, headerHtml = '' }) {
   const dl = `<datalist id="rslist">${S.rs.map(h => `<option value="${esc(h.id)}">${esc(h.nama)}</option>`).join('')}</datalist>`;
-  $('#modal').innerHTML = `<form id="mform"><h3>${esc(title)}</h3>${note ? `<p class="mute small" style="margin:.25rem 0 .7rem">${esc(note)}</p>` : ''}${headerHtml}${dl}
+  const modal = $('#modal');
+  modal.classList.remove('confirm-modal');
+  modal.innerHTML = `<form id="mform"><h3>${esc(title)}</h3>${note ? `<p class="mute small" style="margin:4px 0 12px">${esc(note)}</p>` : ''}${headerHtml}${dl}
     <div class="row">${fields.map(field).join('')}</div><div class="err-msg" id="merr" role="alert"></div>
     <div class="foot"><button type="button" class="btn" id="mcancel">Batal</button><button class="btn primary" id="msave">${esc(submitText)}</button></div></form>`;
   $('#overlay').classList.add('on');
@@ -373,18 +1286,43 @@ function openForm({ title, fields, submitText = 'Simpan', onSubmit, note, header
   };
 }
 
-async function confirmAct(msg, fn) {
-  if (!confirm(msg)) return;
-  try { await fn(); } catch (e) { toast(e.message, 'err'); }
+function confirmAct(msg, fn, opt = {}) {
+  const isDanger = opt.danger ?? /hapus|batalkan/i.test(msg);
+  const title = opt.title || (isDanger ? 'Konfirmasi tindakan' : 'Konfirmasi perubahan');
+  const okLabel = opt.confirmText || (isDanger ? 'Ya, lanjutkan' : 'Konfirmasi');
+  const modal = $('#modal');
+  modal.classList.add('confirm-modal');
+  modal.innerHTML = `<div>
+    <h3>${esc(title)}</h3>
+    <p class="mute" style="margin:8px 0 0;font-size:13.5px;line-height:1.55">${esc(msg)}</p>
+    <div class="foot">
+      <button type="button" class="btn" id="ccancel">Batal</button>
+      <button type="button" class="btn ${isDanger ? 'danger' : 'primary'}" id="cok">${esc(okLabel)}</button>
+    </div>
+  </div>`;
+  $('#overlay').classList.add('on');
+  $('#ccancel').onclick = closeModal;
+  const okBtn = $('#cok');
+  okBtn.focus();
+  okBtn.onclick = async () => {
+    okBtn.disabled = true;
+    try {
+      await fn();
+      closeModal();
+    } catch (e) {
+      closeModal();
+      toast(e.message, 'err');
+    }
+  };
 }
 
 /* ---------- Tabel & Pagination Terpadu ---------- */
-function table(cols, rows, empty = 'Belum ada data.') {
-  if (!rows || !rows.length) return `<div class="panel mute">${esc(empty)}</div>`;
+function table(cols, rows, empty = 'Belum ada data') {
+  if (!rows || !rows.length) return `<div class="mute small" style="padding:12px 0">${esc(empty)}</div>`;
   return `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.cls || ''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
-function tableCard(cols, rows, empty = 'Belum ada data.', pgId = 'pg-slot') {
+function tableCard(cols, rows, empty = 'Belum ada data', pgId = 'pg-slot') {
   const body = (!rows || !rows.length)
     ? `<div class="table-empty">${esc(empty)}</div>`
     : `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.cls || ''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -392,15 +1330,9 @@ function tableCard(cols, rows, empty = 'Belum ada data.', pgId = 'pg-slot') {
 }
 
 function buildPageNumbers(current, totalPages) {
-  if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  if (current <= 3) {
-    return [1, 2, 3, 4, '...', totalPages];
-  }
-  if (current >= totalPages - 2) {
-    return [1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
-  }
+  if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+  if (current <= 3) return [1, 2, 3, 4, '...', totalPages];
+  if (current >= totalPages - 2) return [1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
   return [1, '...', current - 1, current, current + 1, '...', totalPages];
 }
 
@@ -414,9 +1346,12 @@ function renderPagination(containerEl, { total, page, limit, onPageChange, onLim
   const limitOpts = [10, 20, 50];
   if (!limitOpts.includes(safeLimit)) limitOpts.push(safeLimit);
   limitOpts.sort((a, b) => a - b);
+  const startIdx = safeTotal === 0 ? 0 : (safePage - 1) * safeLimit + 1;
+  const endIdx = Math.min(safeTotal, safePage * safeLimit);
 
   containerEl.innerHTML = `<div class="pg-bar" aria-label="Navigasi halaman">
     <div class="pg-left">
+      <span class="pg-info">${startIdx}–${endIdx} dari ${safeTotal}</span>
       <label class="pg-size" style="margin:0">
         <span>Per halaman</span>
         <select data-pg-limit aria-label="Jumlah baris per halaman">
@@ -425,19 +1360,19 @@ function renderPagination(containerEl, { total, page, limit, onPageChange, onLim
       </label>
     </div>
     <div class="pg-nav">
-      <button type="button" class="pg-btn" data-pg-page="${safePage - 1}" ${safePage <= 1 || safeTotal === 0 ? 'disabled' : ''}>&lsaquo; Sebelumnya</button>
+      <button type="button" class="pg-btn" data-pg-page="${safePage - 1}" ${safePage <= 1 || safeTotal === 0 ? 'disabled' : ''}>${ICONS.chevLeft}<span>Sebelumnya</span></button>
       ${pages.map(p => p === '...'
         ? '<span class="pg-ellipsis" aria-hidden="true">&hellip;</span>'
-        : `<button type="button" class="pg-btn ${p === safePage ? 'active' : ''}" data-pg-page="${p}" ${p === safePage ? 'aria-current="page" disabled' : ''}>${p}</button>`
+        : `<button type="button" class="pg-btn mono ${p === safePage ? 'active' : ''}" data-pg-page="${p}" ${p === safePage ? 'aria-current="page" disabled' : ''}>${p}</button>`
       ).join('')}
-      <button type="button" class="pg-btn" data-pg-page="${safePage + 1}" ${safePage >= totalPages || safeTotal === 0 ? 'disabled' : ''}>Berikutnya &rsaquo;</button>
+      <button type="button" class="pg-btn" data-pg-page="${safePage + 1}" ${safePage >= totalPages || safeTotal === 0 ? 'disabled' : ''}><span>Berikutnya</span>${ICONS.chevRight}</button>
     </div>
   </div>`;
 
   const scrollUp = () => {
     const tgt = scrollTarget || $('#view');
     if (tgt && typeof tgt.scrollIntoView === 'function') {
-      tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      tgt.scrollIntoView({ behavior: motionPrefs.matches ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
@@ -467,54 +1402,203 @@ function clampEmptyPage(page, limit, items, total) {
   return null;
 }
 
+/* ---------- Focal Moment: Interactive SVG 7-Day Telemetry Chart ---------- */
+function renderTrendSvg(trend) {
+  if (!trend || !trend.length) {
+    return '<div class="mute small" style="padding:24px 0">Belum ada data aktivitas 7 hari terakhir</div>';
+  }
+  const W = 760, H = 208;
+  const padL = 36, padR = 24, padT = 16, padB = 32;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const rawMax = Math.max(4, ...trend.flatMap(x => [Number(x.booking || 0), Number(x.poli || 0)]));
+  const maxVal = Math.ceil(rawMax / 2) * 2;
+  const n = trend.length;
+  const stepX = n === 1 ? 0 : (plotW - 56) / (n - 1);
+
+  const pts = trend.map((t, i) => {
+    const b = Number(t.booking || 0);
+    const p = Number(t.poli || 0);
+    const cx = n === 1 ? padL + plotW / 2 : padL + 28 + i * stepX;
+    const yB = padT + plotH - (b / maxVal) * plotH;
+    const yP = padT + plotH - (p / maxVal) * plotH;
+    return { cx, yB, yP, b, p, tanggal: t.tanggal || '', lbl: (t.tanggal || '').slice(5) };
+  });
+
+  const gridTicks = [0, Math.round(maxVal / 2), maxVal];
+  const lineB = pts.map(pt => `${pt.cx.toFixed(1)},${pt.yB.toFixed(1)}`).join(' ');
+  const areaB = pts.length > 1
+    ? `M ${pts[0].cx.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts.map(pt => `${pt.cx.toFixed(1)} ${pt.yB.toFixed(1)}`).join(' L ')} L ${pts[pts.length - 1].cx.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+    : '';
+  const colW = n === 1 ? plotW : Math.max(36, (plotW - 24) / n);
+
+  return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik tren reservasi 7 hari terakhir">
+    <defs>
+      <linearGradient id="cs-area-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f766e" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#0f766e" stop-opacity="0.0"/>
+      </linearGradient>
+    </defs>
+    ${gridTicks.map(v => {
+      const y = padT + plotH - (v / maxVal) * plotH;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(15,23,42,0.08)" stroke-dasharray="${v === 0 ? 'none' : '3 3'}"/>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="11">${v}</text>`;
+    }).join('')}
+    ${areaB ? `<path d="${areaB}" fill="url(#cs-area-grad)"/>` : ''}
+    <line id="trend-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+    ${pts.map(pt => {
+      const hB = Math.max(2, (pt.b / maxVal) * plotH);
+      const hP = Math.max(2, (pt.p / maxVal) * plotH);
+      return `<rect x="${(pt.cx - 12).toFixed(1)}" y="${(padT + plotH - hB).toFixed(1)}" width="10" height="${hB.toFixed(1)}" rx="2" fill="#0f766e"/>
+        <rect x="${(pt.cx + 2).toFixed(1)}" y="${(padT + plotH - hP).toFixed(1)}" width="10" height="${hP.toFixed(1)}" rx="2" fill="#94a3b8"/>
+        <text x="${pt.cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="11">${esc(pt.lbl)}</text>`;
+    }).join('')}
+    ${pts.length > 1 ? `<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${lineB}"/>` : ''}
+    ${pts.map(pt => `<circle cx="${pt.cx.toFixed(1)}" cy="${pt.yB.toFixed(1)}" r="3.5" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>`).join('')}
+    ${pts.map((pt, idx) => `<rect class="trend-col-hit" data-tidx="${idx}" x="${(pt.cx - colW / 2).toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${plotH + 24}" fill="transparent"/>`).join('')}
+  </svg>`;
+}
+
 /* ---------- Views ---------- */
 const VIEWS = {
   dashboard: {
     label: 'Ringkasan Operasional',
+    icon: ICONS.dashboard,
     perm: 'dashboard.view',
     async render(el) {
       const d = await api('/dashboard');
       const s = d.stats || {};
       const byJenis = d.by_jenis || [];
-      const max = Math.max(1, ...byJenis.map(x => x.total));
+      const maxJenis = Math.max(1, ...byJenis.map(x => Number(x.total) || 0));
       const trend = d.trend_harian || [];
-      const maxTrend = Math.max(1, ...trend.flatMap(x => [Number(x.booking || 0), Number(x.poli || 0)]));
-      el.innerHTML = `<div class="head"><h1>Ringkasan Operasional</h1><div style="display:flex;gap:.5rem"><button class="btn" id="exp-csv">Ekspor Laporan CSV</button><button class="btn" id="r">Muat Ulang</button></div></div>
-      <div class="cards">
-        <div class="stat"><span>Rumah Sakit Terdaftar</span><b>${d.total_rs_rdf ?? '-'}</b></div>
-        <div class="stat"><span>Total Booking Kamar</span><b>${s.total_booking ?? 0}</b></div>
-        <div class="stat"><span>Menunggu Konfirmasi</span><b style="color:var(--warn)">${s.booking_menunggu ?? 0}</b></div>
-        <div class="stat"><span>Dikonfirmasi</span><b style="color:var(--ok)">${s.booking_dikonfirmasi ?? 0}</b></div>
-        <div class="stat"><span>Dibatalkan</span><b style="color:var(--bad)">${s.booking_dibatalkan ?? 0}</b></div>
-        <div class="stat"><span>Booking Hari Ini</span><b>${s.booking_hari_ini ?? 0}</b></div>
-        <div class="stat"><span>Jadwal Dokter Aktif</span><b>${s.jadwal_aktif ?? 0}</b></div>
-        <div class="stat"><span>Reservasi Poli Aktif</span><b>${s.reservasi_aktif ?? 0}</b></div>
-      </div>
-      <div class="grid2">
-        <div class="panel"><h3>Booking Aktif per Kelas Kamar</h3>${byJenis.map(x => `<div class="small"><b>${esc(x.jenis_kamar)}</b> &mdash; ${x.total} pesanan<div class="bar"><i style="width:${x.total / max * 100}%"></i></div></div>`).join('') || '<span class="mute small">Belum ada pemesanan aktif.</span>'}</div>
-        <div class="panel"><h3>Rumah Sakit dengan Permintaan Tertinggi</h3>${table([{ h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) }, { h: 'Total', f: r => r.total }, { h: 'Menunggu', f: r => r.menunggu }], d.top_rs, 'Belum ada data pemesanan.')}</div>
-        <div class="panel"><h3>Booking Kamar Terbaru</h3>${table([{ h: 'Kode', f: r => esc(r.kode_booking) }, { h: 'Pasien', f: r => esc(r.nama_pasien) }, { h: 'Rumah Sakit', f: r => esc(r.nama_rs) }, { h: 'Status', f: r => badge(r.status) }], d.recent_booking, 'Belum ada booking terbaru.')}</div>
-        <div class="panel"><h3>Ketersediaan Kamar Terbatas Hari Ini</h3>${table([{ h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) }, { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) }, { h: 'Sisa / Kapasitas', f: r => `${r.sisa_hari_ini} / ${r.kapasitas}` }], d.okupansi, 'Belum ada konfigurasi kuota khusus.')}</div>
-      </div>
-      <div class="panel" style="margin-top:1rem">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
-          <h3 style="margin:0">Tren Reservasi 7 Hari Terakhir</h3>
-          <div class="small mute"><span style="display:inline-block;width:10px;height:10px;background:var(--brand);border-radius:2px;margin-right:4px"></span>Booking Kamar &nbsp;&nbsp;<span style="display:inline-block;width:10px;height:10px;background:#2dd4bf;border-radius:2px;margin-right:4px"></span>Antrean Poliklinik</div>
+      const lastPt = trend[trend.length - 1];
+      const defaultReadout = lastPt
+        ? `${esc(lastPt.tanggal)} · Kamar ${Number(lastPt.booking || 0)} · Poli ${Number(lastPt.poli || 0)}`
+        : 'Arahkan kursor ke grafik';
+
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Ringkasan Operasional</h1>
+            <p class="head-sub">Pemantauan kapasitas rawat inap, jadwal dokter, dan antrean poliklinik</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn" id="exp-csv">${ICONS.download}<span>Ekspor CSV</span></button>
+            <button class="btn" id="r">${ICONS.refresh}<span>Muat ulang</span></button>
+          </div>
         </div>
-        <div class="trend-wrap">
-          ${trend.map(t => {
-            const b = Number(t.booking || 0), p = Number(t.poli || 0);
-            const hB = Math.round((b / maxTrend) * 86);
-            const hP = Math.round((p / maxTrend) * 86);
-            const lbl = (t.tanggal || '').slice(5);
-            return `<div class="trend-col" title="${esc(t.tanggal)}: ${b} booking kamar, ${p} antrean poli">
-              <div class="small" style="font-size:11px;font-weight:600">${b}/${p}</div>
-              <div class="trend-pair"><div class="trend-bar-b" style="height:${Math.max(4, hB)}px"></div><div class="trend-bar-p" style="height:${Math.max(4, hP)}px"></div></div>
-              <div class="trend-lbl">${esc(lbl)}</div>
-            </div>`;
-          }).join('')}
+
+        <div class="panel" data-parallax="-0.015">
+          <div class="chart-header">
+            <div>
+              <h3>Tren Reservasi 7 Hari Terakhir</h3>
+              <span class="mute small">Perbandingan harian pesanan kamar rawat inap dan antrean poliklinik</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>Booking kamar</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8"></span>Antrean poliklinik</span>
+              </div>
+              <div class="chart-readout" id="trend-readout">${defaultReadout}</div>
+            </div>
+          </div>
+          ${renderTrendSvg(trend)}
+        </div>
+
+        <div class="kpi-grid" data-parallax="-0.008">
+          <div class="stat">
+            <div class="stat-top"><span>Total booking kamar</span></div>
+            <b data-count="${Number(s.total_booking || 0)}">${(s.total_booking ?? 0).toLocaleString('id-ID')}</b>
+            <div class="stat-meta"><span class="mono">${s.booking_hari_ini ?? 0}</span> masuk hari ini</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>Menunggu konfirmasi</span><span class="badge b-menunggu"><span class="dot"></span>Antre</span></div>
+            <b style="color:var(--warn)" data-count="${Number(s.booking_menunggu || 0)}">${(s.booking_menunggu ?? 0).toLocaleString('id-ID')}</b>
+            <div class="stat-meta"><span class="mono">${s.booking_dibatalkan ?? 0}</span> dibatalkan</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>Booking dikonfirmasi</span><span class="badge b-dikonfirmasi"><span class="dot"></span>Aktif</span></div>
+            <b style="color:var(--ok)" data-count="${Number(s.booking_dikonfirmasi || 0)}">${(s.booking_dikonfirmasi ?? 0).toLocaleString('id-ID')}</b>
+            <div class="stat-meta">Dari <span class="mono">${d.total_rs_rdf ?? 0}</span> RS terdaftar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span>Reservasi poli aktif</span><span class="badge b-google"><span class="dot"></span>Poli</span></div>
+            <b data-count="${Number(s.reservasi_aktif || 0)}">${(s.reservasi_aktif ?? 0).toLocaleString('id-ID')}</b>
+            <div class="stat-meta"><span class="mono">${s.jadwal_aktif ?? 0}</span> jadwal dokter aktif</div>
+          </div>
+        </div>
+
+        <div class="split-main">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head"><h3>Permintaan Tertinggi per Rumah Sakit</h3></div>
+            ${table([
+              { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+              { h: 'Total', f: r => `<span class="mono fw-med">${r.total}</span>` },
+              { h: 'Menunggu', f: r => `<span class="mono">${r.menunggu}</span>` }
+            ], d.top_rs, 'Belum ada data pemesanan')}
+          </div>
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <h3>Booking Aktif per Kelas Kamar</h3>
+              <span class="small mute mono">${byJenis.reduce((a, b) => a + Number(b.total || 0), 0)} total</span>
+            </div>
+            ${byJenis.map(x => `<div class="rank-row">
+              <div class="rank-meta"><span class="fw-med">${esc(x.jenis_kamar)}</span><span class="mono small mute">${x.total} pesanan</span></div>
+              <div class="bar"><i style="width:${(Number(x.total || 0) / maxJenis * 100).toFixed(1)}%"></i></div>
+            </div>`).join('') || '<div class="mute small">Belum ada pemesanan aktif</div>'}
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head"><h3>Booking Kamar Terbaru</h3></div>
+            ${table([
+              { h: 'Kode', f: r => `<span class="mono small fw-med">${esc(r.kode_booking)}</span>` },
+              { h: 'Pasien', f: r => esc(r.nama_pasien) },
+              { h: 'Rumah Sakit', f: r => esc(r.nama_rs) },
+              { h: 'Status', f: r => badge(r.status) }
+            ], d.recent_booking, 'Belum ada booking terbaru')}
+          </div>
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head"><h3>Ketersediaan Kamar Terbatas Hari Ini</h3></div>
+            ${table([
+              { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+              { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) },
+              { h: 'Sisa / Kapasitas', f: r => `<span class="mono fw-med">${r.sisa_hari_ini} / ${r.kapasitas}</span>` }
+            ], d.okupansi, 'Belum ada konfigurasi kuota khusus')}
+          </div>
         </div>
       </div>`;
+
+      animateNumbers(el);
+
+      /* Interactive SVG crosshair & readout */
+      const readout = $('#trend-readout', el);
+      const crosshair = $('#trend-crosshair', el);
+      el.querySelectorAll('[data-tidx]').forEach(hit => {
+        hit.addEventListener('mouseenter', () => {
+          const idx = Number(hit.dataset.tidx);
+          const item = trend[idx];
+          if (!item) return;
+          if (readout) {
+            readout.textContent = `${item.tanggal} · Kamar ${Number(item.booking || 0)} · Poli ${Number(item.poli || 0)}`;
+          }
+          if (crosshair) {
+            const x = Number(hit.getAttribute('x')) + Number(hit.getAttribute('width')) / 2;
+            crosshair.setAttribute('x1', x.toFixed(1));
+            crosshair.setAttribute('x2', x.toFixed(1));
+            crosshair.setAttribute('opacity', '1');
+          }
+        });
+      });
+      const svgEl = $('.trend-svg', el);
+      if (svgEl) {
+        svgEl.addEventListener('mouseleave', () => {
+          if (crosshair) crosshair.setAttribute('opacity', '0');
+          if (readout) readout.textContent = defaultReadout;
+        });
+      }
+
       $('#r', el).onclick = () => show('dashboard');
       $('#exp-csv', el).onclick = async () => {
         try {
@@ -541,6 +1625,7 @@ const VIEWS = {
 
   booking: {
     label: 'Booking Kamar',
+    icon: ICONS.booking,
     perm: 'booking.read',
     st: { page: 1, limit: 10, status: '', kode_rs: '', q: '', todayOnly: false },
     async render(el) {
@@ -553,23 +1638,42 @@ const VIEWS = {
       if (clamped !== null) { st.page = clamped; return reload(); }
       const todayStr = new Date().toISOString().slice(0, 10);
       const visibleItems = st.todayOnly ? (d.items || []).filter(r => String(r.tanggal_masuk || '').startsWith(todayStr)) : (d.items || []);
-      el.innerHTML = `<div class="head"><h1>Booking Kamar Rawat Inap</h1><div style="display:flex;gap:.5rem"><button class="btn ${st.todayOnly ? 'primary' : ''}" id="btoday">Masuk Hari Ini</button>${can('booking.write') ? '<button class="btn primary" id="add">+ Tambah Booking</button>' : ''}</div></div>
-      <div class="filters"><input id="q" placeholder="Cari pasien / kode / telepon" value="${esc(st.q)}">
-        <select id="fs"><option value="">Semua status</option>${['menunggu', 'dikonfirmasi', 'dibatalkan'].map(x => `<option ${st.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
-        <input id="frs" list="rslist2" placeholder="Filter rumah sakit" value="${esc(st.kode_rs)}"><datalist id="rslist2">${S.rs.map(h => `<option value="${esc(h.id)}">${esc(h.nama)}</option>`).join('')}</datalist></div>
-      ${tableCard([
-        { h: 'Kode', f: r => `<button class="btn sm" data-copy="${esc(r.kode_booking)}" title="Salin kode booking" style="font-family:monospace">${esc(r.kode_booking)}</button><br><span class="mute small">${fmtDT(r.created_at)}</span>` },
-        { h: 'Rumah Sakit', f: r => rsLabel(r.kode_rs, r.nama_rs) },
-        { h: 'Pasien', f: r => `${esc(r.nama_pasien)}<br><span class="mute small">${esc(r.no_telp)}</span>` },
-        { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) },
-        { h: 'Masuk – Keluar', f: r => `${esc(r.tanggal_masuk)}<br><span class="mute small">${esc(r.tanggal_keluar || 'Belum ditentukan')}</span>` },
-        { h: 'Status', f: r => badge(r.status) },
-        { h: 'Aksi', cls: 'act', f: r => can('booking.write') ? `
-          ${r.status === 'menunggu' ? `<button class="btn sm" data-a="ok" data-id="${r.id}">Konfirmasi</button> ` : ''}
-          ${r.status !== 'dibatalkan' ? `<button class="btn sm" data-a="cancel" data-id="${r.id}">Batalkan</button> ` : ''}
-          <button class="btn sm" data-a="edit" data-id="${r.id}">Ubah</button>
-          ${can('booking.delete') ? ` <button class="btn sm danger" data-a="del" data-id="${r.id}">Hapus</button>` : ''}` : '' }
-      ], visibleItems, 'Tidak ada booking yang cocok.', 'pg-booking')}`;
+
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Booking Kamar Rawat Inap</h1>
+            <p class="head-sub">Verifikasi pemesanan kamar dan sinkronisasi status pasien</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ${st.todayOnly ? 'primary' : ''}" id="btoday">Masuk hari ini</button>
+            ${can('booking.write') ? `<button class="btn primary" id="add">${ICONS.plus}<span>Tambah booking</span></button>` : ''}
+          </div>
+        </div>
+        <div class="filters">
+          <div class="search-box">
+            ${ICONS.search}
+            <input id="q" data-shortcut-search placeholder="Cari pasien, kode, atau telepon" value="${esc(st.q)}">
+            <kbd class="kbd" title="Tekan / untuk mencari">/</kbd>
+          </div>
+          <select id="fs"><option value="">Semua status</option>${['menunggu', 'dikonfirmasi', 'dibatalkan'].map(x => `<option ${st.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+          <input id="frs" list="rslist2" placeholder="Filter rumah sakit" value="${esc(st.kode_rs)}"><datalist id="rslist2">${S.rs.map(h => `<option value="${esc(h.id)}">${esc(h.nama)}</option>`).join('')}</datalist>
+        </div>
+        ${tableCard([
+          { h: 'Kode', f: r => `<button class="btn sm mono" data-copy="${esc(r.kode_booking)}" title="Salin kode booking">${ICONS.copy}<span>${esc(r.kode_booking)}</span></button><br><span class="mute small">${fmtDT(r.created_at)}</span>` },
+          { h: 'Rumah Sakit', f: r => rsLabel(r.kode_rs, r.nama_rs) },
+          { h: 'Pasien', f: r => `<span class="fw-med">${esc(r.nama_pasien)}</span><br><span class="mute small mono">${esc(r.no_telp)}</span>` },
+          { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) },
+          { h: 'Masuk – Keluar', f: r => `<span class="mono small">${esc(r.tanggal_masuk)}</span><br><span class="mute small mono">${esc(r.tanggal_keluar || 'Belum ditentukan')}</span>` },
+          { h: 'Status', f: r => badge(r.status) },
+          { h: 'Aksi', cls: 'act', f: r => can('booking.write') ? `<div class="act-group">
+            ${r.status === 'menunggu' ? `<button class="btn sm primary" data-a="ok" data-id="${r.id}">Konfirmasi</button>` : ''}
+            ${r.status !== 'dibatalkan' ? `<button class="btn sm" data-a="cancel" data-id="${r.id}">Batalkan</button>` : ''}
+            <button class="btn sm" data-a="edit" data-id="${r.id}">Ubah</button>
+            ${can('booking.delete') ? `<button class="btn sm danger" data-a="del" data-id="${r.id}">Hapus</button>` : ''}</div>` : '' }
+        ], visibleItems, 'Tidak ada booking yang cocok', 'pg-booking')}
+      </div>`;
+
       renderPagination($('#pg-booking', el), {
         total,
         page: st.page,
@@ -577,12 +1681,14 @@ const VIEWS = {
         onPageChange: p => { st.page = p; reload(); },
         onLimitChange: l => { st.limit = l; st.page = 1; reload(); },
       });
+
       let t;
       $('#q', el).oninput = e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.page = 1; reload(); }, 350); };
       $('#btoday', el).onclick = () => { st.todayOnly = !st.todayOnly; st.page = 1; reload(); };
       el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); toast('Kode ' + b.dataset.copy + ' disalin', 'ok'); });
       $('#fs', el).onchange = e => { st.status = e.target.value; st.page = 1; reload(); };
       $('#frs', el).onchange = e => { const m = e.target.value.match(/rs-\d+/i); st.kode_rs = m ? m[0].toLowerCase() : e.target.value.trim(); st.page = 1; reload(); };
+
       const byId = id => d.items.find(x => x.id === Number(id));
       const createFields = () => [
         { name: 'kode_rs', label: 'Rumah Sakit', type: 'rs', required: true, wide: true },
@@ -598,8 +1704,8 @@ const VIEWS = {
         const isCanceled = r.status === 'dibatalkan';
         return [
           { name: 'kode_rs', label: 'Rumah Sakit', type: 'rs', required: true, value: r.kode_rs, wide: true },
-          { name: 'nama_pasien', label: 'Nama Pasien', value: r.nama_pasien, locked: true, helper: 'Data input pasien — tidak dapat diubah admin.' },
-          { name: 'no_telp', label: 'No. Telepon', value: r.no_telp, locked: true, helper: 'Data input pasien — tidak dapat diubah admin.' },
+          { name: 'nama_pasien', label: 'Nama Pasien', value: r.nama_pasien, locked: true, helper: 'Data input pasien — tidak dapat diubah admin' },
+          { name: 'no_telp', label: 'No. Telepon', value: r.no_telp, locked: true, helper: 'Data input pasien — tidak dapat diubah admin' },
           { name: 'jenis_kamar', label: 'Kelas Kamar', type: 'select', options: ROOMS, value: r.jenis_kamar || 'Kelas III' },
           {
             name: 'status',
@@ -609,11 +1715,11 @@ const VIEWS = {
             value: r.status || 'menunggu',
             locked: isCanceled,
             includeIfLocked: true,
-            helper: isCanceled ? 'Booking dibatalkan tidak dapat diaktifkan kembali.' : '',
+            helper: isCanceled ? 'Booking dibatalkan tidak dapat diaktifkan kembali' : '',
           },
           { name: 'tanggal_masuk', label: 'Tanggal Masuk', type: 'date', required: true, value: r.tanggal_masuk },
           { name: 'tanggal_keluar', label: 'Tanggal Keluar (Opsional)', type: 'date', nullable: true, value: r.tanggal_keluar },
-          { name: 'catatan', label: 'Catatan Klinis / Administrasi', type: 'textarea', wide: true, value: r.catatan || '', locked: true, helper: 'Catatan input pasien — hanya untuk informasi.' },
+          { name: 'catatan', label: 'Catatan Klinis / Administrasi', type: 'textarea', wide: true, value: r.catatan || '', locked: true, helper: 'Catatan input pasien — hanya untuk informasi' },
         ];
       };
       const ad = $('#add', el);
@@ -629,7 +1735,7 @@ const VIEWS = {
         const id = b.dataset.id, r = byId(id);
         if (b.dataset.a === 'edit') openForm({
           title: 'Ubah Booking ' + r.kode_booking,
-          note: 'Admin hanya dapat mengubah Rumah Sakit, Kelas Kamar, Tanggal Masuk/Keluar, dan Status. Perubahan langsung tersinkron ke Dashboard Pasien.',
+          note: 'Admin dapat mengubah Rumah Sakit, Kelas Kamar, Tanggal Masuk/Keluar, dan Status. Perubahan langsung tersinkron ke Dashboard Pasien.',
           fields: editFields(r),
           onSubmit: async v => {
             const payload = {
@@ -644,15 +1750,16 @@ const VIEWS = {
             reload();
           },
         });
-        if (b.dataset.a === 'ok') confirmAct('Konfirmasi booking kamar ini?', async () => { await api('/bookings/' + id, { method: 'PUT', body: { status: 'dikonfirmasi' } }); toast('Booking dikonfirmasi', 'ok'); reload(); });
-        if (b.dataset.a === 'cancel') confirmAct('Batalkan booking ini? Pembatalan tidak dapat diaktifkan kembali.', async () => { await api('/bookings/' + id, { method: 'PUT', body: { status: 'dibatalkan' } }); toast('Booking dibatalkan', 'ok'); reload(); });
-        if (b.dataset.a === 'del') confirmAct('Hapus permanen booking ' + r.kode_booking + '?', async () => { await api('/bookings/' + id, { method: 'DELETE' }); toast('Booking dihapus', 'ok'); reload(); });
+        if (b.dataset.a === 'ok') confirmAct('Konfirmasi pemesanan kamar untuk ' + r.nama_pasien + '?', async () => { await api('/bookings/' + id, { method: 'PUT', body: { status: 'dikonfirmasi' } }); toast('Booking dikonfirmasi', 'ok'); reload(); }, { danger: false, title: 'Konfirmasi booking' });
+        if (b.dataset.a === 'cancel') confirmAct('Batalkan booking ' + r.kode_booking + '? Pembatalan tidak dapat diaktifkan kembali.', async () => { await api('/bookings/' + id, { method: 'PUT', body: { status: 'dibatalkan' } }); toast('Booking dibatalkan', 'ok'); reload(); }, { danger: true, title: 'Batalkan booking' });
+        if (b.dataset.a === 'del') confirmAct('Hapus permanen booking ' + r.kode_booking + '?', async () => { await api('/bookings/' + id, { method: 'DELETE' }); toast('Booking dihapus', 'ok'); reload(); }, { danger: true, title: 'Hapus booking' });
       };
     },
   },
 
   kuota: {
     label: 'Kuota Kamar',
+    icon: ICONS.kuota,
     perm: 'kuota.read',
     st: { page: 1, limit: 10 },
     async render(el) {
@@ -670,40 +1777,50 @@ const VIEWS = {
       const igdItems = igd.items || [];
       const highOcc = items.filter(r => Number(r.kapasitas) > 0 && (Number(r.terisi_hari_ini) / Number(r.kapasitas)) >= 0.85);
 
-      el.innerHTML = `<div class="head"><h1>Kuota Kamar &amp; Kontrol Darurat IGD</h1><div style="display:flex;gap:.5rem">${can('kuota.write') ? '<button class="btn" id="add-igd">+ Status IGD RS</button><button class="btn primary" id="add">+ Atur Kuota Kamar</button>' : ''}</div></div>
-      <p class="mute small">Gunakan tombol <b>- / +</b> untuk memperbarui jumlah bed secara langsung. Unit tanpa pengaturan khusus memakai kapasitas standar <b>${d.default_kapasitas}</b> kamar.</p>
-      ${highOcc.length ? `<div class="alert-bar"><b>Peringatan Kapasitas Kritis (Okupansi &ge; 85%):</b> ${highOcc.map(x => `${esc(x.nama_rs || x.rs_id)} (${esc(x.jenis_kamar)}: ${x.terisi_hari_ini}/${x.kapasitas})`).join(' · ')}</div>` : ''}
-
-      <div class="panel" style="margin-bottom:1rem">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-          <h3 style="margin:0">Status Siaga IGD Rumah Sakit (Sinkron Radar Darurat)</h3>
-          <span class="mute small">${igdItems.length} RS dikonfigurasi</span>
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Kuota Kamar &amp; Kontrol Darurat IGD</h1>
+            <p class="head-sub">Unit tanpa pengaturan khusus memakai kapasitas standar <span class="mono fw-med">${d.default_kapasitas}</span> kamar per kelas</p>
+          </div>
+          <div class="head-actions">
+            ${can('kuota.write') ? `<button class="btn" id="add-igd">${ICONS.plus}<span>Status IGD RS</span></button><button class="btn primary" id="add">${ICONS.plus}<span>Atur kuota kamar</span></button>` : ''}
+          </div>
         </div>
-        ${table([
-          { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
-          { h: 'Status IGD', f: r => `<span class="badge igd-${esc(r.status_igd)}">${esc((r.status_igd || 'normal').toUpperCase())}</span>` },
-          { h: 'Catatan Operasional', f: r => esc(r.catatan || '-') },
-          { h: 'Diperbarui', f: r => `${esc(r.updated_by || '-')} &middot; ${fmtDT(r.updated_at)}` },
-          { h: 'Ubah Cepat', cls: 'act', f: r => can('kuota.write') ? ['normal', 'siaga', 'penuh'].map(st => `<button class="btn sm" data-igd="${esc(r.rs_id)}|${st}" ${r.status_igd === st ? 'disabled' : ''}>${st.toUpperCase()}</button>`).join(' ') : '' }
-        ], igdItems, 'Seluruh rumah sakit IGD berstatus NORMAL. Klik "+ Status IGD RS" untuk mengatur status siaga.')}
-      </div>
 
-      ${tableCard([
-        { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
-        { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) },
-        { h: 'Kapasitas (Quick-Stepper)', f: r => can('kuota.write')
-          ? `<div class="stepper"><button class="step-btn" data-step="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|-1" title="Kurangi 1 bed">&minus;</button><b style="min-width:26px;text-align:center">${r.kapasitas}</b><button class="step-btn" data-step="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|1" title="Tambah 1 bed">+</button></div>`
-          : r.kapasitas },
-        { h: 'Terisi & Okupansi', f: r => {
-          const cap = Number(r.kapasitas) || 0;
-          const used = Number(r.terisi_hari_ini) || 0;
-          const pct = cap > 0 ? Math.min(100, Math.round((used / cap) * 100)) : 100;
-          const col = pct >= 85 ? 'var(--bad)' : pct >= 65 ? 'var(--warn)' : 'var(--ok)';
-          return `<div><b>${used}</b> / ${cap} <span class="small" style="color:${col};font-weight:700">(${pct}%)</span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div>`;
-        }},
-        { h: 'Sisa Bed', f: r => `<b style="color:${r.sisa_hari_ini ? 'var(--ok)' : 'var(--bad)'}">${r.sisa_hari_ini}</b>` },
-        { h: 'Aksi', cls: 'act', f: r => can('kuota.write') ? `<button class="btn sm" data-a="edit" data-i="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|${r.kapasitas}">Ubah</button> <button class="btn sm danger" data-a="del" data-i="${esc(r.rs_id)}|${esc(r.jenis_kamar)}">Hapus</button>` : '' }
-      ], items, 'Belum ada pengaturan kuota khusus; seluruh rumah sakit memakai kapasitas standar.', 'pg-kuota')}`;
+        ${highOcc.length ? `<div class="alert-bar">${ICONS.alert}<div><span class="fw-med">Peringatan kapasitas kritis (okupansi &ge; 85%):</span> ${highOcc.map(x => `${esc(x.nama_rs || x.rs_id)} (${esc(x.jenis_kamar)}: <span class="mono">${x.terisi_hari_ini}/${x.kapasitas}</span>)`).join(' · ')}</div></div>` : ''}
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Status Siaga IGD Rumah Sakit</h3>
+            <span class="mute small mono">${igdItems.length} RS dikonfigurasi</span>
+          </div>
+          ${table([
+            { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+            { h: 'Status IGD', f: r => `<span class="badge igd-${esc(r.status_igd)}"><span class="dot"></span>${esc((r.status_igd || 'normal').toUpperCase())}</span>` },
+            { h: 'Catatan Operasional', f: r => esc(r.catatan || '-') },
+            { h: 'Diperbarui', f: r => `${esc(r.updated_by || '-')} &middot; <span class="small">${fmtDT(r.updated_at)}</span>` },
+            { h: 'Ubah Cepat', cls: 'act', f: r => can('kuota.write') ? `<div class="act-group">${['normal', 'siaga', 'penuh'].map(stOpt => `<button class="btn sm" data-igd="${esc(r.rs_id)}|${stOpt}" ${r.status_igd === stOpt ? 'disabled' : ''}>${stOpt.toUpperCase()}</button>`).join('')}</div>` : '' }
+          ], igdItems, 'Seluruh rumah sakit IGD berstatus NORMAL')}
+        </div>
+
+        ${tableCard([
+          { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+          { h: 'Kelas Kamar', f: r => esc(r.jenis_kamar) },
+          { h: 'Kapasitas', f: r => can('kuota.write')
+            ? `<div class="stepper"><button class="step-btn" data-step="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|-1" title="Kurangi 1 bed" aria-label="Kurangi 1 bed">${ICONS.minus}</button><span class="mono fw-med" style="min-width:28px;text-align:center">${r.kapasitas}</span><button class="step-btn" data-step="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|1" title="Tambah 1 bed" aria-label="Tambah 1 bed">${ICONS.plus}</button></div>`
+            : `<span class="mono">${r.kapasitas}</span>` },
+          { h: 'Terisi & Okupansi', f: r => {
+            const cap = Number(r.kapasitas) || 0;
+            const used = Number(r.terisi_hari_ini) || 0;
+            const pct = cap > 0 ? Math.min(100, Math.round((used / cap) * 100)) : 100;
+            const col = pct >= 85 ? 'var(--bad)' : pct >= 65 ? 'var(--warn)' : 'var(--ok)';
+            return `<div class="mono small"><span class="fw-med">${used}</span> / ${cap} <span style="color:${col};font-weight:500">(${pct}%)</span></div><div class="bar" style="margin-top:4px"><i style="width:${pct}%;background:${col}"></i></div>`;
+          }},
+          { h: 'Sisa Bed', f: r => `<span class="mono fw-med" style="color:${r.sisa_hari_ini ? 'var(--ok)' : 'var(--bad)'}">${r.sisa_hari_ini}</span>` },
+          { h: 'Aksi', cls: 'act', f: r => can('kuota.write') ? `<div class="act-group"><button class="btn sm" data-a="edit" data-i="${esc(r.rs_id)}|${esc(r.jenis_kamar)}|${r.kapasitas}">Ubah</button><button class="btn sm danger" data-a="del" data-i="${esc(r.rs_id)}|${esc(r.jenis_kamar)}">Hapus</button></div>` : '' }
+        ], items, 'Belum ada pengaturan kuota khusus; seluruh rumah sakit memakai kapasitas standar', 'pg-kuota')}
+      </div>`;
 
       renderPagination($('#pg-kuota', el), {
         total,
@@ -772,13 +1889,14 @@ const VIEWS = {
           await api(`/kuota/${encodeURIComponent(rs)}/${encodeURIComponent(j)}`, { method: 'DELETE' });
           toast('Kuota dihapus', 'ok');
           reload();
-        });
+        }, { danger: true, title: 'Kembalikan kuota standar' });
       };
     },
   },
 
   jadwal: {
     label: 'Jadwal Dokter',
+    icon: ICONS.jadwal,
     perm: 'jadwal.read',
     st: { page: 1, limit: 10 },
     async render(el) {
@@ -790,16 +1908,28 @@ const VIEWS = {
       const total = Number(d.total ?? items.length) || 0;
       const clamped = clampEmptyPage(st.page, st.limit, items, total);
       if (clamped !== null) { st.page = clamped; return reload(); }
-      el.innerHTML = `<div class="head"><h1>Jadwal Praktik Dokter</h1>${can('jadwal.write') ? '<button class="btn primary" id="add">+ Tambah Jadwal</button>' : ''}</div>
-      ${tableCard([
-        { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
-        { h: 'Dokter', f: r => `<b>${esc(r.nama_dokter)}</b><br><span class="mute small">${esc(r.spesialisasi)}</span>` },
-        { h: 'Hari', f: r => HARI[r.hari] },
-        { h: 'Jam Praktik', f: r => `${r.jam_mulai}–${r.jam_selesai}` },
-        { h: 'Kuota / Sesi', f: r => r.kuota_per_sesi },
-        { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}">${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
-        { h: 'Aksi', cls: 'act', f: r => can('jadwal.write') ? `<button class="btn sm" data-a="edit" data-id="${r.id}">Ubah</button> <button class="btn sm danger" data-a="del" data-id="${r.id}">Hapus</button>` : '' }
-      ], items, 'Belum ada jadwal praktik.', 'pg-jadwal')}`;
+
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Jadwal Praktik Dokter</h1>
+            <p class="head-sub">Pengaturan sesi poliklinik dan kuota konsultasi harian</p>
+          </div>
+          <div class="head-actions">
+            ${can('jadwal.write') ? `<button class="btn primary" id="add">${ICONS.plus}<span>Tambah jadwal</span></button>` : ''}
+          </div>
+        </div>
+        ${tableCard([
+          { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+          { h: 'Dokter', f: r => `<span class="fw-med">${esc(r.nama_dokter)}</span><br><span class="mute small">${esc(r.spesialisasi)}</span>` },
+          { h: 'Hari', f: r => HARI[r.hari] },
+          { h: 'Jam Praktik', f: r => `<span class="mono small">${r.jam_mulai}–${r.jam_selesai}</span>` },
+          { h: 'Kuota / Sesi', f: r => `<span class="mono">${r.kuota_per_sesi}</span>` },
+          { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}"><span class="dot"></span>${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
+          { h: 'Aksi', cls: 'act', f: r => can('jadwal.write') ? `<div class="act-group"><button class="btn sm" data-a="edit" data-id="${r.id}">Ubah</button><button class="btn sm danger" data-a="del" data-id="${r.id}">Hapus</button></div>` : '' }
+        ], items, 'Belum ada jadwal praktik', 'pg-jadwal')}
+      </div>`;
+
       renderPagination($('#pg-jadwal', el), {
         total,
         page: st.page,
@@ -807,6 +1937,7 @@ const VIEWS = {
         onPageChange: p => { st.page = p; reload(); },
         onLimitChange: l => { st.limit = l; st.page = 1; reload(); },
       });
+
       const fields = (r = {}) => [
         { name: 'rs_id', label: 'Rumah Sakit', type: 'rs', required: true, value: r.rs_id, wide: true },
         { name: 'nama_dokter', label: 'Nama Dokter', required: true, value: r.nama_dokter },
@@ -831,6 +1962,7 @@ const VIEWS = {
 
   reservasi: {
     label: 'Antrean Poliklinik',
+    icon: ICONS.reservasi,
     perm: 'reservasi.read',
     st: { page: 1, limit: 10, status: '', q: '', todayOnly: false },
     async render(el) {
@@ -843,22 +1975,40 @@ const VIEWS = {
       const todayStr = new Date().toISOString().slice(0, 10);
       const items = st.todayOnly ? (d.items || []).filter(r => String(r.tanggal || '').startsWith(todayStr)) : (d.items || []);
 
-      el.innerHTML = `<div class="head"><h1>Reservasi &amp; Antrean Poliklinik</h1><div style="display:flex;gap:.5rem"><button class="btn ${st.todayOnly ? 'primary' : ''}" id="rtoday">Jadwal Hari Ini</button>${can('reservasi.write') ? '<button class="btn" id="close-exp" title="Jalankan Stored Procedure tutup antrean lewat tanggal">Tutup Antrean Kedaluwarsa</button>' : ''}</div></div>
-      <div class="filters"><input id="q" placeholder="Cari pasien / kode / telepon" value="${esc(st.q)}">
-        <select id="fs"><option value="">Semua status</option>${['menunggu', 'dikonfirmasi', 'selesai', 'dibatalkan'].map(x => `<option ${st.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-      ${tableCard([
-        { h: 'Kode', f: r => `<button class="btn sm" data-copy="${esc(r.kode_reservasi)}" title="Salin kode tiket" style="font-family:monospace">${esc(r.kode_reservasi)}</button><br><span class="mute small">${fmtDT(r.created_at)}</span>` },
-        { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
-        { h: 'Dokter', f: r => `${esc(r.nama_dokter)}<br><span class="mute small">${esc(r.spesialisasi)} &middot; ${r.jam_mulai}–${r.jam_selesai}</span>` },
-        { h: 'Pasien', f: r => `${esc(r.nama_pasien)}<br><span class="mute small">${esc(r.no_telp)}</span>` },
-        { h: 'Tanggal', f: r => esc(r.tanggal) },
-        { h: 'Status', f: r => badge(r.status) },
-        { h: 'Verifikasi Cepat', cls: 'act', f: r => can('reservasi.write') ? `
-          ${r.status === 'menunggu' ? `<button class="btn sm primary" data-qst="${r.id}|dikonfirmasi">Check-in</button> ` : ''}
-          ${r.status === 'dikonfirmasi' ? `<button class="btn sm" data-qst="${r.id}|selesai" style="border-color:var(--ok);color:var(--ok)">Selesai</button> ` : ''}
-          <select data-st="${r.id}" style="width:auto">${['menunggu', 'dikonfirmasi', 'selesai', 'dibatalkan'].map(x => `<option ${x === r.status ? 'selected' : ''}>${x}</option>`).join('')}</select>
-          <button class="btn sm danger" data-del="${r.id}">Hapus</button>` : '' }
-      ], items, 'Belum ada reservasi poliklinik.', 'pg-reservasi')}`;
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Reservasi &amp; Antrean Poliklinik</h1>
+            <p class="head-sub">Check-in kunjungan rawat jalan dan pembaruan status tiket pasien</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ${st.todayOnly ? 'primary' : ''}" id="rtoday">Jadwal hari ini</button>
+            ${can('reservasi.write') ? '<button class="btn" id="close-exp" title="Tutup otomatis antrean yang melewati tanggal kunjungan">Tutup antrean kedaluwarsa</button>' : ''}
+          </div>
+        </div>
+        <div class="filters">
+          <div class="search-box">
+            ${ICONS.search}
+            <input id="q" data-shortcut-search placeholder="Cari pasien, kode, atau telepon" value="${esc(st.q)}">
+            <kbd class="kbd" title="Tekan / untuk mencari">/</kbd>
+          </div>
+          <select id="fs"><option value="">Semua status</option>${['menunggu', 'dikonfirmasi', 'selesai', 'dibatalkan'].map(x => `<option ${st.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        </div>
+        ${tableCard([
+          { h: 'Kode', f: r => `<button class="btn sm mono" data-copy="${esc(r.kode_reservasi)}" title="Salin kode tiket">${ICONS.copy}<span>${esc(r.kode_reservasi)}</span></button><br><span class="mute small">${fmtDT(r.created_at)}</span>` },
+          { h: 'Rumah Sakit', f: r => rsLabel(r.rs_id, r.nama_rs) },
+          { h: 'Dokter', f: r => `<span class="fw-med">${esc(r.nama_dokter)}</span><br><span class="mute small">${esc(r.spesialisasi)} &middot; <span class="mono">${r.jam_mulai}–${r.jam_selesai}</span></span>` },
+          { h: 'Pasien', f: r => `<span class="fw-med">${esc(r.nama_pasien)}</span><br><span class="mute small mono">${esc(r.no_telp)}</span>` },
+          { h: 'Tanggal', f: r => `<span class="mono small">${esc(r.tanggal)}</span>` },
+          { h: 'Status', f: r => badge(r.status) },
+          { h: 'Verifikasi Cepat', cls: 'act', f: r => can('reservasi.write') ? `<div class="act-group">
+            ${r.status === 'menunggu' ? `<button class="btn sm primary" data-qst="${r.id}|dikonfirmasi">Check-in</button>` : ''}
+            ${r.status === 'dikonfirmasi' ? `<button class="btn sm" data-qst="${r.id}|selesai" style="border-color:rgba(4,120,87,.35);color:var(--ok)">Selesai</button>` : ''}
+            <select data-st="${r.id}" style="width:auto;min-height:28px;height:28px;padding:0 8px;font-size:12px">${['menunggu', 'dikonfirmasi', 'selesai', 'dibatalkan'].map(x => `<option ${x === r.status ? 'selected' : ''}>${x}</option>`).join('')}</select>
+            <button class="btn sm danger" data-del="${r.id}">Hapus</button></div>` : '' }
+        ], items, 'Belum ada reservasi poliklinik', 'pg-reservasi')}
+      </div>`;
+
       renderPagination($('#pg-reservasi', el), {
         total,
         page: st.page,
@@ -866,6 +2016,7 @@ const VIEWS = {
         onPageChange: p => { st.page = p; reload(); },
         onLimitChange: l => { st.limit = l; st.page = 1; reload(); },
       });
+
       let t;
       $('#q', el).oninput = e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value.trim(); st.page = 1; reload(); }, 350); };
       $('#fs', el).onchange = e => { st.status = e.target.value; st.page = 1; reload(); };
@@ -876,7 +2027,7 @@ const VIEWS = {
         const res = await api('/reservasi/tutup-kedaluwarsa', { method: 'POST' });
         toast(res.message || 'Antrean kedaluwarsa berhasil ditutup', 'ok');
         reload();
-      });
+      }, { danger: false, title: 'Tutup antrean kedaluwarsa' });
 
       el.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
         navigator.clipboard?.writeText(b.dataset.copy);
@@ -900,7 +2051,7 @@ const VIEWS = {
           reload();
         } catch (e) { toast(e.message, 'err'); reload(); }
       });
-      el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => confirmAct('Hapus reservasi ini?', async () => {
+      el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => confirmAct('Hapus reservasi ini secara permanen?', async () => {
         await api('/reservasi/' + b.dataset.del, { method: 'DELETE' });
         toast('Reservasi dihapus', 'ok');
         reload();
@@ -910,6 +2061,7 @@ const VIEWS = {
 
   users: {
     label: 'Pengguna & Hak Akses',
+    icon: ICONS.users,
     perm: 'user.manage',
     st: { tab: 'staff', q: '', staffPage: 1, staffLimit: 10, patPage: 1, patLimit: 10 },
     async render(el) {
@@ -933,44 +2085,59 @@ const VIEWS = {
         if (clamped !== null) { st.patPage = clamped; return reload(); }
       }
 
-      const matrixHtml = `<div class="panel"><h3>Matriks Peran &amp; Hak Akses</h3>
-        ${roles.map(r => `<p style="margin:.45rem 0 .65rem"><b>${esc(r.kode)}</b> <span class="mute small">&mdash; ${esc(r.deskripsi)}</span><br>${r.permissions.map(p => `<span class="perm-pill">${esc(p)}</span>`).join('')}</p>`).join('')}
+      const matrixHtml = `<div class="panel">
+        <div class="panel-head"><h3>Matriks Peran &amp; Hak Akses</h3></div>
+        ${roles.map(r => `<div style="margin-bottom:12px"><span class="fw-med mono">${esc(r.kode)}</span> <span class="mute small">&mdash; ${esc(r.deskripsi)}</span><div>${r.permissions.map(p => `<span class="perm-pill">${esc(p)}</span>`).join('')}</div></div>`).join('')}
       </div>`;
 
       const tabsHtml = `<div class="tabs" role="tablist">
-        <button type="button" class="tab-btn ${st.tab === 'staff' ? 'on' : ''}" data-utab="staff">Admin &amp; Operator <span class="tab-count">${staffTotal}</span></button>
-        <button type="button" class="tab-btn ${st.tab === 'patients' ? 'on' : ''}" data-utab="patients">Pasien Portal <span class="tab-count">${patTotal}</span></button>
+        <button type="button" class="tab-btn ${st.tab === 'staff' ? 'on' : ''}" data-utab="staff"><span>Admin &amp; Operator</span><span class="tab-count">${staffTotal}</span></button>
+        <button type="button" class="tab-btn ${st.tab === 'patients' ? 'on' : ''}" data-utab="patients"><span>Pasien Portal</span><span class="tab-count">${patTotal}</span></button>
       </div>`;
 
       let contentHtml = '';
       if (st.tab === 'staff') {
         contentHtml = tableCard([
-          { h: 'Username', f: r => `<b>${esc(r.username)}</b><br><span class="mute small">${esc(r.nama_lengkap)}</span>` },
-          { h: 'Peran & Cakupan RS', f: r => `<span class="badge b-role-staff">${esc(r.role_kode)}</span>${r.scoped_rs_id ? `<br><span class="badge" style="margin-top:.25rem">RS: ${esc(r.scoped_rs_id)}</span>` : '<br><span class="mute small">Semua RS</span>'}` },
-          { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}">${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
-          { h: 'Login Terakhir', f: r => fmtDT(r.last_login) },
-          { h: 'Aksi', cls: 'act', f: r => `<button class="btn sm" data-a="edit-staff" data-id="${r.id}">Ubah</button> ${r.id !== S.me.id ? `<button class="btn sm danger" data-a="del-staff" data-id="${r.id}">Hapus</button>` : ''}` }
-        ], u.items, 'Belum ada akun admin/operator.', 'pg-staff');
+          { h: 'Username', f: r => `<span class="fw-med mono">${esc(r.username)}</span><br><span class="mute small">${esc(r.nama_lengkap)}</span>` },
+          { h: 'Peran & Cakupan RS', f: r => `<span class="badge b-role-staff">${esc(r.role_kode)}</span>${r.scoped_rs_id ? `<br><span class="badge mono" style="margin-top:4px">RS: ${esc(r.scoped_rs_id)}</span>` : '<br><span class="mute small">Semua RS</span>'}` },
+          { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}"><span class="dot"></span>${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
+          { h: 'Login Terakhir', f: r => `<span class="small">${fmtDT(r.last_login)}</span>` },
+          { h: 'Aksi', cls: 'act', f: r => `<div class="act-group"><button class="btn sm" data-a="edit-staff" data-id="${r.id}">Ubah</button>${r.id !== S.me.id ? `<button class="btn sm danger" data-a="del-staff" data-id="${r.id}">Hapus</button>` : ''}</div>` }
+        ], u.items, 'Belum ada akun admin atau operator', 'pg-staff');
       } else {
         contentHtml = `
           <div class="filters">
-            <input id="pq" style="min-width:260px" placeholder="Cari nama, username, email, atau no. telepon pasien" value="${esc(st.q)}">
+            <div class="search-box" style="min-width:280px">
+              ${ICONS.search}
+              <input id="pq" data-shortcut-search placeholder="Cari nama, username, email, atau telepon" value="${esc(st.q)}">
+              <kbd class="kbd" title="Tekan / untuk mencari">/</kbd>
+            </div>
           </div>
           ${tableCard([
-            { h: 'Nama & Username', f: r => `<div class="user-cell">${avatarHtml(r.avatar_url, r.nama_lengkap)}<div><b>${esc(r.nama_lengkap)}</b><br><span class="mute small">@${esc(r.username)}</span></div></div>` },
-            { h: 'Email & Metode Masuk', f: r => `<span>${esc(r.email)}</span><br><span class="badge ${r.auth_provider === 'google' ? 'b-google' : 'b-local'}" style="margin-top:.2rem">${r.auth_provider === 'google' ? 'Google' : 'Manual'}</span>` },
-            { h: 'No. Telepon', f: r => esc(r.no_telp || '-') },
+            { h: 'Nama & Username', f: r => `<div class="user-cell">${avatarHtml(r.avatar_url, r.nama_lengkap)}<div><span class="fw-med">${esc(r.nama_lengkap)}</span><br><span class="mute small mono">@${esc(r.username)}</span></div></div>` },
+            { h: 'Email & Metode Masuk', f: r => `<span>${esc(r.email)}</span><br><span class="badge ${r.auth_provider === 'google' ? 'b-google' : 'b-local'}" style="margin-top:4px">${r.auth_provider === 'google' ? 'Google' : 'Manual'}</span>` },
+            { h: 'No. Telepon', f: r => `<span class="mono small">${esc(r.no_telp || '-')}</span>` },
             { h: 'Peran', f: r => `<span class="badge ${r.role && r.role !== 'pasien' ? 'b-role-staff' : 'b-role-pasien'}">${esc(r.role || 'pasien')}</span>` },
-            { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}">${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
+            { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}"><span class="dot"></span>${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
             { h: 'Tanggal Daftar', f: r => `<span class="small">${fmtDT(r.created_at)}</span>` },
-            { h: 'Aksi', cls: 'act', f: r => `<button class="btn sm" data-a="edit-pat" data-id="${r.id}">Ubah</button> <button class="btn sm danger" data-a="del-pat" data-id="${r.id}">Hapus</button>` }
-          ], pat.items, 'Belum ada akun pasien yang cocok.', 'pg-patients')}`;
+            { h: 'Aksi', cls: 'act', f: r => `<div class="act-group"><button class="btn sm" data-a="edit-pat" data-id="${r.id}">Ubah</button><button class="btn sm danger" data-a="del-pat" data-id="${r.id}">Hapus</button></div>` }
+          ], pat.items, 'Belum ada akun pasien yang cocok', 'pg-patients')}`;
       }
 
-      el.innerHTML = `<div class="head"><h1>Pengguna &amp; Hak Akses</h1>${st.tab === 'staff' ? '<button class="btn primary" id="add">+ Tambah Pengguna</button>' : ''}</div>
-      ${matrixHtml}
-      ${tabsHtml}
-      ${contentHtml}`;
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Pengguna &amp; Hak Akses</h1>
+            <p class="head-sub">Kelola otorisasi staf operasional dan akun pasien portal CariSehat</p>
+          </div>
+          <div class="head-actions">
+            ${st.tab === 'staff' ? `<button class="btn primary" id="add">${ICONS.plus}<span>Tambah pengguna</span></button>` : ''}
+          </div>
+        </div>
+        ${matrixHtml}
+        ${tabsHtml}
+        ${contentHtml}
+      </div>`;
 
       el.querySelectorAll('[data-utab]').forEach(btn => {
         btn.onclick = () => {
@@ -1043,7 +2210,7 @@ const VIEWS = {
           });
         } else if (act === 'del-staff') {
           const r = u.items.find(x => x.id === id);
-          confirmAct('Hapus pengguna ' + r.username + '?', async () => {
+          confirmAct('Hapus pengguna ' + r.username + ' secara permanen?', async () => {
             await api('/users/' + id, { method: 'DELETE' });
             toast('Pengguna dihapus', 'ok');
             reload();
@@ -1055,8 +2222,8 @@ const VIEWS = {
             ${avatarHtml(r.avatar_url, r.nama_lengkap)}
             <div class="patient-meta">
               <b>${esc(r.nama_lengkap)}</b> <span class="badge ${r.auth_provider === 'google' ? 'b-google' : 'b-local'}">${r.auth_provider === 'google' ? 'Google' : 'Manual'}</span><br>
-              ID #${r.id} &middot; Terdaftar: ${fmtDT(r.created_at)}<br>
-              Aktivitas: ${r.total_booking_kamar ?? 0} Booking Kamar &middot; ${r.total_reservasi_poli ?? 0} Reservasi Poli
+              <span class="mono">ID #${r.id}</span> &middot; Terdaftar: ${fmtDT(r.created_at)}<br>
+              Aktivitas: <span class="mono">${r.total_booking_kamar ?? 0}</span> Booking Kamar &middot; <span class="mono">${r.total_reservasi_poli ?? 0}</span> Reservasi Poli
             </div>
           </div>`;
           openForm({
@@ -1128,6 +2295,7 @@ const VIEWS = {
 
   audit: {
     label: 'Log Aktivitas',
+    icon: ICONS.audit,
     perm: 'audit.read',
     st: { page: 1, limit: 20, tabel: '', aktor: '' },
     async render(el) {
@@ -1137,25 +2305,40 @@ const VIEWS = {
       const total = Number(d.total) || 0;
       const clamped = clampEmptyPage(st.page, st.limit, d.items, total);
       if (clamped !== null) { st.page = clamped; return reload(); }
-      el.innerHTML = `<div class="head"><h1>Log Aktivitas Operasional</h1></div><p class="mute small">Catatan perubahan data operasional sistem secara otomatis untuk keperluan pengawasan.</p>
-      <div class="filters"><select id="ft"><option value="">Semua kategori data</option>${[
-        ['booking_kamar', 'Booking Kamar'],
-        ['kuota_kamar', 'Kuota Kamar'],
-        ['jadwal_konsultasi', 'Jadwal Dokter'],
-        ['reservasi_konsultasi', 'Reservasi Poliklinik'],
-        ['admin_users', 'Pengguna Admin'],
-        ['users', 'Pasien Portal'],
-      ].map(([val, lab]) => `<option value="${val}" ${st.tabel === val ? 'selected' : ''}>${lab}</option>`).join('')}</select>
-        <input id="fa" placeholder="Filter operator (username)" value="${esc(st.aktor)}"></div>
-      ${tableCard([
-        { h: 'Waktu', f: r => fmtDT(r.waktu) },
-        { h: 'Operator', f: r => esc(r.aktor) },
-        { h: 'Tindakan', f: r => `<span class="badge">${esc(r.aksi)}</span>` },
-        { h: 'Modul Data', f: r => esc(r.tabel) },
-        { h: 'ID Data', f: r => esc(r.record_id) },
-        { h: 'Perubahan (Visual Diff)', f: r => `${renderAuditDiff(r.data_lama, r.data_baru)}<details style="margin-top:.3rem"><summary class="small mute">JSON lengkap</summary>${r.data_lama ? `<div class="small mute">Sebelum</div><pre>${esc(JSON.stringify(r.data_lama, null, 1))}</pre>` : ''}${r.data_baru ? `<div class="small mute">Sesudah</div><pre>${esc(JSON.stringify(r.data_baru, null, 1))}</pre>` : ''}</details>` },
-        { h: 'Aksi', f: r => `<button class="btn sm" data-rb="${r.id}" title="Kembalikan data sebelum perubahan ini">Pulihkan</button>` }
-      ], d.items, 'Belum ada catatan aktivitas.', 'pg-audit')}`;
+
+      el.innerHTML = `<div class="view-shell">
+        <div class="head">
+          <div class="head-title">
+            <h1>Log Aktivitas Operasional</h1>
+            <p class="head-sub">Rekam jejak perubahan data operasional sistem dan pemulihan versi</p>
+          </div>
+        </div>
+        <div class="filters">
+          <select id="ft"><option value="">Semua kategori data</option>${[
+            ['booking_kamar', 'Booking Kamar'],
+            ['kuota_kamar', 'Kuota Kamar'],
+            ['jadwal_konsultasi', 'Jadwal Dokter'],
+            ['reservasi_konsultasi', 'Reservasi Poliklinik'],
+            ['admin_users', 'Pengguna Admin'],
+            ['users', 'Pasien Portal'],
+          ].map(([val, lab]) => `<option value="${val}" ${st.tabel === val ? 'selected' : ''}>${lab}</option>`).join('')}</select>
+          <div class="search-box">
+            ${ICONS.search}
+            <input id="fa" data-shortcut-search placeholder="Filter operator (username)" value="${esc(st.aktor)}">
+            <kbd class="kbd" title="Tekan / untuk mencari">/</kbd>
+          </div>
+        </div>
+        ${tableCard([
+          { h: 'Waktu', f: r => `<span class="small">${fmtDT(r.waktu)}</span>` },
+          { h: 'Operator', f: r => `<span class="mono small fw-med">${esc(r.aktor)}</span>` },
+          { h: 'Tindakan', f: r => `<span class="badge">${esc(r.aksi)}</span>` },
+          { h: 'Modul Data', f: r => `<span class="mono small">${esc(r.tabel)}</span>` },
+          { h: 'ID Data', f: r => `<span class="mono small">${esc(r.record_id)}</span>` },
+          { h: 'Perubahan', f: r => `${renderAuditDiff(r.data_lama, r.data_baru)}<details style="margin-top:4px"><summary class="small mute" style="cursor:pointer">JSON lengkap</summary>${r.data_lama ? `<div class="small mute" style="margin-top:4px">Sebelum</div><pre>${esc(JSON.stringify(r.data_lama, null, 1))}</pre>` : ''}${r.data_baru ? `<div class="small mute" style="margin-top:4px">Sesudah</div><pre>${esc(JSON.stringify(r.data_baru, null, 1))}</pre>` : ''}</details>` },
+          { h: 'Aksi', cls: 'act', f: r => `<button class="btn sm" data-rb="${r.id}" title="Kembalikan data sebelum perubahan ini">Pulihkan</button>` }
+        ], d.items, 'Belum ada catatan aktivitas', 'pg-audit')}
+      </div>`;
+
       renderPagination($('#pg-audit', el), {
         total,
         page: st.page,
@@ -1163,6 +2346,7 @@ const VIEWS = {
         onPageChange: p => { st.page = p; reload(); },
         onLimitChange: l => { st.limit = l; st.page = 1; reload(); },
       });
+
       el.querySelectorAll('[data-rb]').forEach(btn => {
         btn.onclick = () => {
           const aid = btn.dataset.rb;
@@ -1170,7 +2354,7 @@ const VIEWS = {
             const res = await api(`/audit/${aid}/rollback`, { method: 'POST' });
             toast(res.message || 'Data berhasil dipulihkan', 'ok');
             reload();
-          });
+          }, { danger: false, title: 'Pulihkan data audit' });
         };
       });
       $('#ft', el).onchange = e => { st.tabel = e.target.value; st.page = 1; reload(); };
@@ -1186,19 +2370,22 @@ async function show(id) {
   if (!v || !can(v.perm)) return;
   S.view = id;
   renderNav();
+  const crumb = $('#crumb-cur');
+  if (crumb) crumb.textContent = v.label;
   const el = $('#view');
-  el.innerHTML = '<p class="mute">Memuat data&hellip;</p>';
+  el.innerHTML = '<div class="view-shell"><p class="mute">Memuat data&hellip;</p></div>';
   try {
     await v.render(el);
+    requestAnimationFrame(updateScrollDepth);
   } catch (e) {
-    el.innerHTML = `<div class="panel"><b>Gagal memuat halaman.</b><p class="mute">${esc(e.message)}</p></div>`;
+    el.innerHTML = `<div class="view-shell"><div class="panel"><span class="fw-med">Gagal memuat halaman</span><p class="mute" style="margin:4px 0 0">${esc(e.message)}</p></div></div>`;
   }
 }
 
 function renderNav() {
   $('#nav').innerHTML = Object.entries(VIEWS)
     .filter(([, v]) => can(v.perm))
-    .map(([id, v]) => `<button data-v="${id}" class="${S.view === id ? 'on' : ''}">${esc(v.label)}</button>`)
+    .map(([id, v]) => `<button data-v="${id}" class="${S.view === id ? 'on' : ''}">${v.icon}<span>${esc(v.label)}</span></button>`)
     .join('');
   $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.v));
 }

@@ -33,6 +33,34 @@ from app.services.admin_auth import (
 )
 from app.services.availability_service import ROOM_TYPES, hospital_name
 
+from pathlib import Path
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
+
+page_router = APIRouter(include_in_schema=False)
+
+BASE_DIR = Path(__file__).resolve().parent.parent  # sesuaikan ke root D:\WSBD\K7
+ADMIN_DIST = BASE_DIR / "admin-ui" / "dist"
+LEGACY_ADMIN_HTML = BASE_DIR / "frontend" / "admin.html"  # sesuaikan path admin.html lama
+
+
+@page_router.get("/admin")
+@page_router.get("/admin/{full_path:path}")
+async def serve_admin_spa(full_path: str = ""):
+    dist_index = ADMIN_DIST / "index.html"
+    if not dist_index.is_file():
+        if LEGACY_ADMIN_HTML.is_file():
+            return FileResponse(LEGACY_ADMIN_HTML)
+        raise HTTPException(status_code=404, detail="Admin UI belum tersedia")
+
+    if full_path:
+        dist_root = ADMIN_DIST.resolve()
+        candidate = (ADMIN_DIST / full_path).resolve()
+        if dist_root in candidate.parents and candidate.is_file():
+            return FileResponse(candidate)
+
+    return FileResponse(dist_index)
+
 router = APIRouter(prefix="/api/admin", tags=["Admin"])
 ui_router = APIRouter()
 
@@ -246,11 +274,36 @@ class UlasanModerasiPatch(BaseModel):
 
 # ─── UI ──────────────────────────────────────────────────────────────────────
 
-@ui_router.get("/admin", response_class=HTMLResponse, include_in_schema=False)
-@ui_router.get("/admin/", response_class=HTMLResponse, include_in_schema=False)
-def admin_page():
-    html = (Path(__file__).resolve().parents[1] / "templates" / "admin.html").read_text(encoding="utf-8")
-    return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY"})
+from fastapi.responses import FileResponse
+
+_DOCKER_ADMIN_DIST = Path("/admin-ui/dist")
+_LOCAL_ADMIN_DIST = Path(__file__).resolve().parents[3] / "admin-ui" / "dist"
+_LEGACY_ADMIN_HTML = Path(__file__).resolve().parents[1] / "templates" / "admin.html"
+
+
+def _get_admin_dist() -> Path:
+    return _DOCKER_ADMIN_DIST if _DOCKER_ADMIN_DIST.is_dir() else _LOCAL_ADMIN_DIST
+
+
+@ui_router.get("/admin", include_in_schema=False)
+@ui_router.get("/admin/{full_path:path}", include_in_schema=False)
+def admin_page(full_path: str = ""):
+    dist_dir = _get_admin_dist()
+    dist_index = dist_dir / "index.html"
+    if not dist_index.is_file():
+        html = _LEGACY_ADMIN_HTML.read_text(encoding="utf-8")
+        return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY"})
+
+    if full_path:
+        dist_root = dist_dir.resolve()
+        candidate = (dist_dir / full_path).resolve()
+        if dist_root in candidate.parents and candidate.is_file():
+            return FileResponse(candidate)
+
+    return FileResponse(
+        dist_index,
+        headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY"},
+    )
 
 
 # ─── Auth ────────────────────────────────────────────────────────────────────

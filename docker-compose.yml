@@ -51,11 +51,18 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     ports:
       - "127.0.0.1:8000:8000"
+    # volumes:
+    #   - ./backend/app:/code/app
+    #   - ./frontend:/frontend:ro
+    #   - ./semantic:/semantic:ro
+    #   - ./database:/database:ro # migrasi SQL dijalankan otomatis saat start
+
     volumes:
       - ./backend/app:/code/app
       - ./frontend:/frontend:ro
       - ./semantic:/semantic:ro
       - ./database:/database:ro # migrasi SQL dijalankan otomatis saat start
+      - ./admin-ui/dist:/admin-ui/dist:ro
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 volumes:
