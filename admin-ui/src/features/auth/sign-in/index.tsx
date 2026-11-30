@@ -30,8 +30,7 @@ export function SignIn() {
         </CardContent>
         <CardFooter>
           <p className='text-xs text-muted-foreground'>
-            Akses khusus staf dan operator terotorisasi CariSehat Sumatera
-            Utara.
+            Akses khusus staf dan operator terotorisasi CariSehat.
           </p>
         </CardFooter>
       </Card>

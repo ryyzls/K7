@@ -16,6 +16,8 @@ from sqlalchemy.exc import DBAPIError, IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.database.orm_models import User
+from app.routers.auth_pasien import require_booking_user
 from app.services.availability_service import hospital_name
 
 router = APIRouter(prefix="/api/konsultasi", tags=["Konsultasi"])
@@ -60,9 +62,10 @@ def jadwal_rs(kode_rs: str, tanggal: datetime.date | None = None, db: Session = 
     return {"kode_rs": kode_rs, "tanggal": tanggal, "items": [dict(r) for r in rows]}
 
 
-@router.post("/reservasi", status_code=201, summary="Buat reservasi konsultasi (transaksi ACID)")
+@router.post("/reservasi", status_code=201, summary="Buat reservasi konsultasi (wajib login pasien, transaksi ACID)")
 def buat_reservasi(data: ReservasiCreate, db: Session = Depends(get_db),
-                   idempotency_key: Annotated[str | None, Header(min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")] = None):
+                   idempotency_key: Annotated[str | None, Header(min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")] = None,
+                   current_user: User = Depends(require_booking_user)):
     idem = hashlib.sha256(idempotency_key.encode()).hexdigest() if idempotency_key else None
     for _ in range(5):
         kode = _kode()
@@ -72,6 +75,10 @@ def buat_reservasi(data: ReservasiCreate, db: Session = Depends(get_db),
                 dict(kode=kode, jadwal=data.jadwal_id, pasien=data.nama_pasien, telp=data.no_telp,
                      tgl=data.tanggal, keluhan=data.keluhan, idem=idem),
             ).scalar_one()
+            db.execute(
+                text("UPDATE reservasi_konsultasi SET user_id = :uid WHERE id = :id"),
+                {"uid": current_user.id, "id": new_id},
+            )
             row = db.execute(
                 text("SELECT id, kode_reservasi, jadwal_id, rs_id, nama_pasien, no_telp, tanggal, keluhan, status, created_at "
                      "FROM reservasi_konsultasi WHERE id = :id"), {"id": new_id}).mappings().one()

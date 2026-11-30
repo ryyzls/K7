@@ -53,7 +53,10 @@ import { HospitalSelect } from '@/components/hospital-select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface BookingItem {
@@ -267,7 +270,7 @@ export function BookingPage() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Booking Kamar</span>
         </div>
@@ -320,40 +323,49 @@ export function BookingPage() {
         </div>
 
         {/* Filter Bar */}
-        <div className='mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
-          <div className='relative lg:col-span-2'>
-            <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder='Cari nama pasien, kode booking, atau telepon...'
-              className='pl-9'
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <div className='grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+            <div className='relative lg:col-span-2'>
+              <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+              <Input
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder='Cari nama pasien, kode booking, atau telepon...'
+                className='pl-9'
+              />
+            </div>
+            <Select
+              value={status || 'all'}
+              onValueChange={(v) => {
+                setStatus(v === 'all' ? '' : v)
+                setPage(1)
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder='Semua status' />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value='all'>Semua status</SelectItem>
+                <SelectItem value='menunggu'>Menunggu</SelectItem>
+                <SelectItem value='dikonfirmasi'>Dikonfirmasi</SelectItem>
+                <SelectItem value='dibatalkan'>Dibatalkan</SelectItem>
+              </SelectContent>
+            </Select>
+            <HospitalSelect
+              hospitals={hospitals}
+              value={kodeRs}
+              allowClear
+              placeholder='Filter rumah sakit...'
+              onChange={(val) => {
+                setKodeRs(val)
+                setPage(1)
+              }}
             />
           </div>
-          <Select
-            value={status || 'all'}
-            onValueChange={(v) => {
-              setStatus(v === 'all' ? '' : v)
-              setPage(1)
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder='Semua status' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value='all'>Semua status</SelectItem>
-              <SelectItem value='menunggu'>Menunggu</SelectItem>
-              <SelectItem value='dikonfirmasi'>Dikonfirmasi</SelectItem>
-              <SelectItem value='dibatalkan'>Dibatalkan</SelectItem>
-            </SelectContent>
-          </Select>
-          <HospitalSelect
-            hospitals={hospitals}
-            value={kodeRs}
-            allowClear
-            placeholder='Filter rumah sakit...'
-            onChange={(val) => {
-              setKodeRs(val)
+          <PageSizeSelect
+            value={limit}
+            onChange={(nextLimit) => {
+              setLimit(nextLimit)
               setPage(1)
             }}
           />
@@ -389,11 +401,11 @@ export function BookingPage() {
                 ) : (
                   visibleItems.map((r) => (
                     <TableRow key={r.id}>
-                      <TableCell>
+                      <TableCell className='align-top whitespace-nowrap'>
                         <Button
                           variant='outline'
                           size='sm'
-                          className='h-7 px-2 font-mono text-xs'
+                          className='h-7 px-2 font-mono text-xs font-semibold whitespace-nowrap'
                           onClick={() => {
                             navigator.clipboard?.writeText(r.kode_booking)
                             toast.success(`Kode ${r.kode_booking} disalin`)
@@ -402,37 +414,43 @@ export function BookingPage() {
                           <Copy className='mr-1.5 h-3 w-3' />
                           {r.kode_booking}
                         </Button>
-                        <div className='mt-1 text-xs text-muted-foreground'>
+                        <div className='mt-1 text-[12.5px] text-muted-foreground'>
                           {formatDateTime(r.created_at)}
                         </div>
                       </TableCell>
-                      <TableCell>
-                        <div className='font-medium'>
+                      <TableCell className='min-w-[160px] max-w-[240px] align-top whitespace-normal break-words'>
+                        <div className='font-semibold text-foreground'>
                           {r.nama_rs || rsMap[r.kode_rs] || r.kode_rs}
                         </div>
-                        <div className='font-mono text-xs text-muted-foreground'>
+                        <div className='font-mono text-[12.5px] text-muted-foreground'>
                           {r.kode_rs}
                         </div>
                       </TableCell>
-                      <TableCell>
-                        <div className='font-medium'>{r.nama_pasien}</div>
-                        <div className='font-mono text-xs text-muted-foreground'>
+                      <TableCell className='align-top whitespace-nowrap'>
+                        <div className='font-semibold text-foreground'>
+                          {r.nama_pasien}
+                        </div>
+                        <div className='font-mono text-[12.5px] text-muted-foreground'>
                           {r.no_telp}
                         </div>
                       </TableCell>
-                      <TableCell>{r.jenis_kamar}</TableCell>
-                      <TableCell className='font-mono text-xs'>
-                        <div>{r.tanggal_masuk}</div>
+                      <TableCell className='align-top whitespace-nowrap font-medium'>
+                        {r.jenis_kamar}
+                      </TableCell>
+                      <TableCell className='align-top font-mono text-[12.5px] whitespace-nowrap'>
+                        <div className='font-medium text-foreground'>
+                          {r.tanggal_masuk}
+                        </div>
                         <div className='text-muted-foreground'>
                           {r.tanggal_keluar || 'Belum ditentukan'}
                         </div>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className='align-top whitespace-nowrap'>
                         <BookingStatusBadge status={r.status} />
                       </TableCell>
                       {canWrite && (
-                        <TableCell className='text-right'>
-                          <div className='inline-flex flex-wrap justify-end gap-1.5'>
+                        <TableCell className='align-top text-right whitespace-nowrap'>
+                          <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                             {r.status === 'menunggu' && (
                               <Button
                                 size='sm'

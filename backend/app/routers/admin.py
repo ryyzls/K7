@@ -6,7 +6,7 @@ parameter; body divalidasi Pydantic. Atribut deskriptif RS tidak pernah disimpan
 nama/kabupaten diambil dari RDF lewat rs_id.
 """
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 from app.database.orm_models import Poliklinik, UlasanRS
 import datetime
@@ -1311,16 +1311,27 @@ def delete_poliklinik_admin(
 def list_ulasan_admin(
     status_moderasi: str = "",
     rs_id: str = "",
+    limit: int | None = Query(default=None, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
     user: dict = Depends(require_perm("ulasan.moderate")),
     db: Session = Depends(get_db),
 ):
-    stmt = select(UlasanRS).options(joinedload(UlasanRS.user)).order_by(UlasanRS.created_at.desc())
+    count_stmt = select(func.count(UlasanRS.id))
+    stmt = select(UlasanRS).options(joinedload(UlasanRS.user)).order_by(UlasanRS.created_at.desc(), UlasanRS.id.desc())
     if status_moderasi:
+        count_stmt = count_stmt.where(UlasanRS.status_moderasi == status_moderasi)
         stmt = stmt.where(UlasanRS.status_moderasi == status_moderasi)
     if rs_id:
+        count_stmt = count_stmt.where(UlasanRS.rs_id == rs_id)
         stmt = stmt.where(UlasanRS.rs_id == rs_id)
 
-    items = db.scalars(stmt.limit(100)).all()
+    total = db.scalar(count_stmt) or 0
+    if limit is not None:
+        stmt = stmt.offset(offset).limit(limit)
+    else:
+        stmt = stmt.limit(100)
+
+    items = db.scalars(stmt).all()
     rows = [
         {
             "id": u.id,
@@ -1335,7 +1346,7 @@ def list_ulasan_admin(
         }
         for u in items
     ]
-    return {"items": _with_names(rows, "rs_id")}
+    return {"total": total, "items": _with_names(rows, "rs_id")}
 
 
 @router.put("/ulasan/{uid}", summary="Setujui atau tolak ulasan pasien")

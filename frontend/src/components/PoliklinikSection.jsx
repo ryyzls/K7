@@ -16,7 +16,7 @@ const HARI_LABEL = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'M
 
 export default function PoliklinikSection({ hospital }) {
 
-  const { user, token, toast } = useApp();
+  const { user, isAuthenticated, openLogin, token, toast } = useApp();
 
   const [data, setData] = useState(null);
 
@@ -96,6 +96,12 @@ export default function PoliklinikSection({ hospital }) {
 
     event.preventDefault();
 
+    if (!isAuthenticated || !token) {
+      toast('Silakan masuk atau daftar akun pasien terlebih dahulu untuk mendaftar poliklinik.', 'info');
+      openLogin();
+      return;
+    }
+
     if (!selectedJadwal || submitting) return;
 
     setSubmitting(true);
@@ -130,7 +136,7 @@ export default function PoliklinikSection({ hospital }) {
 
       }
 
-      const res = await createPoliklinikReservasi(payload, idemRef.current.key, token || undefined);
+      const res = await createPoliklinikReservasi(payload, idemRef.current.key, token);
 
       setTicket({
 
@@ -535,6 +541,11 @@ export default function PoliklinikSection({ hospital }) {
                         type="button"
 
                         onClick={() => {
+                          if (!isAuthenticated || !token) {
+                            toast('Silakan masuk atau daftar akun pasien terlebih dahulu untuk mendaftar poliklinik.', 'info');
+                            openLogin();
+                            return;
+                          }
 
                           setSelectedJadwal({
 

@@ -108,6 +108,15 @@ def require_user(user: Optional[User] = Depends(get_optional_user)) -> User:
     return user
 
 
+def require_booking_user(user: Optional[User] = Depends(get_optional_user)) -> User:
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Silakan masuk atau daftar akun pasien terlebih dahulu untuk melakukan pemesanan.",
+        )
+    return user
+
+
 class RegisterIn(BaseModel):
     username: str = Field(..., min_length=3, max_length=50, pattern=r"^[A-Za-z0-9_.-]+$")
     email: str = Field(..., min_length=5, max_length=120)

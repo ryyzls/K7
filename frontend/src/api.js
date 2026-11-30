@@ -105,10 +105,11 @@ export async function getConsultationSchedule(kodeRs, tanggal) {
   return request(`/api/konsultasi/${encodeURIComponent(kodeRs)}?${search.toString()}`);
 }
 
-export async function createConsultation(payload, idempotencyKey) {
+export async function createConsultation(payload, idempotencyKey, token) {
   return request('/api/konsultasi/reservasi', {
     method: 'POST',
     body: JSON.stringify(payload),
+    token,
     headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {},
   });
 }

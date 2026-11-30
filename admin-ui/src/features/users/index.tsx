@@ -52,7 +52,10 @@ import { HospitalSelect } from '@/components/hospital-select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface StaffUser {
@@ -310,7 +313,7 @@ export function Users() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Pengguna & Hak Akses</span>
         </div>
@@ -364,7 +367,16 @@ export function Users() {
           </TabsList>
 
           {/* TAB 1: STAF ADMIN */}
-          <TabsContent value='staff'>
+          <TabsContent value='staff' className='space-y-3'>
+            <div className='flex flex-wrap items-center justify-end gap-3'>
+              <PageSizeSelect
+                value={staffLimit}
+                onChange={(nextLimit) => {
+                  setStaffLimit(nextLimit)
+                  setStaffPage(1)
+                }}
+              />
+            </div>
             <Card className='overflow-hidden p-0'>
               <CardContent className='p-0'>
                 <Table>
@@ -422,8 +434,8 @@ export function Users() {
                           <TableCell className='text-xs text-muted-foreground'>
                             {formatDateTime(u.last_login_at)}
                           </TableCell>
-                          <TableCell className='text-right'>
-                            <div className='inline-flex gap-1.5'>
+                          <TableCell className='text-right whitespace-nowrap'>
+                            <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                               <Button
                                 variant='outline'
                                 size='sm'
@@ -479,13 +491,22 @@ export function Users() {
 
           {/* TAB 2: PASIEN PORTAL */}
           <TabsContent value='patients' className='space-y-4'>
-            <div className='relative max-w-md'>
-              <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
-              <Input
-                value={patientSearchInput}
-                onChange={(e) => setPatientSearchInput(e.target.value)}
-                placeholder='Cari nama, username, email, atau nomor telepon...'
-                className='pl-9'
+            <div className='flex flex-wrap items-center justify-between gap-3'>
+              <div className='relative w-full max-w-md'>
+                <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+                <Input
+                  value={patientSearchInput}
+                  onChange={(e) => setPatientSearchInput(e.target.value)}
+                  placeholder='Cari nama, username, email, atau nomor telepon...'
+                  className='pl-9'
+                />
+              </div>
+              <PageSizeSelect
+                value={patientLimit}
+                onChange={(nextLimit) => {
+                  setPatientLimit(nextLimit)
+                  setPatientPage(1)
+                }}
               />
             </div>
 
@@ -546,8 +567,8 @@ export function Users() {
                           <TableCell className='text-xs text-muted-foreground'>
                             {formatDateTime(p.created_at)}
                           </TableCell>
-                          <TableCell className='text-right'>
-                            <div className='inline-flex gap-1.5'>
+                          <TableCell className='text-right whitespace-nowrap'>
+                            <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                               <Button
                                 variant='outline'
                                 size='sm'

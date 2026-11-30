@@ -21,7 +21,7 @@ export function AppSidebar() {
     name: auth.user?.nama_lengkap || auth.user?.username || 'Operator',
     email: auth.user?.role_kode
       ? `${auth.user.role_kode} · ${auth.user.username}`
-      : 'CariSehat Sumut',
+      : 'CariSehat',
     avatar: '',
   }
 

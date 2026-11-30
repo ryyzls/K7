@@ -37,7 +37,10 @@ import { HospitalSelect } from '@/components/hospital-select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface PoliklinikItem {
@@ -179,7 +182,7 @@ export function PoliklinikPage() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Unit Poliklinik</span>
         </div>
@@ -220,14 +223,23 @@ export function PoliklinikPage() {
           </div>
         </div>
 
-        <div className='mb-4 max-w-md'>
-          <HospitalSelect
-            hospitals={hospitals}
-            value={rsFilter}
-            allowClear
-            placeholder='Filter berdasarkan rumah sakit...'
-            onChange={(val) => {
-              setRsFilter(val)
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <div className='w-full max-w-md'>
+            <HospitalSelect
+              hospitals={hospitals}
+              value={rsFilter}
+              allowClear
+              placeholder='Filter berdasarkan rumah sakit...'
+              onChange={(val) => {
+                setRsFilter(val)
+                setPage(1)
+              }}
+            />
+          </div>
+          <PageSizeSelect
+            value={limit}
+            onChange={(nextLimit) => {
+              setLimit(nextLimit)
               setPage(1)
             }}
           />
@@ -304,8 +316,8 @@ export function PoliklinikPage() {
                         )}
                       </TableCell>
                       {canWrite && (
-                        <TableCell className='text-right'>
-                          <div className='inline-flex gap-1.5'>
+                        <TableCell className='text-right whitespace-nowrap'>
+                          <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                             <Button
                               variant='outline'
                               size='sm'

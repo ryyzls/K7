@@ -52,9 +52,14 @@ function formatRupiahStatus(status) {
 
 export default function BookingForm({ hospital }) {
 
-  const { toast, token } = useApp();
+  const { user, isAuthenticated, openLogin, toast, token } = useApp();
 
-  const [form, setForm] = useState({ ...EMPTY, tanggal_masuk: todayISO() });
+  const [form, setForm] = useState({
+    ...EMPTY,
+    nama_pasien: user?.nama_lengkap || '',
+    no_telp: user?.no_telp || '',
+    tanggal_masuk: todayISO(),
+  });
 
   const [submitting, setSubmitting] = useState(false);
 
@@ -83,6 +88,16 @@ export default function BookingForm({ hospital }) {
   const minDate = useMemo(() => todayISO(), []);
 
   const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+
+  useEffect(() => {
+    if (user) {
+      setForm((prev) => ({
+        ...prev,
+        nama_pasien: prev.nama_pasien || user.nama_lengkap || '',
+        no_telp: prev.no_telp || user.no_telp || '',
+      }));
+    }
+  }, [user]);
 
 
 
@@ -124,6 +139,12 @@ export default function BookingForm({ hospital }) {
 
     event.preventDefault();
 
+    if (!isAuthenticated || !token) {
+      toast('Silakan masuk atau daftar akun pasien terlebih dahulu untuk memesan kamar.', 'info');
+      openLogin();
+      return;
+    }
+
     if (submitting) return;
 
     setSubmitting(true);
@@ -164,8 +185,7 @@ export default function BookingForm({ hospital }) {
 
       }
 
-      // Sertakan token login (jika ada) agar booking tertaut ke akun pasien → muncul di Dashboard.
-      const response = await createBooking(payload, operationRef.current.key, token || undefined);
+      const response = await createBooking(payload, operationRef.current.key, token);
 
       setResult(response);
 
@@ -290,6 +310,26 @@ export default function BookingForm({ hospital }) {
       ) : null}
 
 
+
+      {!isAuthenticated ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-toba/25 bg-toba-mist p-3.5">
+          <div className="flex items-start gap-2.5">
+            <span className="material-symbols-outlined mt-0.5 text-[20px] text-toba">lock</span>
+            <p className="text-xs leading-relaxed text-slate-700">
+              <strong className="font-bold text-slate-900">Masuk akun pasien diperlukan.</strong>{' '}
+              Silakan masuk atau daftar terlebih dahulu agar riwayat pemesanan kamar tersimpan di
+              Dashboard Pasien Anda.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openLogin}
+            className="shrink-0 rounded-full bg-toba px-4 py-2 text-xs font-semibold text-white transition hover:bg-toba-dark"
+          >
+            Masuk / Daftar
+          </button>
+        </div>
+      ) : null}
 
       <form onSubmit={submit} className="grid gap-3.5 sm:grid-cols-2">
 

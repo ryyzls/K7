@@ -22,7 +22,7 @@ export const sidebarData: SidebarData = {
   },
   teams: [
     {
-      name: 'CariSehat Sumut',
+      name: 'CariSehat',
       logo: Hospital,
       plan: 'Panel Operasional',
     },

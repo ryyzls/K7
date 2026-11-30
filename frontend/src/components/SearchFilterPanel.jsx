@@ -44,18 +44,18 @@ export default function SearchFilterPanel({ open, onClose, filters = EMPTY, opti
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex animate-fade-in justify-end bg-slate-950/45 backdrop-blur-overlay"
+      className="fixed inset-0 z-[2000] flex h-dvh w-screen animate-fade-in justify-end bg-slate-950/45 backdrop-blur-overlay"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <aside
-        className="flex h-full w-full max-w-[440px] animate-slide-up flex-col bg-white shadow-modal sm:animate-zoom-in"
+        className="flex h-full max-h-dvh w-full max-w-[440px] animate-slide-up flex-col bg-white shadow-modal sm:animate-zoom-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="filter-title"
       >
-        <header className="flex items-start justify-between gap-3 border-b border-slate-200 bg-toba-mist/60 px-5 py-4">
+        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-toba-mist/60 px-5 py-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-toba">
               Direktori Rumah Sakit
@@ -208,7 +208,7 @@ export default function SearchFilterPanel({ open, onClose, filters = EMPTY, opti
           </label>
         </div>
 
-        <footer className="flex items-center gap-2 border-t border-slate-200 px-5 py-4">
+        <footer className="flex shrink-0 items-center gap-2 border-t border-slate-200 bg-white px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={() => {

@@ -35,7 +35,10 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface ReservasiItem {
@@ -164,7 +167,7 @@ export function ReservasiPage() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Antrean Poliklinik</span>
         </div>
@@ -194,8 +197,8 @@ export function ReservasiPage() {
                   setConfirmState({
                     open: true,
                     title: 'Tutup antrean kedaluwarsa',
-                    desc: 'Jalankan stored procedure prc_tutup_antrean_kedaluwarsa() untuk menutup otomatis tiket antrean yang telah melewati tanggal kunjungan?',
-                    confirmText: 'Jalankan prosedur',
+                    desc: 'Tutup otomatis seluruh tiket antrean poliklinik yang telah melewati tanggal kunjungan?',
+                    confirmText: 'Tutup antrean',
                     destructive: false,
                     action: async () => {
                       const res = await adminApi<{ message?: string }>(
@@ -228,34 +231,43 @@ export function ReservasiPage() {
           </div>
         </div>
 
-        <div className='mb-4 grid gap-3 sm:grid-cols-3'>
-          <div className='relative sm:col-span-2'>
-            <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder='Cari nama pasien, kode reservasi, atau nomor telepon...'
-              className='pl-9'
-            />
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <div className='grid flex-1 gap-3 sm:grid-cols-3'>
+            <div className='relative sm:col-span-2'>
+              <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+              <Input
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder='Cari nama pasien, kode reservasi, atau nomor telepon...'
+                className='pl-9'
+              />
+            </div>
+            <Select
+              value={status || 'all'}
+              onValueChange={(v) => {
+                setStatus(v === 'all' ? '' : v)
+                setPage(1)
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder='Semua status' />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value='all'>Semua status</SelectItem>
+                <SelectItem value='menunggu'>Menunggu</SelectItem>
+                <SelectItem value='dikonfirmasi'>Dikonfirmasi</SelectItem>
+                <SelectItem value='selesai'>Selesai</SelectItem>
+                <SelectItem value='dibatalkan'>Dibatalkan</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-          <Select
-            value={status || 'all'}
-            onValueChange={(v) => {
-              setStatus(v === 'all' ? '' : v)
+          <PageSizeSelect
+            value={limit}
+            onChange={(nextLimit) => {
+              setLimit(nextLimit)
               setPage(1)
             }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder='Semua status' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value='all'>Semua status</SelectItem>
-              <SelectItem value='menunggu'>Menunggu</SelectItem>
-              <SelectItem value='dikonfirmasi'>Dikonfirmasi</SelectItem>
-              <SelectItem value='selesai'>Selesai</SelectItem>
-              <SelectItem value='dibatalkan'>Dibatalkan</SelectItem>
-            </SelectContent>
-          </Select>
+          />
         </div>
 
         <Card className='overflow-hidden p-0'>
@@ -287,11 +299,11 @@ export function ReservasiPage() {
                 ) : (
                   items.map((r) => (
                     <TableRow key={r.id}>
-                      <TableCell>
+                      <TableCell className='align-top whitespace-nowrap'>
                         <Button
                           variant='outline'
                           size='sm'
-                          className='h-7 px-2 font-mono text-xs'
+                          className='h-7 px-2 font-mono text-xs font-semibold whitespace-nowrap'
                           onClick={() => {
                             navigator.clipboard?.writeText(r.kode_reservasi)
                             toast.success(`Kode ${r.kode_reservasi} disalin`)
@@ -301,39 +313,43 @@ export function ReservasiPage() {
                           {r.kode_reservasi}
                         </Button>
                       </TableCell>
-                      <TableCell>
-                        <div className='font-medium'>{r.nama_pasien}</div>
-                        <div className='font-mono text-xs text-muted-foreground'>
+                      <TableCell className='align-top whitespace-nowrap'>
+                        <div className='font-semibold text-foreground'>
+                          {r.nama_pasien}
+                        </div>
+                        <div className='font-mono text-[12.5px] text-muted-foreground'>
                           {r.no_telp}
                         </div>
                       </TableCell>
-                      <TableCell>
-                        <div className='font-medium'>
+                      <TableCell className='min-w-[180px] max-w-[260px] align-top whitespace-normal break-words'>
+                        <div className='font-semibold text-foreground'>
                           {r.nama_rs || rsMap[r.rs_id] || r.rs_id}
                         </div>
-                        <div className='text-xs text-muted-foreground'>
+                        <div className='text-[12.5px] leading-snug text-muted-foreground'>
                           {r.nama_dokter} ({r.spesialisasi})
                         </div>
                       </TableCell>
-                      <TableCell className='font-mono text-xs'>
-                        <div>{r.tanggal}</div>
+                      <TableCell className='align-top font-mono text-[12.5px] whitespace-nowrap'>
+                        <div className='font-medium text-foreground'>
+                          {r.tanggal}
+                        </div>
                         <div className='text-muted-foreground'>
                           {r.jam_mulai} – {r.jam_selesai}
                         </div>
                       </TableCell>
-                      <TableCell className='max-w-[200px] truncate text-xs'>
+                      <TableCell className='max-w-[200px] align-top whitespace-normal break-words text-[13px] leading-snug text-foreground/90'>
                         {r.keluhan || '-'}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className='align-top whitespace-nowrap'>
                         <ReservasiBadge status={r.status} />
                       </TableCell>
                       {canWrite && (
-                        <TableCell className='text-right'>
-                          <div className='inline-flex flex-wrap justify-end gap-1.5'>
+                        <TableCell className='align-top text-right whitespace-nowrap'>
+                          <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                             {r.status === 'menunggu' && (
                               <Button
                                 size='sm'
-                                className='h-7 px-2.5 text-xs'
+                                className='h-7 px-2.5 text-xs whitespace-nowrap'
                                 onClick={() =>
                                   updateStatus(r.id, 'dikonfirmasi')
                                 }
@@ -345,7 +361,7 @@ export function ReservasiPage() {
                             {r.status === 'dikonfirmasi' && (
                               <Button
                                 size='sm'
-                                className='h-7 bg-emerald-600 px-2.5 text-xs text-white hover:bg-emerald-700'
+                                className='h-7 bg-emerald-600 px-2.5 text-xs text-white whitespace-nowrap hover:bg-emerald-700'
                                 onClick={() => updateStatus(r.id, 'selesai')}
                               >
                                 Selesai
@@ -356,7 +372,7 @@ export function ReservasiPage() {
                                 <Button
                                   variant='outline'
                                   size='sm'
-                                  className='h-7 px-2 text-xs'
+                                  className='h-7 px-2 text-xs whitespace-nowrap'
                                   onClick={() =>
                                     updateStatus(r.id, 'dibatalkan')
                                   }
@@ -368,7 +384,7 @@ export function ReservasiPage() {
                             <Button
                               variant='destructive'
                               size='sm'
-                              className='h-7 px-2 text-xs'
+                              className='h-7 px-2 text-xs whitespace-nowrap'
                               onClick={() =>
                                 setConfirmState({
                                   open: true,

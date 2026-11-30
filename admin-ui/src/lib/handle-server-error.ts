@@ -7,7 +7,7 @@ export function handleServerError(error: unknown) {
     console.log(error)
   }
 
-  let errMsg = 'Something went wrong!'
+  let errMsg = 'Terjadi kesalahan. Silakan coba lagi.'
 
   if (
     error &&

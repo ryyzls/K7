@@ -33,7 +33,10 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface AuditItem {
@@ -129,7 +132,7 @@ export function AuditPage() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Log Aktivitas</span>
         </div>
@@ -143,11 +146,11 @@ export function AuditPage() {
         <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
           <div>
             <h1 className='text-2xl font-bold tracking-tight'>
-              Log Aktivitas & 1-Click Rollback
+              Log Aktivitas & Pemulihan Data
             </h1>
             <p className='text-sm text-muted-foreground'>
-              Rekam jejak otomatis dari trigger PostgreSQL beserta pemulihan
-              data satu klik
+              Catatan riwayat perubahan data operasional beserta pemulihan data
+              satu klik
             </p>
           </div>
           <Button
@@ -163,36 +166,45 @@ export function AuditPage() {
           </Button>
         </div>
 
-        <div className='mb-4 grid gap-3 sm:grid-cols-3'>
-          <Select
-            value={tabel || 'all'}
-            onValueChange={(v) => {
-              setTabel(v === 'all' ? '' : v)
+        <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <div className='grid flex-1 gap-3 sm:grid-cols-3'>
+            <Select
+              value={tabel || 'all'}
+              onValueChange={(v) => {
+                setTabel(v === 'all' ? '' : v)
+                setPage(1)
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder='Semua tabel' />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value='all'>Semua tabel</SelectItem>
+                {AUDIT_TABLES.map((t) => (
+                  <SelectItem key={t} value={t}>
+                    {t}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            <div className='relative sm:col-span-2'>
+              <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+              <Input
+                value={aktorInput}
+                onChange={(e) => setAktorInput(e.target.value)}
+                placeholder='Filter username aktor (persis)...'
+                className='pl-9'
+              />
+            </div>
+          </div>
+          <PageSizeSelect
+            value={limit}
+            onChange={(nextLimit) => {
+              setLimit(nextLimit)
               setPage(1)
             }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder='Semua tabel' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value='all'>Semua tabel</SelectItem>
-              {AUDIT_TABLES.map((t) => (
-                <SelectItem key={t} value={t}>
-                  {t}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <div className='relative sm:col-span-2'>
-            <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
-            <Input
-              value={aktorInput}
-              onChange={(e) => setAktorInput(e.target.value)}
-              placeholder='Filter username aktor (persis)...'
-              className='pl-9'
-            />
-          </div>
+          />
         </div>
 
         <Card className='overflow-hidden p-0'>
@@ -241,8 +253,8 @@ export function AuditPage() {
                           ({r.record_id})
                         </span>
                       </TableCell>
-                      <TableCell className='text-right'>
-                        <div className='inline-flex gap-1.5'>
+                      <TableCell className='text-right whitespace-nowrap'>
+                        <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                           <Button
                             variant='outline'
                             size='sm'

@@ -25,7 +25,6 @@ import {
 import { toast } from 'sonner'
 import { adminApi, downloadAdminCsv } from '@/lib/admin-api'
 import { useAuthStore } from '@/stores/auth-store'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -146,25 +145,35 @@ function ClinicalChartTooltip({
   )
 }
 
+function formatWibClock(): string {
+  return new Date().toLocaleTimeString('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  })
+}
+
 export function Dashboard() {
   const { auth } = useAuthStore()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
   const [exporting, setExporting] = useState(false)
-  const [lastUpdated, setLastUpdated] = useState<string>('')
+  const [clockWib, setClockWib] = useState<string>(() => formatWibClock())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setClockWib(formatWibClock())
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   const loadDashboard = useCallback(async () => {
     setLoading(true)
     try {
       const res = await adminApi<DashboardData>('/dashboard')
       setData(res)
-      setLastUpdated(
-        new Date().toLocaleTimeString('id-ID', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        })
-      )
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : 'Gagal memuat ringkasan operasional'
@@ -209,9 +218,9 @@ export function Dashboard() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span className='font-semibold tracking-tight'>CariSehat Sumut</span>
+          <span className='font-semibold tracking-tight'>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
-          <span className='text-muted-foreground'>Command Center</span>
+          <span className='text-muted-foreground'>Ringkasan Operasional</span>
         </div>
         <div className='ms-auto flex items-center gap-2.5'>
           <CommandMenu />
@@ -221,29 +230,27 @@ export function Dashboard() {
       </Header>
 
       <Main>
-        {/* Header Operasional & Status Telemetri */}
-        <div className='mb-5 flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center'>
-          <div className='space-y-1'>
-            <div className='flex flex-wrap items-center gap-2'>
-              <span className='inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary'>
-                <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-primary' />
+        {/* Kontainer Header Operasional Putih + Jam Real-Time WIB */}
+        <div className='mb-5 flex flex-col justify-between gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-center'>
+          <div className='space-y-1.5'>
+            <div className='flex flex-wrap items-center gap-2.5'>
+              <span className='inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary'>
+                <span className='h-1.5 w-1.5 rounded-full bg-primary' />
                 Sistem Operasional Aktif
               </span>
-              <span className='font-mono text-xs text-muted-foreground'>
-                {data?.total_rs_rdf ?? 0} Fasilitas RS Terfederasi
+              <span className='font-mono text-xs font-medium text-muted-foreground'>
+                {data?.total_rs_rdf ?? 0} Rumah Sakit Terdaftar
               </span>
-              {lastUpdated && (
-                <span className='font-mono text-xs text-muted-foreground'>
-                  · Sinkron {lastUpdated} WIB
-                </span>
-              )}
+              <span className='font-mono text-xs font-medium text-muted-foreground tabular-nums'>
+                · {clockWib} WIB
+              </span>
             </div>
-            <h1 className='text-xl font-bold tracking-tight sm:text-2xl'>
+            <h1 className='text-xl font-bold tracking-tight text-foreground sm:text-2xl'>
               Ringkasan Operasional Rumah Sakit
             </h1>
-            <p className='text-xs text-muted-foreground sm:text-sm'>
+            <p className='text-[13px] text-muted-foreground sm:text-sm'>
               Operator:{' '}
-              <span className='font-medium text-foreground'>
+              <span className='font-semibold text-foreground'>
                 {auth.user?.nama_lengkap || auth.user?.username || 'Staf Admin'}
               </span>{' '}
               ({auth.user?.role_kode || 'operator'}) — pemantauan kapasitas bed,
@@ -251,7 +258,7 @@ export function Dashboard() {
             </p>
           </div>
 
-          <div className='flex flex-wrap items-center gap-2'>
+          <div className='flex shrink-0 flex-wrap items-center gap-2'>
             <Button
               variant='outline'
               size='sm'
@@ -270,9 +277,9 @@ export function Dashboard() {
           </div>
         </div>
 
-        {/* 4 Kartu KPI Utama dengan Aksen Kontras */}
+        {/* 4 Kartu KPI Utama (seragam palet hijau medis CariSehat & netral) */}
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-          <Card className='relative overflow-hidden border-t-2 border-t-primary'>
+          <Card className='border-t-2 border-t-primary'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                 Total Booking Kamar
@@ -282,85 +289,82 @@ export function Dashboard() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className='font-mono text-3xl font-bold tracking-tight tabular-nums'>
+              <div className='font-mono text-3xl font-bold tracking-tight text-foreground tabular-nums'>
                 {(s?.total_booking ?? 0).toLocaleString('id-ID')}
               </div>
-              <div className='mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground'>
-                <Badge
-                  variant='secondary'
-                  className='font-mono text-[11px] font-semibold'
-                >
+              <p className='mt-1.5 text-[13px] text-muted-foreground'>
+                <span className='font-mono font-semibold text-foreground'>
                   +{s?.booking_hari_ini ?? 0} hari ini
-                </Badge>
-                <span>permintaan masuk</span>
-              </div>
+                </span>{' '}
+                permintaan masuk
+              </p>
             </CardContent>
           </Card>
 
-          <Card className='relative overflow-hidden border-t-2 border-t-amber-500'>
+          <Card className='border-t-2 border-t-primary'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                 Menunggu Verifikasi
               </CardTitle>
-              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/12 text-amber-600 dark:text-amber-400'>
+              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary'>
                 <Clock className='h-4 w-4' />
               </div>
             </CardHeader>
             <CardContent>
-              <div className='font-mono text-3xl font-bold tracking-tight text-amber-600 tabular-nums dark:text-amber-400'>
+              <div className='font-mono text-3xl font-bold tracking-tight text-foreground tabular-nums'>
                 {(s?.booking_menunggu ?? 0).toLocaleString('id-ID')}
               </div>
-              <div className='mt-1.5 flex items-center justify-between text-xs text-muted-foreground'>
+              <div className='mt-1.5 flex items-center justify-between text-[13px] text-muted-foreground'>
                 <span>{s?.booking_dibatalkan ?? 0} dibatalkan</span>
                 <Link
                   to='/booking'
-                  className='inline-flex items-center font-medium text-primary hover:underline'
+                  className='inline-flex items-center font-semibold text-primary hover:underline'
                 >
-                  Tinjau <ArrowRight className='ml-1 h-3 w-3' />
+                  Tinjau <ArrowRight className='ml-1 h-3.5 w-3.5' />
                 </Link>
               </div>
             </CardContent>
           </Card>
 
-          <Card className='relative overflow-hidden border-t-2 border-t-emerald-500'>
+          <Card className='border-t-2 border-t-primary'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                 Booking Dikonfirmasi
               </CardTitle>
-              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400'>
+              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary'>
                 <CheckCircle2 className='h-4 w-4' />
               </div>
             </CardHeader>
             <CardContent>
-              <div className='font-mono text-3xl font-bold tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400'>
+              <div className='font-mono text-3xl font-bold tracking-tight text-foreground tabular-nums'>
                 {(s?.booking_dikonfirmasi ?? 0).toLocaleString('id-ID')}
               </div>
-              <p className='mt-1.5 text-xs text-muted-foreground'>
+              <p className='mt-1.5 text-[13px] text-muted-foreground'>
                 Tersebar di {data?.total_rs_rdf ?? 0} rumah sakit rujukan
               </p>
             </CardContent>
           </Card>
 
-          <Card className='relative overflow-hidden border-t-2 border-t-sky-500'>
+          <Card className='border-t-2 border-t-primary'>
             <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
               <CardTitle className='text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                 Antrean Poli Aktif
               </CardTitle>
-              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/12 text-sky-600 dark:text-sky-400'>
+              <div className='flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary'>
                 <UserCheck className='h-4 w-4' />
               </div>
             </CardHeader>
             <CardContent>
-              <div className='font-mono text-3xl font-bold tracking-tight tabular-nums'>
+              <div className='font-mono text-3xl font-bold tracking-tight text-foreground tabular-nums'>
                 {(s?.reservasi_aktif ?? 0).toLocaleString('id-ID')}
               </div>
-              <div className='mt-1.5 flex items-center justify-between text-xs text-muted-foreground'>
+              <div className='mt-1.5 flex items-center justify-between text-[13px] text-muted-foreground'>
                 <span>{s?.jadwal_aktif ?? 0} sesi dokter aktif</span>
                 <Link
                   to='/reservasi'
-                  className='inline-flex items-center font-medium text-primary hover:underline'
+                  className='inline-flex items-center font-semibold text-primary hover:underline'
                 >
-                  Antrean <ArrowRight className='ml-1 h-3 w-3' />
+                  Antrean <ArrowRight className='ml-1 h-3.5 w-3.5' />
                 </Link>
               </div>
             </CardContent>
@@ -385,7 +389,7 @@ export function Dashboard() {
                   Booking Kamar
                 </span>
                 <span className='inline-flex items-center gap-1.5 text-muted-foreground'>
-                  <span className='h-2.5 w-2.5 rounded-xs bg-slate-400 dark:bg-slate-500' />
+                  <span className='h-2.5 w-2.5 rounded-xs bg-[var(--chart-2)]' />
                   Antrean Poli
                 </span>
               </div>
@@ -426,7 +430,7 @@ export function Dashboard() {
                   <Bar
                     dataKey='poli'
                     name='Antrean Poli'
-                    fill='#94a3b8'
+                    fill='var(--chart-2)'
                     radius={[5, 5, 0, 0]}
                     maxBarSize={28}
                   />
@@ -475,7 +479,7 @@ export function Dashboard() {
                             {item.nama_rs || item.rs_id}
                           </div>
                           <div className='text-[11px] text-muted-foreground'>
-                            Kelas {item.jenis_kamar}
+                            {item.jenis_kamar}
                           </div>
                         </div>
                         <div className='flex shrink-0 items-center gap-1.5 font-mono text-[11px]'>

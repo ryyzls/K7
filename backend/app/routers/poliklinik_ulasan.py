@@ -18,7 +18,7 @@ from app.database.orm_models import (
     User,
     get_poliklinik_by_rs_orm,
 )
-from app.routers.auth_pasien import get_optional_user, require_user
+from app.routers.auth_pasien import require_booking_user, require_user
 
 router = APIRouter(prefix="/api", tags=["Poliklinik, Favorit & Ulasan RS"])
 
@@ -88,7 +88,7 @@ def daftar_poliklinik_rs(rs_id: str, db: Session = Depends(get_db)):
 def buat_reservasi_poliklinik(
     payload: ReservasiPoliIn,
     idempotency_key: Optional[str] = Header(default=None, alias="Idempotency-Key"),
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(require_booking_user),
     db: Session = Depends(get_db),
 ):
     kode_res = f"POL-{secrets.token_hex(4).upper()}"
@@ -106,7 +106,7 @@ def buat_reservasi_poliklinik(
             {
                 "kode": kode_res,
                 "jadwal": payload.jadwal_id,
-                "uid": current_user.id if current_user else None,
+                "uid": current_user.id,
                 "pasien": payload.nama_pasien.strip(),
                 "telp": payload.no_telp.strip(),
                 "tanggal": payload.tanggal,
@@ -139,7 +139,7 @@ def buat_reservasi_poliklinik(
         "kode_reservasi": kode_res,
         "kode_tiket": row["kode_tiket"],
         "nomor_antrean": row["nomor_antrean"],
-        "terhubung_akun": current_user is not None,
+        "terhubung_akun": True,
     }
 
 

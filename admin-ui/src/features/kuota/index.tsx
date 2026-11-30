@@ -57,7 +57,10 @@ import { HospitalSelect } from '@/components/hospital-select'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
-import { ServerPagination } from '@/components/server-pagination'
+import {
+  PageSizeSelect,
+  ServerPagination,
+} from '@/components/server-pagination'
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface KuotaItem {
@@ -282,7 +285,7 @@ export function KuotaPage() {
     <>
       <Header fixed>
         <div className='flex items-center gap-2 text-sm font-medium'>
-          <span>CariSehat Sumatera Utara</span>
+          <span>CariSehat</span>
           <span className='text-muted-foreground'>/</span>
           <span className='text-muted-foreground'>Kuota & IGD</span>
         </div>
@@ -433,8 +436,8 @@ export function KuotaPage() {
                         {formatDateTime(r.updated_at)}
                       </TableCell>
                       {canWrite && (
-                        <TableCell className='text-right'>
-                          <div className='inline-flex gap-1'>
+                        <TableCell className='text-right whitespace-nowrap'>
+                          <div className='inline-flex flex-nowrap items-center justify-end gap-1 whitespace-nowrap'>
                             {(['normal', 'siaga', 'penuh'] as const).map(
                               (stOpt) => (
                                 <Button
@@ -467,7 +470,19 @@ export function KuotaPage() {
           </CardContent>
         </Card>
 
-        {/* Tabel Kuota Kamar */}
+        {/* Toolbar & Tabel Kuota Kamar */}
+        <div className='mb-3 flex flex-wrap items-center justify-between gap-3'>
+          <h2 className='text-sm font-semibold text-foreground'>
+            Daftar Kuota Kamar per Rumah Sakit
+          </h2>
+          <PageSizeSelect
+            value={limit}
+            onChange={(nextLimit) => {
+              setLimit(nextLimit)
+              setPage(1)
+            }}
+          />
+        </div>
         <Card className='overflow-hidden p-0'>
           <CardContent className='p-0'>
             <Table>
@@ -582,8 +597,8 @@ export function KuotaPage() {
                           </Badge>
                         </TableCell>
                         {canWrite && (
-                          <TableCell className='text-right'>
-                            <div className='inline-flex gap-1.5'>
+                          <TableCell className='text-right whitespace-nowrap'>
+                            <div className='inline-flex flex-nowrap items-center justify-end gap-1.5 whitespace-nowrap'>
                               <Button
                                 variant='outline'
                                 size='sm'

@@ -103,7 +103,7 @@ const COMMAND_ACTIONS: CommandAction[] = [
   },
   {
     id: 'users',
-    label: 'Pengguna, Staf & Hak Akses RBAC',
+    label: 'Pengguna, Staf & Hak Akses',
     group: 'Administrasi Sistem',
     keywords: 'operator role permission superadmin pasien',
     icon: Users,
@@ -112,9 +112,9 @@ const COMMAND_ACTIONS: CommandAction[] = [
   },
   {
     id: 'audit',
-    label: 'Log Aktivitas & 1-Click Rollback',
+    label: 'Log Aktivitas & Pemulihan Data',
     group: 'Administrasi Sistem',
-    keywords: 'audit trigger rollback json pemulihan',
+    keywords: 'audit riwayat perubahan pemulihan',
     icon: FileText,
     perm: 'audit.read',
     to: '/audit',

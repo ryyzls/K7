@@ -29,37 +29,40 @@
     cursor: pointer;
   }
 
-  /* Kedalaman permukaan kartu & tabel agar tidak terasa flat */
+  /* Permukaan kartu bersih dengan bayangan halus */
   [data-slot='card'] {
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 6px 18px -6px rgba(15, 23, 42, 0.06);
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 150ms ease;
   }
 
   .dark [data-slot='card'] {
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
-      0 8px 24px -8px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .dark [data-slot='sidebar-menu-button'][data-active='true'] {
+    background-color: rgba(20, 184, 166, 0.16);
+    color: #5eead4;
   }
 
   [data-slot='table-header'] tr {
-    @apply bg-muted/45;
+    @apply bg-muted/45 dark:bg-[#303134];
   }
 
   [data-slot='table-head'] {
-    @apply text-[11px] font-semibold tracking-wider text-muted-foreground uppercase;
+    @apply text-xs font-semibold tracking-wider text-slate-700 uppercase dark:text-[#bdc1c6];
   }
 
   [data-slot='table-row'] {
-    @apply transition-colors hover:bg-accent/35;
+    @apply transition-colors hover:bg-accent/35 dark:hover:bg-[#35363a];
   }
 
   .font-mono,
   [data-slot='table-cell'] {
     font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot='table-cell'] {
+    @apply text-[13.5px] leading-snug text-foreground;
   }
 
   @media screen and (max-width: 767px) {
