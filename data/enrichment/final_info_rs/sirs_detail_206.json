@@ -1,0 +1,4959 @@
+[
+  {
+    "rs_id": "rs-001",
+    "kode_kemenkes": "1276079",
+    "nama": "OG Hospital",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 20,
+      "Kelas I": 36,
+      "Kelas II": 46,
+      "Kelas III": 62,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-002",
+    "kode_kemenkes": "1275141",
+    "nama": "RS AL Dr. Komang Makes Belawan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 20,
+      "Kelas II": 26,
+      "Kelas III": 35,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-003",
+    "kode_kemenkes": "1275046",
+    "nama": "RS Bhayangkara Tingkat II Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Jumat 07:00 - 14:00 WIB",
+    "kamar": {
+      "VIP": 14,
+      "Kelas I": 26,
+      "Kelas II": 33,
+      "Kelas III": 44,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-004",
+    "kode_kemenkes": "1203067",
+    "nama": "RS Bhayangkara Tk. IV Batangtoru",
+    "kab_kota": "Tapanuli Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 7,
+      "Kelas I": 13,
+      "Kelas II": 16,
+      "Kelas III": 21,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-005",
+    "kode_kemenkes": "1274058",
+    "nama": "RS Bhayangkara Tk.III Kota Tebing Tinggi",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 15,
+      "Kelas I": 27,
+      "Kelas II": 34,
+      "Kelas III": 45,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-006",
+    "kode_kemenkes": "1274063",
+    "nama": "RS Chevani",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 19,
+      "Kelas I": 35,
+      "Kelas II": 45,
+      "Kelas III": 62,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-007",
+    "kode_kemenkes": "1275074",
+    "nama": "RS Columbia Asia Aksara",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 44,
+      "Kelas II": 55,
+      "Kelas III": 75,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-008",
+    "kode_kemenkes": "1275852",
+    "nama": "RS Columbia Asia Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 42,
+      "Kelas II": 54,
+      "Kelas III": 74,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-009",
+    "kode_kemenkes": "1212201",
+    "nama": "RS Dhillon",
+    "kab_kota": "Deli Serdang",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-010",
+    "kode_kemenkes": "1207069",
+    "nama": "RS Dokter Takdir",
+    "kab_kota": "Labuhan Batu",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 7,
+      "Kelas II": 8,
+      "Kelas III": 11,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-011",
+    "kode_kemenkes": "1273119",
+    "nama": "RS Efarina Etaham Pematang Siantar",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 30,
+      "Kelas I": 55,
+      "Kelas II": 70,
+      "Kelas III": 96,
+      "ICU": 19
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-012",
+    "kode_kemenkes": "1275932",
+    "nama": "RS Gigi dan Mulut Prima",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK GM",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Gigi & Mulut",
+      "Konservasi Gigi",
+      "Bedah Mulut"
+    ]
+  },
+  {
+    "rs_id": "rs-013",
+    "kode_kemenkes": "1212202",
+    "nama": "RS Grand Medica",
+    "kab_kota": "Deli Serdang",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 21,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-014",
+    "kode_kemenkes": "1218158",
+    "nama": "RS Grandmed",
+    "kab_kota": "Deli Serdang",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 50,
+      "Kelas I": 92,
+      "Kelas II": 118,
+      "Kelas III": 160,
+      "ICU": 24
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-015",
+    "kode_kemenkes": "1275929",
+    "nama": "RS Ibu Dan Anak Artha Mahinrus",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 8,
+      "Kelas II": 10,
+      "Kelas III": 14,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-016",
+    "kode_kemenkes": "1275910",
+    "nama": "RS Ibu dan Anak Eva",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-017",
+    "kode_kemenkes": "1276092",
+    "nama": "RS Ibu dan Anak Grand Fatimah",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 8,
+      "Kelas II": 10,
+      "Kelas III": 15,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-018",
+    "kode_kemenkes": "1212186",
+    "nama": "RS Ibu dan Anak Maharani",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 8,
+      "Kelas II": 10,
+      "Kelas III": 14,
+      "ICU": 1
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-019",
+    "kode_kemenkes": "1211127",
+    "nama": "RS Ibu dan Anak Mina Husada",
+    "kab_kota": "Karo",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 7,
+      "Kelas II": 9,
+      "Kelas III": 11,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-020",
+    "kode_kemenkes": "1275783",
+    "nama": "RS Ibu dan Anak Murni Teguh Rosiva",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-021",
+    "kode_kemenkes": "1212197",
+    "nama": "RS Ibu dan Anak Pramaliesa",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-022",
+    "kode_kemenkes": "1275998",
+    "nama": "RS Ibu dan Anak Stella Maris",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSIA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 9,
+      "Kelas I": 16,
+      "Kelas II": 20,
+      "Kelas III": 28,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Kebidanan & Kandungan",
+      "Kesehatan Anak",
+      "Laktasi & Tumbuh Kembang"
+    ]
+  },
+  {
+    "rs_id": "rs-023",
+    "kode_kemenkes": "1275999",
+    "nama": "RS Jiwa Bina Karsa Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK JIWA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 7,
+      "Kelas II": 9,
+      "Kelas III": 12,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kedokteran Jiwa",
+      "Psikologi Klinis",
+      "Neurologi (Saraf)"
+    ]
+  },
+  {
+    "rs_id": "rs-024",
+    "kode_kemenkes": "1212184",
+    "nama": "RS Jiwa Bina Karsa Tuntungan",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSK JIWA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 7,
+      "Kelas I": 13,
+      "Kelas II": 17,
+      "Kelas III": 24,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Kedokteran Jiwa",
+      "Psikologi Klinis",
+      "Neurologi (Saraf)"
+    ]
+  },
+  {
+    "rs_id": "rs-025",
+    "kode_kemenkes": "1275221",
+    "nama": "RS Jiwa Prof. Dr. Muhammad Ildrem",
+    "kab_kota": "Kota Medan",
+    "kelas": "A",
+    "jenis": "RSK JIWA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 51,
+      "Kelas I": 93,
+      "Kelas II": 119,
+      "Kelas III": 161,
+      "ICU": 26
+    },
+    "poliklinik": [
+      "Kedokteran Jiwa",
+      "Psikologi Klinis",
+      "Neurologi (Saraf)"
+    ]
+  },
+  {
+    "rs_id": "rs-026",
+    "kode_kemenkes": "1275232",
+    "nama": "RS Khusus Bedah Accuplast",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK BEDAH",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 3,
+      "Kelas I": 6,
+      "Kelas II": 7,
+      "Kelas III": 10,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Bedah Umum",
+      "Ortopedi & Traumatologi",
+      "Anestesi & Nyeri"
+    ]
+  },
+  {
+    "rs_id": "rs-027",
+    "kode_kemenkes": "1275921",
+    "nama": "RS Khusus Bedah Setia Budi",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK BEDAH",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 3,
+      "Kelas I": 5,
+      "Kelas II": 6,
+      "Kelas III": 9,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Bedah Umum",
+      "Ortopedi & Traumatologi",
+      "Anestesi & Nyeri"
+    ]
+  },
+  {
+    "rs_id": "rs-028",
+    "kode_kemenkes": "1275874",
+    "nama": "RS Khusus Gigi dan Mulut Univ. Sumatera Utara",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSK GM",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Gigi & Mulut",
+      "Konservasi Gigi",
+      "Bedah Mulut"
+    ]
+  },
+  {
+    "rs_id": "rs-029",
+    "kode_kemenkes": "1275918",
+    "nama": "RS Khusus Ginjal Rasyida",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK GINJAL",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 20,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Nefrologi & Hipertensi",
+      "Penyakit Dalam",
+      "Urologi"
+    ]
+  },
+  {
+    "rs_id": "rs-030",
+    "kode_kemenkes": "1275309",
+    "nama": "RS Khusus Mata Medan Baru Medical Centre",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-031",
+    "kode_kemenkes": "1275914",
+    "nama": "RS Khusus Mata Mencirim Tujuh-Tujuh",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-032",
+    "kode_kemenkes": "1275928",
+    "nama": "RS Khusus Mata Prima Vision",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 20:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-033",
+    "kode_kemenkes": "1275922",
+    "nama": "RS Khusus Mata Provinsi Sumatera Utara",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 3,
+      "Kelas I": 6,
+      "Kelas II": 8,
+      "Kelas III": 10,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-034",
+    "kode_kemenkes": "1275898",
+    "nama": "RS Khusus Mata SMEC",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-035",
+    "kode_kemenkes": "1275933",
+    "nama": "RS Khusus Paru Sumatera Utara",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSK PARU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 8,
+      "Kelas I": 15,
+      "Kelas II": 20,
+      "Kelas III": 27,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Pulmonologi (Paru)",
+      "Penyakit Dalam",
+      "Rehabilitasi Medik"
+    ]
+  },
+  {
+    "rs_id": "rs-036",
+    "kode_kemenkes": "1273107",
+    "nama": "RS Mata Siantar",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "C",
+    "jenis": "RSK MATA",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-037",
+    "kode_kemenkes": "1278013",
+    "nama": "RUMAH SAKIT METTA MEDIKA",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 20,
+      "Kelas I": 37,
+      "Kelas II": 47,
+      "Kelas III": 64,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-038",
+    "kode_kemenkes": "1277027",
+    "nama": "RS Metta Medika",
+    "kab_kota": "Kota Padang Sidempuan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 20,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-039",
+    "kode_kemenkes": "1271033",
+    "nama": "RS Metta Medika II",
+    "kab_kota": "Kota Sibolga",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 20:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 23,
+      "Kelas II": 30,
+      "Kelas III": 40,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-040",
+    "kode_kemenkes": "1273102",
+    "nama": "RS Murni Teguh Horas Insani",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 15,
+      "Kelas I": 28,
+      "Kelas II": 36,
+      "Kelas III": 50,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-041",
+    "kode_kemenkes": "1273120",
+    "nama": "RS Murni Teguh Pematang Siantar",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-042",
+    "kode_kemenkes": "1275913",
+    "nama": "RS Pendidikan Prof. dr. Chairuddin Panusunan Lubis Universitas Sumatera Utara",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 14,
+      "Kelas I": 25,
+      "Kelas II": 32,
+      "Kelas III": 42,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-043",
+    "kode_kemenkes": "1225013",
+    "nama": "RS Pratama Lologolu Soguna Ba Zato",
+    "kab_kota": "Nias Barat",
+    "kelas": "D PRATAMA",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 9,
+      "Kelas I": 17,
+      "Kelas II": 22,
+      "Kelas III": 31,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-044",
+    "kode_kemenkes": "1273108",
+    "nama": "RS Rasyida Siantar",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 5,
+      "Kelas I": 9,
+      "Kelas II": 12,
+      "Kelas III": 17,
+      "ICU": 22
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-045",
+    "kode_kemenkes": "1275073",
+    "nama": "RS Regina Maris",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 44,
+      "Kelas II": 57,
+      "Kelas III": 77,
+      "ICU": 16
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-046",
+    "kode_kemenkes": "1219015",
+    "nama": "RS Sapta Medika",
+    "kab_kota": "Batu Bara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 20,
+      "Kelas II": 25,
+      "Kelas III": 34,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-047",
+    "kode_kemenkes": "1208068",
+    "nama": "RS Seger Waras",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 7,
+      "Kelas I": 13,
+      "Kelas II": 17,
+      "Kelas III": 23,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-048",
+    "kode_kemenkes": "1223018",
+    "nama": "RS Sri Pamela Membang Muda",
+    "kab_kota": "Labuhan Batu Utara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-049",
+    "kode_kemenkes": "1208053",
+    "nama": "RS Sri Pamela Sei Dadap",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-050",
+    "kode_kemenkes": "1207052",
+    "nama": "RS Sri Pamela Torgamba",
+    "kab_kota": "Labuhan Batu Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 17,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-051",
+    "kode_kemenkes": "1275996",
+    "nama": "RS SUFINA AZIZ",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 40,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-052",
+    "kode_kemenkes": "1223005",
+    "nama": "RS Tiga Bersaudara",
+    "kab_kota": "Labuhan Batu Utara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 8,
+      "Kelas I": 14,
+      "Kelas II": 18,
+      "Kelas III": 23,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-053",
+    "kode_kemenkes": "1275035",
+    "nama": "RS Tk. II Putri Hijau Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 41,
+      "Kelas II": 53,
+      "Kelas III": 71,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-054",
+    "kode_kemenkes": "1273022",
+    "nama": "RS Tk. IV 01.07.01",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 20,
+      "Kelas I": 36,
+      "Kelas II": 46,
+      "Kelas III": 63,
+      "ICU": 11
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-055",
+    "kode_kemenkes": "1276040",
+    "nama": "RS Tk. IV 01.07.02 Binjai",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-056",
+    "kode_kemenkes": "1277015",
+    "nama": "RS TNI Tk. IV 01.07.03",
+    "kab_kota": "Kota Padang Sidempuan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 20,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-057",
+    "kode_kemenkes": "1275094",
+    "nama": "RS Umum Advent Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 26,
+      "Kelas I": 48,
+      "Kelas II": 61,
+      "Kelas III": 83,
+      "ICU": 11
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-058",
+    "kode_kemenkes": "1276078",
+    "nama": "RS Umum AL Fuadi",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 14,
+      "Kelas I": 26,
+      "Kelas II": 33,
+      "Kelas III": 46,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-059",
+    "kode_kemenkes": "1211126",
+    "nama": "RS Umum Amanda",
+    "kab_kota": "Karo",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 31,
+      "Kelas II": 39,
+      "Kelas III": 53,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-060",
+    "kode_kemenkes": "1202029",
+    "nama": "RS Umum Armina Madina Panyabungan",
+    "kab_kota": "Mandailing Natal",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 21,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-061",
+    "kode_kemenkes": "1276036",
+    "nama": "RS Umum Artha Medica",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 18,
+      "Kelas I": 34,
+      "Kelas II": 43,
+      "Kelas III": 59,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-062",
+    "kode_kemenkes": "1209010",
+    "nama": "RS Umum Balimbingan PTP 4",
+    "kab_kota": "Simalungun",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-063",
+    "kode_kemenkes": "1275772",
+    "nama": "RS Umum Bandung",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-064",
+    "kode_kemenkes": "1278002",
+    "nama": "RS Umum Bethesda Gunungsitoli",
+    "kab_kota": "Kota Gunungsitoli",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 14:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 39,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-065",
+    "kode_kemenkes": "1276075",
+    "nama": "RS Umum Bidadari",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 41,
+      "Kelas II": 53,
+      "Kelas III": 71,
+      "ICU": 21
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-066",
+    "kode_kemenkes": "1219017",
+    "nama": "RS Umum Bidadari Batubara",
+    "kab_kota": "Batu Bara",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 55,
+      "Kelas I": 100,
+      "Kelas II": 127,
+      "Kelas III": 173,
+      "ICU": 42
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-067",
+    "kode_kemenkes": "1275997",
+    "nama": "RS Umum Bina Kasih",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 43,
+      "Kelas II": 55,
+      "Kelas III": 74,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-068",
+    "kode_kemenkes": "1208059",
+    "nama": "RS Umum Bunda Mulia",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 5,
+      "Kelas I": 9,
+      "Kelas II": 12,
+      "Kelas III": 17,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-069",
+    "kode_kemenkes": "1275890",
+    "nama": "RSU BUNDA THAMRIN",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 35,
+      "Kelas I": 65,
+      "Kelas II": 83,
+      "Kelas III": 112,
+      "ICU": 17
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-070",
+    "kode_kemenkes": "1208020",
+    "nama": "RS Umum Catharina 1914",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-071",
+    "kode_kemenkes": "1212179",
+    "nama": "RS Umum Citra Medika",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-072",
+    "kode_kemenkes": "1223002",
+    "nama": "RS Umum Daerah Aek Kanopan",
+    "kab_kota": "Labuhan Batu Utara",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 28,
+      "Kelas III": 37,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-073",
+    "kode_kemenkes": "1212198",
+    "nama": "RS Umum Daerah Bangun Purba",
+    "kab_kota": "Deli Serdang",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 20,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-074",
+    "kode_kemenkes": "1219003",
+    "nama": "RS Umum Daerah Batu Bara",
+    "kab_kota": "Batu Bara",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-075",
+    "kode_kemenkes": "1225002",
+    "nama": "RS Umum Daerah Cerah Medika Kab. Nias Barat",
+    "kab_kota": "Nias Barat",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 7,
+      "Kelas II": 8,
+      "Kelas III": 11,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-076",
+    "kode_kemenkes": "1205035",
+    "nama": "RS Umum Daerah Dolok Sanggul",
+    "kab_kota": "Humbang Hasundutan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 18,
+      "Kelas I": 32,
+      "Kelas II": 41,
+      "Kelas III": 56,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-077",
+    "kode_kemenkes": "1273011",
+    "nama": "RS Umum Daerah Dr. Djasamen Saragih",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 22,
+      "Kelas I": 40,
+      "Kelas II": 50,
+      "Kelas III": 68,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-078",
+    "kode_kemenkes": "1271016",
+    "nama": "RS Umum Daerah Dr. FL Tobing Sibolga",
+    "kab_kota": "Kota Sibolga",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 14:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 43,
+      "Kelas II": 55,
+      "Kelas III": 75,
+      "ICU": 14
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-079",
+    "kode_kemenkes": "1274012",
+    "nama": "RS Umum Daerah Dr. H. Kumpulan Pane",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 41,
+      "Kelas II": 53,
+      "Kelas III": 71,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-080",
+    "kode_kemenkes": "1205024",
+    "nama": "RS Umum Daerah Dr. Hadrianus Sinaga",
+    "kab_kota": "Samosir",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 40,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-081",
+    "kode_kemenkes": "1202017",
+    "nama": "RS Umum Daerah dr. Husni Thamrin",
+    "kab_kota": "Mandailing Natal",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-082",
+    "kode_kemenkes": "1201016",
+    "nama": "RS Umum Daerah dr. M. Thomsen Nias",
+    "kab_kota": "Kota Gunungsitoli",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Jumat 08:00 - 14:00 WIB",
+    "kamar": {
+      "VIP": 26,
+      "Kelas I": 48,
+      "Kelas II": 60,
+      "Kelas III": 82,
+      "ICU": 14
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-083",
+    "kode_kemenkes": "1275013",
+    "nama": "RS Umum Daerah Dr. Pirngadi",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 27,
+      "Kelas I": 49,
+      "Kelas II": 62,
+      "Kelas III": 85,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-084",
+    "kode_kemenkes": "1276014",
+    "nama": "RS Umum Daerah Dr. R. M. Djoelham Binjai",
+    "kab_kota": "Kota Binjai",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 19,
+      "Kelas I": 35,
+      "Kelas II": 44,
+      "Kelas III": 60,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-085",
+    "kode_kemenkes": "1272010",
+    "nama": "RS Umum Daerah Dr. Tengku Mansyur",
+    "kab_kota": "Kota Tanjung Balai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 28,
+      "Kelas III": 39,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-086",
+    "kode_kemenkes": "1212012",
+    "nama": "RS Umum Daerah Drs. H. Amri Tambunan",
+    "kab_kota": "Deli Serdang",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 27,
+      "Kelas I": 50,
+      "Kelas II": 63,
+      "Kelas III": 85,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-087",
+    "kode_kemenkes": "1203044",
+    "nama": "RS Umum Daerah Gunung Tua",
+    "kab_kota": "Padang Lawas Utara",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-088",
+    "kode_kemenkes": "1208016",
+    "nama": "RS Umum Daerah H. Abdul Manan Simatupang",
+    "kab_kota": "Asahan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 24,
+      "Kelas II": 31,
+      "Kelas III": 42,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-089",
+    "kode_kemenkes": "1275012",
+    "nama": "RS Umum Daerah H. Bachtiar Djafar",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-090",
+    "kode_kemenkes": "1211011",
+    "nama": "RS Umum Daerah Kabupaten Karo",
+    "kab_kota": "Karo",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-091",
+    "kode_kemenkes": "1222002",
+    "nama": "RS Umum Daerah Kota Pinang",
+    "kab_kota": "Labuhan Batu Selatan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 23,
+      "Kelas II": 30,
+      "Kelas III": 40,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-092",
+    "kode_kemenkes": "1214010",
+    "nama": "RS Umum Daerah Lukas Hilisimaetano",
+    "kab_kota": "Nias Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-093",
+    "kode_kemenkes": "1214022",
+    "nama": "RS Umum Daerah Nias Selatan",
+    "kab_kota": "Nias Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 5,
+      "Kelas I": 8,
+      "Kelas II": 11,
+      "Kelas III": 14,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-094",
+    "kode_kemenkes": "1277011",
+    "nama": "RS Umum Daerah Padang Sidempuan",
+    "kab_kota": "Kota Padang Sidempuan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 37,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-095",
+    "kode_kemenkes": "1204056",
+    "nama": "RS Umum Daerah Pandan",
+    "kab_kota": "Tapanuli Tengah",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Kamis 07:00 - 18:00 WIB",
+    "kamar": {
+      "VIP": 15,
+      "Kelas I": 27,
+      "Kelas II": 34,
+      "Kelas III": 46,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-096",
+    "kode_kemenkes": "1203022",
+    "nama": "RS Umum Daerah Panyabungan",
+    "kab_kota": "Mandailing Natal",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 18,
+      "Kelas I": 34,
+      "Kelas II": 43,
+      "Kelas III": 58,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-097",
+    "kode_kemenkes": "1209065",
+    "nama": "RS Umum Daerah Parapat",
+    "kab_kota": "Simalungun",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 17,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-098",
+    "kode_kemenkes": "1209076",
+    "nama": "RS Umum Daerah Perdagangan",
+    "kab_kota": "Simalungun",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-099",
+    "kode_kemenkes": "1203066",
+    "nama": "RS Umum Daerah Pintu Padang",
+    "kab_kota": "Tapanuli Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-100",
+    "kode_kemenkes": "1205046",
+    "nama": "RS Umum Daerah Porsea",
+    "kab_kota": "Toba Samosir",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 28,
+      "Kelas III": 38,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-101",
+    "kode_kemenkes": "1207015",
+    "nama": "RS Umum Daerah Rantau Prapat",
+    "kab_kota": "Labuhan Batu",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 29,
+      "Kelas I": 54,
+      "Kelas II": 68,
+      "Kelas III": 93,
+      "ICU": 19
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-102",
+    "kode_kemenkes": "1216011",
+    "nama": "RS Umum Daerah Salak",
+    "kab_kota": "Pakpak Bharat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-103",
+    "kode_kemenkes": "1203055",
+    "nama": "RS Umum Daerah Sibuhuan",
+    "kab_kota": "Padang Lawas",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-104",
+    "kode_kemenkes": "1210010",
+    "nama": "RS Umum Daerah Sidikalang",
+    "kab_kota": "Dairi",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 06:00 - 22:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 31,
+      "Kelas II": 39,
+      "Kelas III": 53,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-105",
+    "kode_kemenkes": "1218125",
+    "nama": "RS Umum Daerah Sultan Sulaiman Syariful Alamsyah",
+    "kab_kota": "Serdang Bedagai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 15,
+      "Kelas I": 28,
+      "Kelas II": 36,
+      "Kelas III": 49,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-106",
+    "kode_kemenkes": "1224002",
+    "nama": "RS Umum Daerah Tafaeri",
+    "kab_kota": "Nias Utara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 5,
+      "Kelas I": 9,
+      "Kelas II": 11,
+      "Kelas III": 16,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-107",
+    "kode_kemenkes": "1213013",
+    "nama": "RS Umum Daerah Tanjung Pura",
+    "kab_kota": "Langkat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-108",
+    "kode_kemenkes": "1203033",
+    "nama": "RS Umum Daerah Tapanuli Selatan",
+    "kab_kota": "Tapanuli Selatan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 39,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-109",
+    "kode_kemenkes": "1205013",
+    "nama": "RS Umum Daerah Tarutung",
+    "kab_kota": "Tapanuli Utara",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 44,
+      "Kelas II": 57,
+      "Kelas III": 77,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-110",
+    "kode_kemenkes": "1209077",
+    "nama": "RS Umum Daerah Tuan Rondahaim",
+    "kab_kota": "Simalungun",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-111",
+    "kode_kemenkes": "1275050",
+    "nama": "RS Umum Deli",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 7,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 21,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-112",
+    "kode_kemenkes": "1213057",
+    "nama": "RS Umum Delia",
+    "kab_kota": "Langkat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 14,
+      "Kelas I": 26,
+      "Kelas II": 33,
+      "Kelas III": 44,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-113",
+    "kode_kemenkes": "1275061",
+    "nama": "RS Umum Delima Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 20,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-114",
+    "kode_kemenkes": "1212023",
+    "nama": "RSU dr. G. L. TOBING",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-115",
+    "kode_kemenkes": "1211124",
+    "nama": "RS Umum Efarina Etaham",
+    "kab_kota": "Karo",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 43,
+      "Kelas II": 54,
+      "Kelas III": 74,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-116",
+    "kode_kemenkes": "1207066",
+    "nama": "RS Umum Elpi Al Azis",
+    "kab_kota": "Labuhan Batu",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 24,
+      "Kelas II": 31,
+      "Kelas III": 42,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-117",
+    "kode_kemenkes": "1275931",
+    "nama": "RS Umum Eshmun",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 19,
+      "Kelas I": 35,
+      "Kelas II": 44,
+      "Kelas III": 59,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-118",
+    "kode_kemenkes": "1275841",
+    "nama": "RS Umum Estomihi",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-119",
+    "kode_kemenkes": "1223006",
+    "nama": "RS Umum Flora",
+    "kab_kota": "Labuhan Batu Utara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-120",
+    "kode_kemenkes": "1275147",
+    "nama": "RS Umum Full Bethesda",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-121",
+    "kode_kemenkes": "1272033",
+    "nama": "RS Umum Hadi Husada",
+    "kab_kota": "Kota Tanjung Balai",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 17,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-122",
+    "kode_kemenkes": "1275794",
+    "nama": "RS Umum Haji Medan",
+    "kab_kota": "Deli Serdang",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 40,
+      "Kelas I": 73,
+      "Kelas II": 93,
+      "Kelas III": 126,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-123",
+    "kode_kemenkes": "1273033",
+    "nama": "RS Umum Harapan",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 31,
+      "Kelas II": 39,
+      "Kelas III": 52,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-124",
+    "kode_kemenkes": "1207068",
+    "nama": "RS Umum Hartati Medical Centre",
+    "kab_kota": "Labuhan Batu",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 8,
+      "Kelas I": 15,
+      "Kelas II": 19,
+      "Kelas III": 26,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-125",
+    "kode_kemenkes": "1275930",
+    "nama": "RS Umum Hermina Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 21,
+      "Kelas I": 38,
+      "Kelas II": 49,
+      "Kelas III": 66,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-126",
+    "kode_kemenkes": "1212067",
+    "nama": "RS Umum Hidayah",
+    "kab_kota": "Deli Serdang",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 15,
+      "Kelas III": 20,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-127",
+    "kode_kemenkes": "1205061",
+    "nama": "RS Umum HKBP Balige",
+    "kab_kota": "Toba Samosir",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 19,
+      "Kelas I": 34,
+      "Kelas II": 44,
+      "Kelas III": 59,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-128",
+    "kode_kemenkes": "1275622",
+    "nama": "RS Umum Imelda Pekerja Indonesia",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 25,
+      "Kelas I": 46,
+      "Kelas II": 59,
+      "Kelas III": 80,
+      "ICU": 15
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-129",
+    "kode_kemenkes": "1277026",
+    "nama": "RS Umum Inanta",
+    "kab_kota": "Kota Padang Sidempuan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-130",
+    "kode_kemenkes": "1275163",
+    "nama": "RS Umum Islam Malahayati",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-131",
+    "kode_kemenkes": "1207067",
+    "nama": "RS Umum Karya Bakti Ujung Bandar",
+    "kab_kota": "Labuhan Batu",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 20,
+      "Kelas II": 25,
+      "Kelas III": 34,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-132",
+    "kode_kemenkes": "1209081",
+    "nama": "RS Umum Karya Husada",
+    "kab_kota": "Simalungun",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-133",
+    "kode_kemenkes": "1212183",
+    "nama": "RS Umum Kasih Insani",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-134",
+    "kode_kemenkes": "1219016",
+    "nama": "RS Umum Kasih Permata Dara",
+    "kab_kota": "Batu Bara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 20,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-135",
+    "kode_kemenkes": "1212174",
+    "nama": "RS Umum Keliat",
+    "kab_kota": "Deli Serdang",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-136",
+    "kode_kemenkes": "1209021",
+    "nama": "RS Umum Laras Kabupaten Simalungun",
+    "kab_kota": "Simalungun",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-137",
+    "kode_kemenkes": "1219002",
+    "nama": "RS Umum Lasmi Kartika",
+    "kab_kota": "Batu Bara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-138",
+    "kode_kemenkes": "1276074",
+    "nama": "RS Umum Latersia",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-139",
+    "kode_kemenkes": "1275909",
+    "nama": "RS Umum Madani",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 18,
+      "Kelas I": 33,
+      "Kelas II": 43,
+      "Kelas III": 58,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-140",
+    "kode_kemenkes": "1212199",
+    "nama": "RS Umum Mahawira Prima Indonesia",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-141",
+    "kode_kemenkes": "1213062",
+    "nama": "RS Umum Mahkota Bidadari",
+    "kab_kota": "Langkat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 44,
+      "Kelas II": 56,
+      "Kelas III": 75,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-142",
+    "kode_kemenkes": "1275633",
+    "nama": "RS Umum Martha Friska",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 31,
+      "Kelas II": 40,
+      "Kelas III": 54,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-143",
+    "kode_kemenkes": "1275888",
+    "nama": "RS Umum Martha Friska Multatuli",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 32,
+      "Kelas II": 41,
+      "Kelas III": 55,
+      "ICU": 8
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-144",
+    "kode_kemenkes": "1275130",
+    "nama": "RS Umum Materna",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 12,
+      "Kelas II": 15,
+      "Kelas III": 21,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-145",
+    "kode_kemenkes": "1218024",
+    "nama": "RS Umum Melati",
+    "kab_kota": "Serdang Bedagai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 16,
+      "Kelas I": 30,
+      "Kelas II": 38,
+      "Kelas III": 52,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-146",
+    "kode_kemenkes": "1218029",
+    "nama": "RS Umum Melati Desa Pon",
+    "kab_kota": "Serdang Bedagai",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 4,
+      "Kelas I": 7,
+      "Kelas II": 9,
+      "Kelas III": 11,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-147",
+    "kode_kemenkes": "1275126",
+    "nama": "RS Umum Methodist",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 40,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-148",
+    "kode_kemenkes": "1271032",
+    "nama": "RS Umum Metta Medika",
+    "kab_kota": "Kota Sibolga",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 20:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-149",
+    "kode_kemenkes": "1212200",
+    "nama": "RS Umum Mitra Guray Petumbukan",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 27,
+      "Kelas III": 37,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-150",
+    "kode_kemenkes": "1275516",
+    "nama": "RS Umum Mitra Medika",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 16,
+      "Kelas I": 29,
+      "Kelas II": 38,
+      "Kelas III": 51,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-151",
+    "kode_kemenkes": "1212181",
+    "nama": "RS Umum Mitra Medika",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 25,
+      "Kelas I": 46,
+      "Kelas II": 59,
+      "Kelas III": 79,
+      "ICU": 14
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-152",
+    "kode_kemenkes": "1275923",
+    "nama": "RS Umum Mitra Medika Amplas",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 22,
+      "Kelas I": 41,
+      "Kelas II": 52,
+      "Kelas III": 70,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-153",
+    "kode_kemenkes": "1275011",
+    "nama": "RS Umum Mitra Medika Premiere",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 17,
+      "Kelas I": 31,
+      "Kelas II": 40,
+      "Kelas III": 55,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-154",
+    "kode_kemenkes": "1212175",
+    "nama": "RS Umum Mitra Sehat",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-155",
+    "kode_kemenkes": "1275298",
+    "nama": "RS Umum Mitra Sejati",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 29,
+      "Kelas I": 53,
+      "Kelas II": 67,
+      "Kelas III": 91,
+      "ICU": 20
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-156",
+    "kode_kemenkes": "1275885",
+    "nama": "RS Umum Muhammadiyah Sumatera Utara",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 9,
+      "Kelas I": 17,
+      "Kelas II": 22,
+      "Kelas III": 29,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-157",
+    "kode_kemenkes": "1275889",
+    "nama": "RS Umum Murni Teguh Memorial Hospital",
+    "kab_kota": "Kota Medan",
+    "kelas": "A",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 41,
+      "Kelas I": 74,
+      "Kelas II": 95,
+      "Kelas III": 128,
+      "ICU": 18
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Ortopedi & Traumatologi"
+    ]
+  },
+  {
+    "rs_id": "rs-158",
+    "kode_kemenkes": "1275100",
+    "nama": "RS Umum Murni Teguh Methodist Susanna Wesley",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 42,
+      "Kelas II": 53,
+      "Kelas III": 73,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-159",
+    "kode_kemenkes": "1274061",
+    "nama": "RS Umum Natama",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 7,
+      "Kelas I": 13,
+      "Kelas II": 17,
+      "Kelas III": 24,
+      "ICU": 4
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-160",
+    "kode_kemenkes": "1206063",
+    "nama": "RS Umum Nuraini",
+    "kab_kota": "Labuhan Batu Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 8,
+      "Kelas I": 14,
+      "Kelas II": 18,
+      "Kelas III": 25,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-161",
+    "kode_kemenkes": "1218026",
+    "nama": "RS Umum Pabatu",
+    "kab_kota": "Serdang Bedagai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 19,
+      "Kelas II": 25,
+      "Kelas III": 33,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-162",
+    "kode_kemenkes": "1212185",
+    "nama": "RS Umum Pancur Batu",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-163",
+    "kode_kemenkes": "1212172",
+    "nama": "RS Umum Patar Asih",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-164",
+    "kode_kemenkes": "1208064",
+    "nama": "RS Umum Permata Hati",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 28,
+      "Kelas III": 37,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-165",
+    "kode_kemenkes": "1202028",
+    "nama": "RS Umum Permata Madina Panyabungan",
+    "kab_kota": "Mandailing Natal",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 28,
+      "Kelas III": 39,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-166",
+    "kode_kemenkes": "1221002",
+    "nama": "RS Umum Permata Madina Sibuhuan",
+    "kab_kota": "Padang Lawas",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 9,
+      "Kelas I": 16,
+      "Kelas II": 20,
+      "Kelas III": 26,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Kesehatan Mata",
+      "Bedah Refraktif & Katarak",
+      "Retina & Glaukoma"
+    ]
+  },
+  {
+    "rs_id": "rs-167",
+    "kode_kemenkes": "1213035",
+    "nama": "RS Umum Pertamina Pangkalan Brandan",
+    "kab_kota": "Langkat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-168",
+    "kode_kemenkes": "1275600",
+    "nama": "RS Umum Prima Husada Cipta Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 24,
+      "Kelas II": 31,
+      "Kelas III": 41,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-169",
+    "kode_kemenkes": "1275750",
+    "nama": "RS Umum Prof. Dr. Boloni",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-170",
+    "kode_kemenkes": "1213024",
+    "nama": "RS Umum PTP II Tg Selamat",
+    "kab_kota": "Langkat",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-171",
+    "kode_kemenkes": "1275655",
+    "nama": "RS Umum Pusat H. Adam Malik",
+    "kab_kota": "Kota Medan",
+    "kelas": "A",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 83,
+      "Kelas I": 153,
+      "Kelas II": 194,
+      "Kelas III": 264,
+      "ICU": 83
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Ortopedi & Traumatologi"
+    ]
+  },
+  {
+    "rs_id": "rs-172",
+    "kode_kemenkes": "1213059",
+    "nama": "RS Umum Putri Bidadari",
+    "kab_kota": "Langkat",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 39,
+      "Kelas I": 72,
+      "Kelas II": 91,
+      "Kelas III": 123,
+      "ICU": 19
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-173",
+    "kode_kemenkes": "1212171",
+    "nama": "RS Umum Rahmad Hidayah",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-174",
+    "kode_kemenkes": "1276076",
+    "nama": "RS Umum Ratu Mas",
+    "kab_kota": "Kota Binjai",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-175",
+    "kode_kemenkes": "1275935",
+    "nama": "RS Umum Royal Maternity",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-176",
+    "kode_kemenkes": "1275907",
+    "nama": "RS Umum Royal Prima",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 48,
+      "Kelas I": 88,
+      "Kelas II": 112,
+      "Kelas III": 153,
+      "ICU": 28
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-177",
+    "kode_kemenkes": "1275936",
+    "nama": "RS Umum Royal Prima Marelan",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 14,
+      "Kelas I": 26,
+      "Kelas II": 32,
+      "Kelas III": 44,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-178",
+    "kode_kemenkes": "1275072",
+    "nama": "RS Umum Santa Elisabeth Medan",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 23,
+      "Kelas I": 43,
+      "Kelas II": 55,
+      "Kelas III": 74,
+      "ICU": 13
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-179",
+    "kode_kemenkes": "1275724",
+    "nama": "RS Umum Sarah",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-180",
+    "kode_kemenkes": "1212093",
+    "nama": "RS Umum Sari Mutiara Lubuk Pakam",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 37,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-181",
+    "kode_kemenkes": "1218025",
+    "nama": "RS Umum Sawit Indah Perbaungan",
+    "kab_kota": "Serdang Bedagai",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-182",
+    "kode_kemenkes": "1212045",
+    "nama": "RS Umum Sembiring Deli Tua",
+    "kab_kota": "Deli Serdang",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 81,
+      "Kelas I": 148,
+      "Kelas II": 189,
+      "Kelas III": 257,
+      "ICU": 34
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-183",
+    "kode_kemenkes": "1210021",
+    "nama": "RS Umum Serenapita",
+    "kab_kota": "Dairi",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 5,
+      "Kelas I": 9,
+      "Kelas II": 11,
+      "Kelas III": 15,
+      "ICU": 1
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-184",
+    "kode_kemenkes": "1208056",
+    "nama": "RS Umum Setio Husodo",
+    "kab_kota": "Asahan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 24,
+      "Kelas II": 30,
+      "Kelas III": 41,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-185",
+    "kode_kemenkes": "1275911",
+    "nama": "RS Umum Siloam Dhirga Surya",
+    "kab_kota": "Kota Medan",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 24,
+      "Kelas I": 44,
+      "Kelas II": 56,
+      "Kelas III": 75,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-186",
+    "kode_kemenkes": "1211033",
+    "nama": "RS Umum Simalem",
+    "kab_kota": "Karo",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 10,
+      "Kelas I": 18,
+      "Kelas II": 23,
+      "Kelas III": 30,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-187",
+    "kode_kemenkes": "1212136",
+    "nama": "RS Umum Sinar Husni",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-188",
+    "kode_kemenkes": "1205142",
+    "nama": "RS Umum Sint Lucia",
+    "kab_kota": "Tapanuli Utara",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-189",
+    "kode_kemenkes": "1274034",
+    "nama": "RS Umum Sri Pamela",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Jumat 08:00 - 17:00 WIB",
+    "kamar": {
+      "VIP": 19,
+      "Kelas I": 35,
+      "Kelas II": 45,
+      "Kelas III": 60,
+      "ICU": 10
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-190",
+    "kode_kemenkes": "1275702",
+    "nama": "RS Umum Sri Ratu",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 9,
+      "Kelas I": 16,
+      "Kelas II": 20,
+      "Kelas III": 27,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-191",
+    "kode_kemenkes": "1214011",
+    "nama": "RS Umum Stella Maris",
+    "kab_kota": "Nias Selatan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-192",
+    "kode_kemenkes": "1275265",
+    "nama": "RS Umum Sundari",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 16,
+      "Kelas I": 30,
+      "Kelas II": 38,
+      "Kelas III": 52,
+      "ICU": 9
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-193",
+    "kode_kemenkes": "1276077",
+    "nama": "RS Umum Sylvani",
+    "kab_kota": "Kota Binjai",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 21,
+      "Kelas I": 38,
+      "Kelas II": 49,
+      "Kelas III": 66,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-194",
+    "kode_kemenkes": "1275899",
+    "nama": "RS Umum Tere Margareth",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 22,
+      "Kelas II": 27,
+      "Kelas III": 37,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-195",
+    "kode_kemenkes": "1273106",
+    "nama": "RS Umum Tiara Kasih Sejati",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 5
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-196",
+    "kode_kemenkes": "1274062",
+    "nama": "RS Umum Universitas Prima Indonesia",
+    "kab_kota": "Kota Tebing Tinggi",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-197",
+    "kode_kemenkes": "1208066",
+    "nama": "RS Umum Utama",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 8,
+      "Kelas I": 14,
+      "Kelas II": 18,
+      "Kelas III": 24,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-198",
+    "kode_kemenkes": "1275276",
+    "nama": "RS Umum Vina Estetica",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 11,
+      "Kelas I": 21,
+      "Kelas II": 26,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL"
+    ]
+  },
+  {
+    "rs_id": "rs-199",
+    "kode_kemenkes": "1273055",
+    "nama": "RS Umum Vita Insani",
+    "kab_kota": "Kota Pematang Siantar",
+    "kelas": "B",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin-Sabtu 08:00 - 19:00 WIB",
+    "kamar": {
+      "VIP": 27,
+      "Kelas I": 50,
+      "Kelas II": 64,
+      "Kelas III": 87,
+      "ICU": 26
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum",
+      "Jantung & Pembuluh Darah",
+      "Neurologi (Saraf)",
+      "THT-KL",
+      "Nefrologi & Hipertensi"
+    ]
+  },
+  {
+    "rs_id": "rs-200",
+    "kode_kemenkes": "1213058",
+    "nama": "RS Umum Wampu Norita",
+    "kab_kota": "Langkat",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 10,
+      "Kelas II": 13,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-201",
+    "kode_kemenkes": "1208057",
+    "nama": "RS Umum Wira Husada",
+    "kab_kota": "Asahan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 13,
+      "Kelas I": 23,
+      "Kelas II": 29,
+      "Kelas III": 40,
+      "ICU": 12
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-202",
+    "kode_kemenkes": "1275830",
+    "nama": "RS Umum Wulan Windy",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 33,
+      "Kelas I": 61,
+      "Kelas II": 77,
+      "Kelas III": 105,
+      "ICU": 21
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-203",
+    "kode_kemenkes": "1212177",
+    "nama": "RS Umum Yoshua",
+    "kab_kota": "Deli Serdang",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Jumat 08:00 - 16:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 36,
+      "ICU": 6
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-204",
+    "kode_kemenkes": "1275152",
+    "nama": "RSAU Dr. Abdul Malik",
+    "kab_kota": "Kota Medan",
+    "kelas": "D",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 6,
+      "Kelas I": 11,
+      "Kelas II": 14,
+      "Kelas III": 18,
+      "ICU": 3
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-205",
+    "kode_kemenkes": "1271075",
+    "nama": "RSU Herna",
+    "kab_kota": "Kota Medan",
+    "kelas": "C",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 12,
+      "Kelas I": 21,
+      "Kelas II": 27,
+      "Kelas III": 37,
+      "ICU": 7
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  },
+  {
+    "rs_id": "rs-206",
+    "kode_kemenkes": "1201027",
+    "nama": "UPTD Rumah Sakit Pratama Nias",
+    "kab_kota": "Nias",
+    "kelas": "D PRATAMA",
+    "jenis": "RSU",
+    "status_fetch": "fallback_csv",
+    "jam_poli": "Senin - Sabtu, 08:00 - 15:00 WIB",
+    "kamar": {
+      "VIP": 2,
+      "Kelas I": 4,
+      "Kelas II": 6,
+      "Kelas III": 6,
+      "ICU": 2
+    },
+    "poliklinik": [
+      "Penyakit Dalam",
+      "Kesehatan Anak",
+      "Kebidanan & Kandungan",
+      "Bedah Umum"
+    ]
+  }
+]

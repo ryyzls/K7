@@ -1,0 +1,3778 @@
+[
+  {
+    "rs_id": "rs-001",
+    "nama": "Og Hospital",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-002",
+    "nama": "RS AL Dr. Komang Makes Belawan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-003",
+    "nama": "RS Bhayangkara Tingkat II Medan",
+    "website_resmi": "https://www.rumkitbhayangkaramedan.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-004",
+    "nama": "RS Bhayangkara Tk. IV Batangtoru",
+    "website_resmi": "https://pusdokkes.polri.go.id/Facility/54/rumah-sakit-bhayangkara-tk-iv-batang-toru",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-005",
+    "nama": "RS Bhayangkara Tk.iii Kota Tebing Tinggi",
+    "website_resmi": "https://pusdokkes.polri.go.id/Facility/24/rumah-sakit-bhayangkara-tk-iii-tebing-tinggi",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-006",
+    "nama": "RS Chevani",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-007",
+    "nama": "RS Columbia Asia Aksara",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-008",
+    "nama": "RS Columbia Asia Medan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-009",
+    "nama": "RS Dhillon",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-010",
+    "nama": "RS Dokter Takdir",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-011",
+    "nama": "RS Efarina Etaham Pematang Siantar",
+    "website_resmi": "https://www.rsefarinaetahamsiantar.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-012",
+    "nama": "RS Gigi Dan Mulut Prima",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-013",
+    "nama": "RS Grand Medica",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-014",
+    "nama": "RS Grandmed",
+    "website_resmi": "https://www.rsgrandmed.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-015",
+    "nama": "RS Ibu Dan Anak Artha Mahinrus",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-016",
+    "nama": "RS Ibu Dan Anak Eva",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-017",
+    "nama": "RS Ibu Dan Anak Grand Fatimah",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-018",
+    "nama": "RS Ibu Dan Anak Maharani",
+    "website_resmi": "https://rsiamaharani.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-019",
+    "nama": "RS Ibu Dan Anak Mina Husada",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-020",
+    "nama": "RS Ibu Dan Anak Murni Teguh Rosiva",
+    "website_resmi": "https://www.rsmurniteguh.com/HospitalGroup/rosiva",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-021",
+    "nama": "RS Ibu Dan Anak Pramaliesa",
+    "website_resmi": "https://rsiapramaliesa.com/sejarah",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Rilie Ritonga, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsiapramaliesa.com/sejarah"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-022",
+    "nama": "RS Ibu Dan Anak Stella Maris",
+    "website_resmi": "https://rsiastellamaris.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-023",
+    "nama": "RS Jiwa Bina Karsa Medan",
+    "website_resmi": "https://rsjbinakarsamedan.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-024",
+    "nama": "RS Jiwa Bina Karsa Tuntungan",
+    "website_resmi": "https://rsjbinakarsatuntungan.co.id/tentang/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-025",
+    "nama": "RS Jiwa Prof. Dr. Muhammad Ildrem",
+    "website_resmi": "https://rsj.sumutprov.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Sarah Muthia Nurdin, Sp.KFR",
+        "spesialisasi": "Rehabilitasi Medik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsj.sumutprov.go.id/dokter/"
+      },
+      {
+        "nama_dokter": "dr. Indra Mustawa, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsj.sumutprov.go.id/dokter/"
+      },
+      {
+        "nama_dokter": "dr. Ricky Wijaya Tarigan, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsj.sumutprov.go.id/dokter/"
+      },
+      {
+        "nama_dokter": "dr. Ferdinan Leo Sianturi, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsj.sumutprov.go.id/dokter/"
+      },
+      {
+        "nama_dokter": "dr. Zauhari Amalia, Sp.KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsj.sumutprov.go.id/dokter/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-026",
+    "nama": "RS Khusus Bedah Accuplast",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-027",
+    "nama": "RS Khusus Bedah Setia Budi",
+    "website_resmi": "https://rssetiabudi.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-028",
+    "nama": "RS Khusus Gigi Dan Mulut Univ. Sumatera Utara",
+    "website_resmi": "https://rsgm.usu.ac.id/id",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "drg. Rini Octavia Nasution, M.Kes",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsgm.usu.ac.id/id"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-029",
+    "nama": "RS Khusus Ginjal Rasyida",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-030",
+    "nama": "RS Khusus Mata Medan Baru Medical Centre",
+    "website_resmi": "https://www.rskmatamedanbaru.com/profil.php",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-031",
+    "nama": "RS Khusus Mata Mencirim Tujuh-tujuh",
+    "website_resmi": "https://www.rsmata-m77.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-032",
+    "nama": "RS Khusus Mata Prima Vision",
+    "website_resmi": "https://www.primavisionhospital.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-033",
+    "nama": "RS Khusus Mata Provinsi Sumatera Utara",
+    "website_resmi": "https://rskmata.sumutprov.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Aulia Khamal Ansari, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      },
+      {
+        "nama_dokter": "dr. Ira Karina Siregar, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      },
+      {
+        "nama_dokter": "dr. Nelly Christina Siahaan, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      },
+      {
+        "nama_dokter": "dr. Sandi Waskitho, M.Ked(Oph), Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      },
+      {
+        "nama_dokter": "dr. Wahyu Medsa Putra, M.Ked(Oph), Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      },
+      {
+        "nama_dokter": "dr. Zanurul Rifhan, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rskmata.sumutprov.go.id/jadwal-dokter-2/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-034",
+    "nama": "RS Khusus Mata Smec",
+    "website_resmi": "https://rsmatasmec.com/hospitals/smec-medan",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-035",
+    "nama": "RS Khusus Paru Sumatera Utara",
+    "website_resmi": "https://rskparu.sumutprov.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-036",
+    "nama": "RS Mata Siantar",
+    "website_resmi": "https://www.rsmatasiantar.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Januar H.M Sitorus, SpM",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://www.rsmatasiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Muhammad Ronny, SpM",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsmatasiantar.com/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-037",
+    "nama": "RS Metta Medika",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-038",
+    "nama": "RS Metta Medika",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-039",
+    "nama": "RS Metta Medika II",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-040",
+    "nama": "RS Murni Teguh Horas Insani",
+    "website_resmi": "https://www.rsmurniteguh.com/en/HospitalGroup/horas-insani",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-041",
+    "nama": "RS Murni Teguh Pematang Siantar",
+    "website_resmi": "https://www.rsmurniteguh.com/en/HospitalGroup/murni-teguh-pematang-siantar",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-042",
+    "nama": "RS Pendidikan Prof. Dr. Chairuddin Panusunan Lubis Universitas Sumatera Utara",
+    "website_resmi": "https://rumahsakit.usu.ac.id/id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-043",
+    "nama": "RS Pratama Lologolu Soguna Ba Zato",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-044",
+    "nama": "RS Rasyida Siantar",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-045",
+    "nama": "RS Regina Maris",
+    "website_resmi": "https://reginamarishospital.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-046",
+    "nama": "RS Sapta Medika",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-047",
+    "nama": "RS Seger Waras",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-048",
+    "nama": "RS Sri Pamela Membang Muda",
+    "website_resmi": "https://membangmuda.spmedika.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-049",
+    "nama": "RS Sri Pamela Sei Dadap",
+    "website_resmi": "https://www.spmedika.co.id/news",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Syahrizal Siregar, M.Kes",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.spmedika.co.id/news"
+      },
+      {
+        "nama_dokter": "dr. Nanang Fitra, Sp.PK",
+        "spesialisasi": "Patologi Klinik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.spmedika.co.id/news"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-050",
+    "nama": "RS Sri Pamela Torgamba",
+    "website_resmi": "https://sritorgamba.spmedika.co.id/profile",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-051",
+    "nama": "RS Sufina Aziz",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-056",
+    "nama": "RS TNI Tk. IV 01.07.03",
+    "website_resmi": "https://www.rumkittnipsp.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-052",
+    "nama": "RS Tiga Bersaudara",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-053",
+    "nama": "RS Tk. II Putri Hijau Medan",
+    "website_resmi": "https://rumkitputrihijau.tni-ad.mil.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-054",
+    "nama": "RS Tk. IV 01.07.01",
+    "website_resmi": "https://rumkitsiantar.tni-ad.mil.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Christianty Hasfiany Girsang, Sp.S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. DIANA MARIA DAMANIK, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. JOHANNES B ROH DERMA PERBA, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Katrin Wilentina Siahaan, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Ruth Dian Giovanni, Sp.JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. SELLY AZMELIA, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Sisca Kartika Dewi, SpA",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rumkitsiantar.tni-ad.mil.id/dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-055",
+    "nama": "RS Tk. IV 01.07.02 Binjai",
+    "website_resmi": "https://rstentarabinjai.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-058",
+    "nama": "RS Umum AL Fuadi",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-057",
+    "nama": "RS Umum Advent Medan",
+    "website_resmi": "https://rsadventmedan.com/jadwal-dokter/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "drg. AHYAR RIZA, Sp. BM",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1,
+          2,
+          4
+        ],
+        "jam_mulai": "16:30",
+        "jam_selesai": "17:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "drg. BEACTRIS SIMANJUNTAK, Sp. KG",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1,
+          2,
+          3
+        ],
+        "jam_mulai": "14:00",
+        "jam_selesai": "16:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "drg. NELMI WAHYUNI SIREGAR, Sp. KG",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1,
+          3,
+          4
+        ],
+        "jam_mulai": "09:00",
+        "jam_selesai": "11:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "drg. ANDRY SUTRISMAN, Sp. Pros",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1,
+          2,
+          3
+        ],
+        "jam_mulai": "10:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "drg. IRNA CAROLINE SEMBIRING, Sp. Perio",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1,
+          2
+        ],
+        "jam_mulai": "14:00",
+        "jam_selesai": "16:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. JUBILATE SIGALINGGING, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "09:00",
+        "jam_selesai": "12:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. CORRY SILAEN, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "09:00",
+        "jam_selesai": "12:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. SIHAR HUTAPEA, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. CALVIN DAMANIK, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "15:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. JERAHIM TARIGAN, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. BISTOK SIHOMBING, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. LEONARDO BASA DAIRY, Sp. PD-KGEH",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "10:00",
+        "jam_selesai": "12:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. Indah Ayu Pratiwi, Sp. JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          2,
+          3,
+          5
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "17:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. M. YOLANDI, Sp. JP (K)",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "08:30",
+        "jam_selesai": "11:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. A. Tarmizi RANGKUTI, Sp. A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "12:30",
+        "jam_selesai": "14:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. DINA GULTOM, Sp. A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1,
+          3,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. ALFATHUL NUR KARISMA, Sp. A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "10:00",
+        "jam_selesai": "12:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. MANSUR SINUHAJI, Sp. A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "15:00",
+        "jam_selesai": "17:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. FREDDY TAMBUNAN, Sp. B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1,
+          3,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "14:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. JOHANNES SIMARMATA, Sp. B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "14:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. T. MAHDI SYAFRI, Sp. B (K)",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          2,
+          4
+        ],
+        "jam_mulai": "09:00",
+        "jam_selesai": "11:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. FIFIANTI PUTRI ADELA, Sp. OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. RAY BARUS, Sp. OG (K)",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "13:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. MANGATAS SILAEN, Sp. OG (K)",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "11:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. PARLUHUTAN SIAGIAN, Sp. P (K)",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1,
+          4
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. ELIZABETH NAPITUPULU, Sp. P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "15:30",
+        "jam_selesai": "17:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. Suci Putri Ayu Harahap, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "jam_mulai": "12:00",
+        "jam_selesai": "14:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. Joshua Sinaga, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "08:30",
+        "jam_selesai": "10:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. ANYTA PARDEDE, Sp. S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "14:30",
+        "jam_selesai": "16:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. LAURA SIAGIAN, Sp. S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "11:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. BENNY MARIDUK SILAEN, Sp. S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "09:30",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. MONICA JULIYANTI N. TAMPUBOLON, Sp. N",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "17:00",
+        "jam_selesai": "19:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. SUJAHN ANTO, Sp. THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. OLINA HULU, Sp. THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. SERI ULINA TARIGAN, Sp. THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "12:30",
+        "jam_selesai": "14:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. FATIN FATHARANI ERIZAL, Sp. THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "11:30",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. JOHN TUAHTA P.SINURAT, Sp. OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1,
+          3,
+          5
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "17:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. RICOVIALLY DAVYA GUCI, Sp. OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          2,
+          4,
+          5
+        ],
+        "jam_mulai": "14:00",
+        "jam_selesai": "16:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. RITHA SEMBIRING, Sp. KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "15:45",
+        "jam_selesai": "17:15",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. IVAN PAULUS GUNATA, Sp. KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1,
+          2,
+          5
+        ],
+        "jam_mulai": "14:00",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. RICHARD HUTAPEA, Sp. KK (K)",
+        "spesialisasi": "Dermatologi & Venereologi",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "10:30",
+        "jam_selesai": "11:30",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. LEONITA SIHOTANG, Sp. KFR",
+        "spesialisasi": "Rehabilitasi Medik",
+        "hari": [
+          1,
+          2,
+          3
+        ],
+        "jam_mulai": "09:00",
+        "jam_selesai": "12:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      },
+      {
+        "nama_dokter": "dr. AGUSTINA SIBURIAN, Sp. M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "16:00",
+        "jam_selesai": "18:00",
+        "url_bukti": "https://rsadventmedan.com/jadwal-dokter/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-059",
+    "nama": "RS Umum Amanda",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-060",
+    "nama": "RS Umum Armina Madina Panyabungan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-061",
+    "nama": "RS Umum Artha Medica",
+    "website_resmi": "https://rsarthamedica.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-062",
+    "nama": "RS Umum Balimbingan Ptp 4",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-063",
+    "nama": "RS Umum Bandung",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-064",
+    "nama": "RS Umum Bethesda Gunungsitoli",
+    "website_resmi": "https://rsbethesdagunungsitoli.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Tati K. Ziliwu M. Sc, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Yoice Cloudine, Sp. M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Fandy Rahmad Eli Harefa, Sp. OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Surya Ningsih Waruwu, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Vinsensius K. Nazara, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Kanserina Dachi, Sp. Pd",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jam_mulai": "17:00",
+        "jam_selesai": "21:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Berkat Hia, Sp.s",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Greta Gulo, SpOG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      },
+      {
+        "nama_dokter": "dr. Juang Idaman Zebua, M.Ked(Cardio),Sp.jp",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsbethesdagunungsitoli.com/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-065",
+    "nama": "RS Umum Bidadari",
+    "website_resmi": "https://rsu.bidadari.co.id/home/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-066",
+    "nama": "RS Umum Bidadari Batubara",
+    "website_resmi": "https://rsubatubara.bidadari.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-067",
+    "nama": "RS Umum Bina Kasih",
+    "website_resmi": "https://rsbinakasihmedan.com",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-068",
+    "nama": "RS Umum Bunda Mulia",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-069",
+    "nama": "RS Umum Bunda Thamrin",
+    "website_resmi": "https://bundathamrin.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-070",
+    "nama": "RS Umum Catharina 1914",
+    "website_resmi": "https://rsucatharina1914.com/tentang-kami",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-071",
+    "nama": "RS Umum Citra Medika",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-072",
+    "nama": "RS Umum Daerah Aek Kanopan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-073",
+    "nama": "RS Umum Daerah Bangun Purba",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-074",
+    "nama": "RS Umum Daerah Batu Bara",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-075",
+    "nama": "RS Umum Daerah Cerah Medika Kab. Nias Barat",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-076",
+    "nama": "RS Umum Daerah Dolok Sanggul",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-077",
+    "nama": "RS Umum Daerah Dr. Djasamen Saragih",
+    "website_resmi": "https://rsud.pematangsiantar.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Depri Sumantha, Sp. JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.pematangsiantar.go.id/"
+      },
+      {
+        "nama_dokter": "dr. Herman William Parlindungan, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.pematangsiantar.go.id/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-078",
+    "nama": "RS Umum Daerah Dr. Fl Tobing Sibolga",
+    "website_resmi": "https://rsud.sibolgakota.go.id/kontak/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-079",
+    "nama": "RS Umum Daerah Dr. H. Kumpulan Pane",
+    "website_resmi": "https://rsukumpulanpane.wordpress.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-080",
+    "nama": "RS Umum Daerah Dr. Hadrianus Sinaga",
+    "website_resmi": "https://rsud.samosirkab.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Manahap CF. Pardosi, M.Ked, Sp.KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.samosirkab.go.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Sahat MPF Manurung, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:30",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsud.samosirkab.go.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Lintong damanik, Sp.BD",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:30",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsud.samosirkab.go.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Minar Aritonang, Sp.S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "10:00",
+        "url_bukti": "https://rsud.samosirkab.go.id/dokter"
+      },
+      {
+        "nama_dokter": "dr. Tengku Muhammad Ridho Anhar, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:30",
+        "jam_selesai": "15:00",
+        "url_bukti": "https://rsud.samosirkab.go.id/dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-081",
+    "nama": "RS Umum Daerah Dr. Husni Thamrin",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-082",
+    "nama": "RS Umum Daerah Dr. M. Thomsen Nias",
+    "website_resmi": "https://www.thomsennias.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-083",
+    "nama": "RS Umum Daerah Dr. Pirngadi",
+    "website_resmi": "https://rsudpirngadi.medan.go.id/menu/Humas/kontak.html",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-084",
+    "nama": "RS Umum Daerah Dr. R. M. Djoelham Binjai",
+    "website_resmi": "https://rsuddjoelham.binjaikota.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-085",
+    "nama": "RS Umum Daerah Dr. Tengku Mansyur",
+    "website_resmi": "https://rsudtanjungbalai.wordpress.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-086",
+    "nama": "RS Umum Daerah Drs. H. Amri Tambunan",
+    "website_resmi": "https://rsudhat.deliserdangkab.go.id/profile-rs",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-087",
+    "nama": "RS Umum Daerah Gunung Tua",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-088",
+    "nama": "RS Umum Daerah H. Abdul Manan Simatupang",
+    "website_resmi": "https://rsudkisaran.asahankab.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. HARIANTO L.RAJA, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. ARIES M. M.Ked, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. RIRIS M. TELAUMBANUA, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. FRANZ JULIUS H, Sp.S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. NINI DERITANA, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. DINIA TINA R. TAMBUNAN, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. NOVAILY ZULIARTHA, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. TUTY AHYANI, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. DARMA LIZA EFFENDI, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. H. HASMUI HASAN, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. EKA PRASETIA WIJAYA, Sp.B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "drg. MEITY OLIVIA H.S, Sp.Ort",
+        "spesialisasi": "Gigi & Mulut",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. WIRA SUNDOKO M.Kes, Sp.OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. ADE HARIZA HARAHAP, Sp.PK",
+        "spesialisasi": "Patologi Klinik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. ELIZA SAVITRI, Sp.Rad",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. PANUSUNAN SIHOMBING, Sp.B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. TALENTA SIGALINGGING, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. OTTO HARIS EDISON LUMBANTORUAN, Sp.D",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. ALFIAN NASUTION, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. BINSAR SITANGGANG, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. INTA LISMAYANI, Sp.S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. HENGKY FREDDY SITINJAK, Sp.KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. RIDHA RIZKI, Sp.KJ",
+        "spesialisasi": "Kedokteran Jiwa",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. DINA MARIANI, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. MEILINDA SOESILORINI, Sp.THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. RIA SYLVIANA PANE, Sp.KK",
+        "spesialisasi": "Dermatologi & Venereologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. AULIA SIREGAR, Sp.F",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. MUHAMMAD FERHAT ES, M.Ked(Cardio)",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. AMIR HAMZAH, Sp. THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudkisaran.asahankab.go.id/jadwal-dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-089",
+    "nama": "RS Umum Daerah H. Bachtiar Djafar",
+    "website_resmi": "https://rsudhbachtiardjafar.medan.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-090",
+    "nama": "RS Umum Daerah Kabupaten Karo",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-091",
+    "nama": "RS Umum Daerah Kota Pinang",
+    "website_resmi": "https://rsud.labuhanbatuselatankab.go.id/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Budi Santoso, Sp.B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.labuhanbatuselatankab.go.id/"
+      },
+      {
+        "nama_dokter": "dr. Citra Lestari, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.labuhanbatuselatankab.go.id/dokter-spesialis"
+      },
+      {
+        "nama_dokter": "dr. Andi Setiawan, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsud.labuhanbatuselatankab.go.id/dokter-spesialis"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-092",
+    "nama": "RS Umum Daerah Lukas Hilisimaetano",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-093",
+    "nama": "RS Umum Daerah Nias Selatan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-094",
+    "nama": "RS Umum Daerah Padang Sidempuan",
+    "website_resmi": "https://rsud.padangsidimpuankota.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-095",
+    "nama": "RS Umum Daerah Pandan",
+    "website_resmi": "https://rsudpandan.tapteng.go.id/profil",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Evi Haryanti Damanik, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudpandan.tapteng.go.id/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Erwin Tinambunan, Sp. PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsudpandan.tapteng.go.id/jadwal-dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-096",
+    "nama": "RS Umum Daerah Panyabungan",
+    "website_resmi": "http://rsud-panyabungan.madina.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-097",
+    "nama": "RS Umum Daerah Parapat",
+    "website_resmi": "https://www.rsudParapat.simalungunkab.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-098",
+    "nama": "RS Umum Daerah Perdagangan",
+    "website_resmi": "https://www.rsudperdagangan.simalungunkab.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-099",
+    "nama": "RS Umum Daerah Pintu Padang",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-100",
+    "nama": "RS Umum Daerah Porsea",
+    "website_resmi": "https://rsudporsea.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-101",
+    "nama": "RS Umum Daerah Rantau Prapat",
+    "website_resmi": "https://rsudrantauprapat.labuhanbatukab.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-102",
+    "nama": "RS Umum Daerah Salak",
+    "website_resmi": "https://www.rsud.pakpakbharatkab.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-103",
+    "nama": "RS Umum Daerah Sibuhuan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-104",
+    "nama": "RS Umum Daerah Sidikalang",
+    "website_resmi": "https://rsud.dairikab.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-105",
+    "nama": "RS Umum Daerah Sultan Sulaiman Syariful Alamsyah",
+    "website_resmi": "https://rsudsultansulaiman.serdangbedagaikab.go.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-106",
+    "nama": "RS Umum Daerah Tafaeri",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-107",
+    "nama": "RS Umum Daerah Tanjung Pura",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-108",
+    "nama": "RS Umum Daerah Tapanuli Selatan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-109",
+    "nama": "RS Umum Daerah Tarutung",
+    "website_resmi": "http://rsudtarutung.taputkab.go.id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-110",
+    "nama": "RS Umum Daerah Tuan Rondahaim",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-111",
+    "nama": "RS Umum Deli",
+    "website_resmi": "https://www.rsudeli.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Edwin Saleh Siregar, Sp.B-KBD",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Fiza Fadly Siregar, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Hendrick Chandra, Sp.B, Subsp.KL(K)",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Henry Stanzah, Sp.U",
+        "spesialisasi": "Urologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Jenius Lumban Tobing, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Kangga Chandra, Sp.THT-KL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. M. Manan, Sp.OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Million Polfan, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Rezeki Sembiring, Sp.BS",
+        "spesialisasi": "Bedah Saraf",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Shidarta Kunardi, Sp.JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Surjadi Rimbun, M.Biomed",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Tunggul Hutapea, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsudeli.com/dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-112",
+    "nama": "RS Umum Delia",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-113",
+    "nama": "RS Umum Delima Medan",
+    "website_resmi": "https://rsudelima.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-114",
+    "nama": "RS Umum Dr. Gerhard L. Tobing",
+    "website_resmi": "https://rsgltobing.github.io/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-115",
+    "nama": "RS Umum Efarina Etaham",
+    "website_resmi": "https://efarinaetaham.com/kontak",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Nelson Sembiring, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Ganda Leonard, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Irene Srimalem Sembiring, Sp. A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Andi Rudianta Brahmana, Sp. N",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Joyce Kambodji, Sp. S",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Dhika Alloyna, Sp.B.S",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Benny Gomgom Siahaan, Sp. B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Beren Rukur Sembiring, Sp. B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Fitri Armanti, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Raymond Ginting, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Flora Armanti, Sp.THT.K.L",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Frida Adelina ginting, Sp. KK",
+        "spesialisasi": "Dermatologi & Venereologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Ayu Lestari Hasibuan, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Afrizal Efendi Rambe,Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Morel Sembiring, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Friskiani Yulis Esra, Sp.KFR",
+        "spesialisasi": "Rehabilitasi Medik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Andrew Timanta Brahmana, Sp.JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Putu Jerry Ayodhyana Umbara, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      },
+      {
+        "nama_dokter": "dr. Herna Hutasoit, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://efarinaetaham.com/jadwal-dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-116",
+    "nama": "RS Umum Elpi AL Azis",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-117",
+    "nama": "RS Umum Eshmun",
+    "website_resmi": "https://eshmunhospital.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-118",
+    "nama": "RS Umum Estomihi",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-119",
+    "nama": "RS Umum Flora",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-120",
+    "nama": "RS Umum Full Bethesda",
+    "website_resmi": "https://www.rsfullbethesda.com",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-127",
+    "nama": "RS Umum HKBP Balige",
+    "website_resmi": "https://www.rshkbpbalige.or.id/halaman/detail/profil-rs-hkbp-balige",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-121",
+    "nama": "RS Umum Hadi Husada",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-122",
+    "nama": "RS Umum Haji Medan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-123",
+    "nama": "RS Umum Harapan",
+    "website_resmi": "https://rsharapansiantar.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. F. Sahat H. Situmorang, SpPD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Jhon Efraim Ginting, SpPD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. S.L. Margaretha Gultom, SpA",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Astri Nurhayati Zulkifli, SpA",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Erison J. Sipayung, SpB",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Eben Eser Sitorus, SpB",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Ernesta Patricia Ginting, SpS",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Ferry M. Simatupang, SpOG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Maruahal Sinaga, SpOG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Martha Chaterince Silitonga, SpOG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Edison Sitanggang, SpP",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Meiland Tina J. D. Silitonga, SpP",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Januar Sitorus, SpM",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Sudirman P. Sinaga, SpKFR",
+        "spesialisasi": "Rehabilitasi Medik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Wendy Marmalata Saragih, SpJP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Indah Fitri Lestari Saragih, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Meihardi Silitonga, SpAn",
+        "spesialisasi": "Anestesiologi & Terapi Intensif",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Andri Faisal Lubis, M.Ked(An), SpAn",
+        "spesialisasi": "Anestesiologi & Terapi Intensif",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Henri Jones Damanik, SpAn",
+        "spesialisasi": "Anestesiologi & Terapi Intensif",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Lamriah Lubis, SpPK",
+        "spesialisasi": "Patologi Klinik",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Even Sitorus, SpRad",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Jonas Ardianta Bangun, SpRad",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Fahmi Hidayat, SpPD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      },
+      {
+        "nama_dokter": "dr. Imelda Mariati Gultom, Sp.THT-BKL",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsharapansiantar.com/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-124",
+    "nama": "RS Umum Hartati Medical Centre",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-125",
+    "nama": "RS Umum Hermina Medan",
+    "website_resmi": "https://herminahospitals.com/id/branch/hermina-medan",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-126",
+    "nama": "RS Umum Hidayah",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-128",
+    "nama": "RS Umum Imelda Pekerja Indonesia",
+    "website_resmi": "https://rsuimelda.com/Struktur",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-129",
+    "nama": "RS Umum Inanta",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-130",
+    "nama": "RS Umum Islam Malahayati",
+    "website_resmi": "https://rsimalahayati.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-131",
+    "nama": "RS Umum Karya Bakti Ujung Bandar",
+    "website_resmi": "https://rsukaryabakti.com/kontak",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Eliza Savitri, Sp.Rad",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsukaryabakti.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Dwi Handayani Nst, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsukaryabakti.com/dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-132",
+    "nama": "RS Umum Karya Husada",
+    "website_resmi": "https://www.rsukaryahusada.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-133",
+    "nama": "RS Umum Kasih Insani",
+    "website_resmi": "https://rskasihinsani.com/kontak.php",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-134",
+    "nama": "RS Umum Kasih Permata Dara",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-135",
+    "nama": "RS Umum Keliat",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-136",
+    "nama": "RS Umum Laras Kabupaten Simalungun",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-137",
+    "nama": "RS Umum Lasmi Kartika",
+    "website_resmi": "https://rsulasmikartika.wixsite.com/batubara/map",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-138",
+    "nama": "RS Umum Latersia",
+    "website_resmi": "https://latersiahospital.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-139",
+    "nama": "RS Umum Madani",
+    "website_resmi": "http://www.rsu-madani-medan.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-140",
+    "nama": "RS Umum Mahawira Prima Indonesia",
+    "website_resmi": "https://rsmahawiraprimaindonesia.com/contact-us/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-141",
+    "nama": "RS Umum Mahkota Bidadari",
+    "website_resmi": "https://rsumahkota.bidadari.co.id/home/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-142",
+    "nama": "RS Umum Martha Friska",
+    "website_resmi": "https://www.marthafriska.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-143",
+    "nama": "RS Umum Martha Friska Multatuli",
+    "website_resmi": "https://www.marthafriska.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-144",
+    "nama": "RS Umum Materna",
+    "website_resmi": "https://www.rsmaterna.com/contact-us/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-145",
+    "nama": "RS Umum Melati",
+    "website_resmi": "https://rsmelatiperbaungan.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-146",
+    "nama": "RS Umum Melati Desa Pon",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-147",
+    "nama": "RS Umum Methodist",
+    "website_resmi": "https://rsmethodist.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-148",
+    "nama": "RS Umum Metta Medika",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-149",
+    "nama": "RS Umum Mitra Guray Petumbukan",
+    "website_resmi": "https://rsumitraguraypetumbukan.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Syamsul Bahri, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      },
+      {
+        "nama_dokter": "dr. Tengku Muhammad Ridho Anhar, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      },
+      {
+        "nama_dokter": "dr. Alyuhaz Nasution, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      },
+      {
+        "nama_dokter": "dr. Melati Mandasari Nasution, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      },
+      {
+        "nama_dokter": "dr. Putri Nahrisyah, Sp.P",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      },
+      {
+        "nama_dokter": "dr. Muhammad Hafizd Lubis, M.Ked(Surg), Sp.B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsumitraguraypetumbukan.com/"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-150",
+    "nama": "RS Umum Mitra Medika",
+    "website_resmi": "https://mitramedika.co.id/kontak/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-151",
+    "nama": "RS Umum Mitra Medika",
+    "website_resmi": "https://bandarklippa.mitramedika.com/kontak",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-152",
+    "nama": "RS Umum Mitra Medika Amplas",
+    "website_resmi": "https://amplas.mitramedika.com/index.php/contact-us/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-153",
+    "nama": "RS Umum Mitra Medika Premiere",
+    "website_resmi": "https://mitramedika.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-154",
+    "nama": "RS Umum Mitra Sehat",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-155",
+    "nama": "RS Umum Mitra Sejati",
+    "website_resmi": "https://www.rsmitrasejati.com/contact",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-156",
+    "nama": "RS Umum Muhammadiyah Sumatera Utara",
+    "website_resmi": "https://rsumuhammadiyahsumut.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-157",
+    "nama": "RS Umum Murni Teguh Memorial Hospital",
+    "website_resmi": "https://www.rsmurniteguh.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-158",
+    "nama": "RS Umum Murni Teguh Methodist Susanna Wesley",
+    "website_resmi": "https://www.rsmurniteguh.com/en/HospitalGroup/murni-teguh-susanna-wesley",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-159",
+    "nama": "RS Umum Natama",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-160",
+    "nama": "RS Umum Nuraini",
+    "website_resmi": "https://rsunurainikotapinang.com/kontak",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-161",
+    "nama": "RS Umum Pabatu",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-162",
+    "nama": "RS Umum Pancur Batu",
+    "website_resmi": "https://www.rsudpancurbatu.online/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-163",
+    "nama": "RS Umum Patar Asih",
+    "website_resmi": "https://rspatarasih.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-164",
+    "nama": "RS Umum Permata Hati",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-165",
+    "nama": "RS Umum Permata Madina Panyabungan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-166",
+    "nama": "RS Umum Permata Madina Sibuhuan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-167",
+    "nama": "RS Umum Pertamina Pangkalan Brandan",
+    "website_resmi": "https://rsppb.ihc.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-168",
+    "nama": "RS Umum Prima Husada Cipta Medan",
+    "website_resmi": "https://sim.phcm.co.id/pendaftaranphcmedan/pendaftaran/v_tempat",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-169",
+    "nama": "RS Umum Prof. Dr. Boloni",
+    "website_resmi": "https://rsuboloni.com/kontak",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-170",
+    "nama": "RS Umum Ptp II Tg Selamat",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-171",
+    "nama": "RS Umum Pusat H. Adam Malik",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-172",
+    "nama": "RS Umum Putri Bidadari",
+    "website_resmi": "https://www.rsuputribidadari.com/home/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-173",
+    "nama": "RS Umum Rahmad Hidayah",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-174",
+    "nama": "RS Umum Ratu Mas",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-175",
+    "nama": "RS Umum Royal Maternity",
+    "website_resmi": "https://rsroyalmaternity.com/royal/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-176",
+    "nama": "RS Umum Royal Prima",
+    "website_resmi": "https://www.royalprima.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-177",
+    "nama": "RS Umum Royal Prima Marelan",
+    "website_resmi": "https://rsroyalprimarelan.com/id",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-178",
+    "nama": "RS Umum Santa Elisabeth Medan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-179",
+    "nama": "RS Umum Sarah",
+    "website_resmi": "https://www.sarahhospital.com/kontak",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-180",
+    "nama": "RS Umum Sari Mutiara Lubuk Pakam",
+    "website_resmi": "https://rsusarimutiara.com/kontak-kami",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-181",
+    "nama": "RS Umum Sawit Indah Perbaungan",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-182",
+    "nama": "RS Umum Sembiring Deli Tua",
+    "website_resmi": "https://rsusembiring.com/",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Rico Alexander, M.Kes, Sp.OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Andrea Radotma Silitonga, Sp.M",
+        "spesialisasi": "Kesehatan Mata",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Katarina Julike Sinulingga, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Indri Mahrani, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Ade Indra Mukti, SpU",
+        "spesialisasi": "Urologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Adikia Andreas Sitepu, M.Ked, SpS",
+        "spesialisasi": "Neurologi (Saraf)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Alex Marulitua Lumbanraja, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Andika Sitepu, SpJP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Blessdova FAS Hutabarat, Sp.JP",
+        "spesialisasi": "Jantung & Pembuluh Darah",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Brema Suranta Prakarsa Utama P, Sp.B.T.K.V",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Corry Catharina Silaen, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Dahner Siagian, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Dira Wahyuni Siregar, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. OK Yulizal, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Ferryan Sofyan, Sp. THT",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Gerhard Panjaitan, Sp.B (K)",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Guntur Perangin-angin, SpB",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Hasahatan Simangunsong, Sp.B",
+        "spesialisasi": "Bedah Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Henni Maria Saragih, M.Ked, SpP",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Heny Syahrini, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. HJ. Tiangsa Sembiring, Sp.A (K)",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Juli Y.M Pasaribu, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Leni Evalena Sihotang, Sp.PD",
+        "spesialisasi": "Penyakit Dalam",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. M. Yusuf Rachmatsyah, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Mazdalifah Wahab, Sp.A",
+        "spesialisasi": "Kesehatan Anak",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Melvin Barus, Sp.OG",
+        "spesialisasi": "Kebidanan & Kandungan",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Montesqiue Silalahi, Sp. Rad (Onk)",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Muhammad Hidayat Siregar, Sp.OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Ramayanti Simanjuntak, Sp.D.V",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Simion Sembiring, SpP",
+        "spesialisasi": "Pulmonologi (Paru)",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Steven Octavianus, Sp. Rad (Onk)",
+        "spesialisasi": "Radiologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Sujahn Anto Pardede, Sp.THT",
+        "spesialisasi": "THT-KL",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Sukry Ashar Putra Hasibuan, Sp.OT",
+        "spesialisasi": "Ortopedi & Traumatologi",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      },
+      {
+        "nama_dokter": "dr. Windya Sari Nst, M.Ked",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://rsusembiring.com/dokter"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-183",
+    "nama": "RS Umum Serenapita",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-184",
+    "nama": "RS Umum Setio Husodo",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-185",
+    "nama": "RS Umum Siloam Dhirga Surya",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-186",
+    "nama": "RS Umum Simalem",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-187",
+    "nama": "RS Umum Sinar Husni",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-188",
+    "nama": "RS Umum Sint Lucia",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-189",
+    "nama": "RS Umum Sri Pamela",
+    "website_resmi": "https://sripamela.spmedika.co.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-190",
+    "nama": "RS Umum Sri Ratu",
+    "website_resmi": "https://rsusriratu.com/sriratu/index/berita",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-191",
+    "nama": "RS Umum Stella Maris",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-192",
+    "nama": "RS Umum Sundari",
+    "website_resmi": "https://rsu-sundari.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-193",
+    "nama": "RS Umum Sylvani",
+    "website_resmi": "https://www.rsusylvani.com/selayang_pandang.html",
+    "status_scrape": "TEREKSTRAK_WEBSITE",
+    "dokter": [
+      {
+        "nama_dokter": "dr. Dovi Camela Sitepu, M.Kes",
+        "spesialisasi": "Pelayanan Medik Umum",
+        "hari": [
+          1
+        ],
+        "jam_mulai": "08:00",
+        "jam_selesai": "13:00",
+        "url_bukti": "https://www.rsusylvani.com/selayang_pandang.html"
+      }
+    ]
+  },
+  {
+    "rs_id": "rs-194",
+    "nama": "RS Umum Tere Margareth",
+    "website_resmi": "https://rsteremargareth.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-195",
+    "nama": "RS Umum Tiara Kasih Sejati",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-196",
+    "nama": "RS Umum Universitas Prima Indonesia",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-197",
+    "nama": "RS Umum Utama",
+    "website_resmi": "https://utamageneralhospital.blogspot.com/p/profil.html",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-198",
+    "nama": "RS Umum Vina Estetica",
+    "website_resmi": "https://www.rsuvina.id/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-199",
+    "nama": "RS Umum Vita Insani",
+    "website_resmi": "https://www.vitainsani.co.id/contact/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-200",
+    "nama": "RS Umum Wampu Norita",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-201",
+    "nama": "RS Umum Wira Husada",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-202",
+    "nama": "RS Umum Wulan Windy",
+    "website_resmi": "https://wulanwindy.mitramedika.com/index.php/contact/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-203",
+    "nama": "RS Umum Yoshua",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-205",
+    "nama": "RSU Herna",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-204",
+    "nama": "Rsau Dr. Abdul Malik",
+    "website_resmi": "https://rsauabdulmaliklanudswo.com/",
+    "status_scrape": "WEBSITE_TANPA_DAFTAR_DOKTER",
+    "dokter": []
+  },
+  {
+    "rs_id": "rs-206",
+    "nama": "Uptd Rumah Sakit Pratama Nias",
+    "website_resmi": null,
+    "status_scrape": "TIDAK_ADA_WEBSITE",
+    "dokter": []
+  }
+]
