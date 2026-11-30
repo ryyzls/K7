@@ -15,6 +15,7 @@ class Settings(BaseSettings):
 
     # --- API Keys Eksternal ---
     google_maps_api_key: str = ""   # Google Maps JavaScript API key
+    google_client_id: str = ""      # OAuth 2.0 Web Client ID (Google Sign-In pasien)
     booking_access_key: str = ""  # Server-side operator key; never expose in frontend
 
     # --- Sistem Admin (MSBD) ---

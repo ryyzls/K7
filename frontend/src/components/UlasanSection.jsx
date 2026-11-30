@@ -62,7 +62,7 @@ export default function UlasanSection({ hospital }) {
             Ulasan &amp; Penilaian Pasien
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Pengalaman layanan pasien yang terverifikasi pada basis data CariSehat.
+            Pengalaman layanan dari pasien yang telah berkunjung.
           </p>
         </div>
         {avgRating ? (

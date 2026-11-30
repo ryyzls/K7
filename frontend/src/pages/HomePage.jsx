@@ -939,7 +939,7 @@ export default function HomePage() {
             >
 
 
-              <span>Lihat semua rumah sakit ({stats.total})</span>
+              <span>Lihat semua rumah sakit</span>
 
 
               <span className="material-symbols-outlined text-base">arrow_forward</span>

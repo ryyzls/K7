@@ -2,7 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   addFavoriteRs,
   getPatientDashboard,
+  getPatientMe,
   loginPatient,
+  loginWithGoogle,
   logoutPatient,
   registerPatient,
   removeFavoriteRs,
@@ -87,21 +89,30 @@ export function AppProvider({ children }) {
     }, 4200);
   }, []);
 
+  const handleSessionExpired = useCallback(() => {
+    setToken('');
+    setUser(null);
+    setFavorites([]);
+    toast('Sesi Anda telah berakhir atau akun diperbarui. Silakan masuk kembali.', 'info');
+  }, [toast]);
+
   const syncServerFavorites = useCallback(async (activeToken) => {
     if (!activeToken) return;
     try {
-      const dash = await getPatientDashboard(activeToken);
-      if (dash?.profil) setUser(dash.profil);
+      const [me, dash] = await Promise.all([
+        getPatientMe(activeToken),
+        getPatientDashboard(activeToken),
+      ]);
+      if (dash?.profil || me) setUser(dash?.profil || me);
       if (Array.isArray(dash?.favorit_rs)) {
         setFavorites(dash.favorit_rs.map((item) => item.rs_id));
       }
     } catch (err) {
       if (err.status === 401) {
-        setToken('');
-        setUser(null);
+        handleSessionExpired();
       }
     }
-  }, []);
+  }, [handleSessionExpired]);
 
   useEffect(() => {
     if (token) syncServerFavorites(token);
@@ -116,6 +127,18 @@ export function AppProvider({ children }) {
         username_or_email: usernameOrEmail,
         password,
       });
+      setToken(res.access_token);
+      setUser(res.user);
+      setLoginOpen(false);
+      toast(`Selamat datang, ${res.user.nama_lengkap}!`, 'success');
+      return res;
+    },
+    [toast],
+  );
+
+  const loginGoogle = useCallback(
+    async (credential) => {
+      const res = await loginWithGoogle(credential);
       setToken(res.access_token);
       setUser(res.user);
       setLoginOpen(false);
@@ -208,11 +231,14 @@ export function AppProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
+      setUser,
       token,
       isAuthenticated: Boolean(user && token),
       login,
+      loginGoogle,
       registerAndLogin,
       logout,
+      handleSessionExpired,
       loginOpen,
       openLogin,
       closeLogin,
@@ -233,8 +259,10 @@ export function AppProvider({ children }) {
       user,
       token,
       login,
+      loginGoogle,
       registerAndLogin,
       logout,
+      handleSessionExpired,
       loginOpen,
       openLogin,
       closeLogin,

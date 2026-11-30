@@ -136,6 +136,21 @@ export async function logoutPatient(token) {
   });
 }
 
+export async function getPatientMe(token) {
+  return request('/api/auth/me', { token });
+}
+
+export async function getGoogleAuthConfig() {
+  return request('/api/auth/google/config');
+}
+
+export async function loginWithGoogle(credential) {
+  return request('/api/auth/google', {
+    method: 'POST',
+    body: JSON.stringify({ credential }),
+  });
+}
+
 export async function getPatientDashboard(token) {
   return request('/api/pasien/dashboard', { token });
 }

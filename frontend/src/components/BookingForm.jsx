@@ -173,7 +173,7 @@ export default function BookingForm({ hospital }) {
 
       operationRef.current = { body: '', key: '' };
 
-      toast('Reservasi simulasi berhasil dibuat.', 'success');
+      toast('Reservasi kamar berhasil dibuat.', 'success');
 
     } catch (error) {
 
@@ -245,11 +245,9 @@ export default function BookingForm({ hospital }) {
 
         <p className="text-[11.5px] leading-relaxed text-slate-600">
 
-          <strong className="font-bold text-slate-800">Simulasi akademik.</strong> Reservasi ini disimpan
+          <strong className="font-bold text-slate-800">Pendaftaran awal.</strong> Reservasi ini dicatat
 
-          pada sistem CariSehat sebagai simulasi pendaftaran awal dan tidak diteruskan ke sistem
-
-          rumah sakit asli.
+          di CariSehat untuk memudahkan verifikasi saat Anda tiba di rumah sakit.
 
         </p>
 
@@ -529,7 +527,7 @@ export default function BookingForm({ hospital }) {
 
               <span className="material-symbols-outlined text-[18px]">bed</span>
 
-              Konfirmasi Reservasi Kamar (Simulasi)
+              Konfirmasi Reservasi Kamar
 
             </>
 
