@@ -999,9 +999,9 @@ export default function DetailPage() {
 
                 {hospital.kelas || 'belum terklasifikasi'} di{' '}
 
-                {hospital.kabkota || 'Sumatera Utara'}. Tersedia informasi profil rumah sakit,
+                {hospital.kabkota || 'Sumatera Utara'}. Seluruh profil terhubung dengan katalog semantik
 
-                jadwal poliklinik, layanan medis, dan ulasan pasien.
+                Informasi profil rumah sakit resmi, jadwal poliklinik, dan ulasan pasien.
 
               </p>
 
@@ -1069,7 +1069,7 @@ export default function DetailPage() {
 
                   <p className="mt-0.5 text-[11px] text-slate-500">
 
-                    {KELAS_DESCRIPTION[hospital.kelas] || 'Klasifikasi sesuai data rumah sakit'}
+                    {KELAS_DESCRIPTION[hospital.kelas] || 'Klasifikasi sesuai data katalog'}
 
                   </p>
 
@@ -1095,7 +1095,7 @@ export default function DetailPage() {
 
                       ? 'Tercatat menerima pasien BPJS Kesehatan.'
 
-                      : 'Status BPJS belum tersedia; silakan konfirmasi ke rumah sakit.'}
+                      : 'Status BPJS belum tercatat pada katalog.'}
 
                   </p>
 
@@ -1117,7 +1117,7 @@ export default function DetailPage() {
 
                       ? 'Data fasilitas mencantumkan ICU/perawatan intensif.'
 
-                      : 'Rincian fasilitas mengikuti informasi rumah sakit.'}
+                      : 'Rincian fasilitas mengikuti data katalog.'}
 
                   </p>
 
@@ -1199,7 +1199,7 @@ export default function DetailPage() {
 
                 <p className="mt-1 text-sm text-slate-500">
 
-                  {layanan.length} layanan medis tersedia di rumah sakit ini.
+                  {layanan.length} layanan tercatat pada katalog semantik.
 
                 </p>
 
@@ -1261,7 +1261,7 @@ export default function DetailPage() {
 
                 <p className="mt-1 text-sm text-slate-500">
 
-                  {fasilitas.length} fasilitas tersedia di rumah sakit ini.
+                  {fasilitas.length} fasilitas tercatat pada katalog.
 
                 </p>
 

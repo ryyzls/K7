@@ -54,9 +54,6 @@ _CONSTRAINT_MSG.update({
     "uq_poliklinik_rs_kode": "Kode poliklinik sudah dipakai pada rumah sakit ini",
     "uq_poliklinik_rs_spesialisasi": "Unit poliklinik untuk spesialisasi tersebut sudah terdaftar di RS ini",
     "jadwal_konsultasi_poliklinik_id_fkey": "Poliklinik masih memiliki jadwal dokter aktif; nonaktifkan poli alih-alih menghapus",
-    "users_username_key": "Username pasien sudah dipakai akun lain",
-    "users_email_key": "Email pasien sudah dipakai akun lain",
-    "uq_users_google_sub": "Akun Google tersebut sudah terhubung ke pengguna lain",
 })
 _DUMMY_HASH: str | None = None
 
@@ -149,9 +146,12 @@ class BookingIn(BaseModel):
 class BookingPatch(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     kode_rs: str | None = Field(default=None, min_length=1, max_length=20, pattern=r"^[A-Za-z0-9_-]+$")
-    jenis_kamar: RoomType | None = None
+    nama_pasien: str | None = Field(default=None, min_length=1, max_length=100)
+    no_telp: str | None = Field(default=None, min_length=1, max_length=20)
     tanggal_masuk: datetime.date | None = None
     tanggal_keluar: datetime.date | None = None
+    jenis_kamar: RoomType | None = None
+    catatan: str | None = Field(default=None, max_length=2000)
     status: BookingStatus | None = None
 
 
@@ -189,7 +189,6 @@ class UserIn(BaseModel):
     nama_lengkap: str = Field(min_length=2, max_length=100)
     password: str = Field(min_length=8, max_length=128)
     role_kode: str = Field(min_length=1, max_length=30)
-    scoped_rs_id: str | None = Field(default=None, max_length=20)
 
 
 class UserPatch(BaseModel):
@@ -199,30 +198,6 @@ class UserPatch(BaseModel):
     aktif: bool | None = None
     scoped_rs_id: str | None = Field(default=None, max_length=20)
     password: str | None = Field(default=None, min_length=8, max_length=128)
-
-
-PatientRole = Literal["pasien", "viewer", "operator", "superadmin"]
-
-
-class PatientPatch(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-    nama_lengkap: str | None = Field(default=None, min_length=2, max_length=100)
-    username: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_.-]{3,50}$")
-    email: str | None = Field(default=None, min_length=5, max_length=120)
-    no_telp: str | None = Field(default=None, max_length=20)
-    role: PatientRole | None = None
-    aktif: bool | None = None
-    password: str | None = Field(default=None, min_length=6, max_length=128)
-
-    @field_validator("email")
-    @classmethod
-    def _valid_email(cls, v: str | None) -> str | None:
-        if v is None:
-            return None
-        v = v.strip().lower()
-        if "@" not in v or v.startswith("@") or v.endswith("@"):
-            raise ValueError("Format email tidak valid")
-        return v
 
 
 ModerasiStatus = Literal["menunggu", "disetujui", "ditolak"]
@@ -464,17 +439,6 @@ def create_booking(body: BookingIn, user: dict = Depends(require_perm("booking.w
 def update_booking(bid: int, body: BookingPatch, user: dict = Depends(require_perm("booking.write")),
                    db: Session = Depends(get_db)):
     changes = body.model_dump(exclude_unset=True)
-    # Pastikan hanya 5 field yang diizinkan yang dapat diubah admin
-    allowed_fields = {"kode_rs", "jenis_kamar", "tanggal_masuk", "tanggal_keluar", "status"}
-    changes = {k: v for k, v in changes.items() if k in allowed_fields}
-    if "kode_rs" in changes and changes["kode_rs"] is None:
-        raise HTTPException(422, "kode_rs tidak boleh kosong")
-    if "jenis_kamar" in changes and changes["jenis_kamar"] is None:
-        raise HTTPException(422, "jenis_kamar tidak boleh kosong")
-    if "tanggal_masuk" in changes and changes["tanggal_masuk"] is None:
-        raise HTTPException(422, "tanggal_masuk tidak boleh kosong")
-    if "status" in changes and changes["status"] is None:
-        raise HTTPException(422, "status tidak boleh kosong")
     if "kode_rs" in changes:
         _need_rs(changes["kode_rs"])
     with tx(db):
@@ -483,14 +447,8 @@ def update_booking(bid: int, body: BookingPatch, user: dict = Depends(require_pe
         if not cur:
             raise HTTPException(404, "Booking tidak ditemukan")
         new = {**dict(cur), **changes}
-        if "tanggal_keluar" in body.model_fields_set:
-            new["tanggal_keluar"] = body.tanggal_keluar
-        if new["tanggal_keluar"] is not None:
-            if new["tanggal_keluar"] < new["tanggal_masuk"]:
-                raise HTTPException(422, "tanggal_keluar harus >= tanggal_masuk")
-            if (new["tanggal_keluar"] - new["tanggal_masuk"]).days > 365:
-                raise HTTPException(422, "lama rawat maksimal 365 hari")
-        canonical_nama_rs = _need_rs(new["kode_rs"])
+        if new["tanggal_keluar"] and new["tanggal_keluar"] < new["tanggal_masuk"]:
+            raise HTTPException(422, "tanggal_keluar harus >= tanggal_masuk")
         affects = any(k in changes for k in ("kode_rs", "jenis_kamar", "tanggal_masuk", "tanggal_keluar"))
         if new["status"] != "dibatalkan" and affects:
             db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:k, 0))"),
@@ -501,19 +459,11 @@ def update_booking(bid: int, body: BookingPatch, user: dict = Depends(require_pe
             if sisa <= 0:
                 raise HTTPException(409, f"Kamar {new['jenis_kamar']} penuh pada periode yang dipilih")
         db.execute(
-            text("UPDATE booking_kamar SET kode_rs=:kode_rs, nama_rs=:nama_rs, "
-                 "tanggal_masuk=:tanggal_masuk, tanggal_keluar=:tanggal_keluar, "
-                 "jenis_kamar=:jenis_kamar, status=:status WHERE id=:id"),
-            {
-                "kode_rs": new["kode_rs"],
-                "nama_rs": canonical_nama_rs,
-                "tanggal_masuk": new["tanggal_masuk"],
-                "tanggal_keluar": new["tanggal_keluar"],
-                "jenis_kamar": new["jenis_kamar"],
-                "status": new["status"],
-                "id": bid,
-            },
-        )
+            text("UPDATE booking_kamar SET kode_rs=:kode_rs, nama_pasien=:nama_pasien, no_telp=:no_telp, "
+                 "tanggal_masuk=:tanggal_masuk, tanggal_keluar=:tanggal_keluar, jenis_kamar=:jenis_kamar, "
+                 "catatan=:catatan, status=:status WHERE id=:id"),
+            {k: new[k] for k in ("kode_rs", "nama_pasien", "no_telp", "tanggal_masuk", "tanggal_keluar",
+                                 "jenis_kamar", "catatan", "status")} | {"id": bid})
     return get_booking(bid, user, db)
 
 
@@ -531,27 +481,11 @@ def delete_booking(bid: int, user: dict = Depends(require_perm("booking.delete")
 # ─── Kuota kamar ─────────────────────────────────────────────────────────────
 
 @router.get("/kuota", summary="Kuota kamar per RS + okupansi hari ini (view v_okupansi_kamar)")
-def list_kuota(
-    rs_id: str = "",
-    limit: int | None = Query(default=None, ge=1, le=200),
-    offset: int = Query(default=0, ge=0),
-    user: dict = Depends(require_perm("kuota.read")),
-    db: Session = Depends(get_db),
-):
+def list_kuota(rs_id: str = "", user: dict = Depends(require_perm("kuota.read")), db: Session = Depends(get_db)):
     rs_id = _enforce_rs_scope(user, rs_id)
-    total = db.execute(
-        text("SELECT COUNT(*) FROM v_okupansi_kamar WHERE (:rs = '' OR rs_id = :rs)"),
-        {"rs": rs_id},
-    ).scalar_one()
-    sql = ("SELECT rs_id, jenis_kamar, kapasitas, terisi_hari_ini, sisa_hari_ini FROM v_okupansi_kamar "
-           "WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, jenis_kamar")
-    params: dict = {"rs": rs_id}
-    if limit is not None:
-        sql += " LIMIT :limit OFFSET :offset"
-        params["limit"] = limit
-        params["offset"] = offset
-    rows = db.execute(text(sql), params).mappings().all()
-    return {"default_kapasitas": 5, "total": total, "items": _with_names(rows, "rs_id")}
+    rows = db.execute(text("SELECT rs_id, jenis_kamar, kapasitas, terisi_hari_ini, sisa_hari_ini FROM v_okupansi_kamar "
+                           "WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, jenis_kamar"), {"rs": rs_id}).mappings().all()
+    return {"default_kapasitas": 5, "items": _with_names(rows, "rs_id")}
 
 
 @router.post("/kuota", summary="Tambah/ubah kapasitas kamar (upsert)")
@@ -666,26 +600,11 @@ _JADWAL_SQL = ("SELECT id, rs_id, nama_dokter, spesialisasi, hari, to_char(jam_m
 
 
 @router.get("/jadwal", summary="Daftar jadwal konsultasi dokter")
-def list_jadwal(
-    rs_id: str = "",
-    limit: int | None = Query(default=None, ge=1, le=200),
-    offset: int = Query(default=0, ge=0),
-    user: dict = Depends(require_perm("jadwal.read")),
-    db: Session = Depends(get_db),
-):
+def list_jadwal(rs_id: str = "", user: dict = Depends(require_perm("jadwal.read")), db: Session = Depends(get_db)):
     rs_id = _enforce_rs_scope(user, rs_id)
-    total = db.execute(
-        text("SELECT COUNT(*) FROM jadwal_konsultasi WHERE (:rs = '' OR rs_id = :rs)"),
-        {"rs": rs_id},
-    ).scalar_one()
-    sql = _JADWAL_SQL + "WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, hari, jam_mulai"
-    params: dict = {"rs": rs_id}
-    if limit is not None:
-        sql += " LIMIT :limit OFFSET :offset"
-        params["limit"] = limit
-        params["offset"] = offset
-    rows = db.execute(text(sql), params).mappings().all()
-    return {"total": total, "items": _with_names(rows, "rs_id")}
+    rows = db.execute(text(_JADWAL_SQL + "WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, hari, jam_mulai"),
+                      {"rs": rs_id}).mappings().all()
+    return {"items": _with_names(rows, "rs_id")}
 
 
 @router.post("/jadwal", status_code=201)
@@ -787,21 +706,8 @@ _USER_COLS = "id, username, nama_lengkap, role_kode, scoped_rs_id, aktif, last_l
 
 
 @router.get("/users")
-def list_users(
-    limit: int | None = Query(default=None, ge=1, le=200),
-    offset: int = Query(default=0, ge=0),
-    user: dict = Depends(require_perm("user.manage")),
-    db: Session = Depends(get_db),
-):
-    total = db.execute(text("SELECT COUNT(*) FROM admin_users")).scalar_one()
-    sql = f"SELECT {_USER_COLS} FROM admin_users ORDER BY id"
-    params: dict = {}
-    if limit is not None:
-        sql += " LIMIT :limit OFFSET :offset"
-        params["limit"] = limit
-        params["offset"] = offset
-    rows = db.execute(text(sql), params).mappings().all()
-    return {"total": total, "items": [dict(r) for r in rows]}
+def list_users(user: dict = Depends(require_perm("user.manage")), db: Session = Depends(get_db)):
+    return {"items": [dict(r) for r in db.execute(text(f"SELECT {_USER_COLS} FROM admin_users ORDER BY id")).mappings().all()]}
 
 
 def _check_role(db: Session, role: str):
@@ -849,11 +755,6 @@ def update_user(uid: int, body: UserPatch, user: dict = Depends(require_perm("us
             raise HTTPException(400, "Minimal harus ada satu superadmin aktif")
         if "nama_lengkap" in ch:
             db.execute(text("UPDATE admin_users SET nama_lengkap = :v WHERE id = :id"), {"v": ch["nama_lengkap"], "id": uid})
-        if "scoped_rs_id" in ch:
-            sc_rs = (ch["scoped_rs_id"] or "").strip() or None
-            if sc_rs:
-                _need_rs(sc_rs)
-            db.execute(text("UPDATE admin_users SET scoped_rs_id = :sc WHERE id = :id"), {"sc": sc_rs, "id": uid})
         db.execute(text("UPDATE admin_users SET role_kode = :r, aktif = :a WHERE id = :id"),
                    {"r": new_role, "a": new_aktif, "id": uid})
         if ch.get("password"):
@@ -879,156 +780,6 @@ def delete_user(uid: int, user: dict = Depends(require_perm("user.manage")), db:
     return {"message": "Pengguna dihapus", "id": uid}
 
 
-# ─── Manajemen Akun Pasien Portal (users) ────────────────────────────────────
-
-@router.get("/patients", summary="Daftar akun pasien portal (registrasi manual & Google)")
-def list_patients(
-    q: str = "",
-    limit: int = Query(20, ge=1, le=200),
-    offset: int = Query(0, ge=0),
-    user: dict = Depends(require_perm("user.manage")),
-    db: Session = Depends(get_db),
-):
-    p = {"q": q.strip(), "ql": _like(q.strip()), "limit": limit, "offset": offset}
-    where = (
-        "WHERE (:q = '' OR u.nama_lengkap ILIKE :ql OR u.username ILIKE :ql "
-        "OR u.email ILIKE :ql OR COALESCE(u.no_telp, '') ILIKE :ql)"
-    )
-    total = db.execute(text("SELECT COUNT(*) FROM users u " + where), p).scalar_one()
-    rows = db.execute(
-        text(
-            "SELECT u.id, u.username, u.email, u.nama_lengkap, u.no_telp, u.role, "
-            "u.auth_provider, u.avatar_url, u.aktif, u.created_at, u.updated_at, "
-            "(SELECT COUNT(*) FROM booking_kamar b WHERE b.user_id = u.id) AS total_booking_kamar, "
-            "(SELECT COUNT(*) FROM reservasi_konsultasi r WHERE r.user_id = u.id) AS total_reservasi_poli "
-            "FROM users u " + where + " ORDER BY u.created_at DESC, u.id DESC LIMIT :limit OFFSET :offset"
-        ),
-        p,
-    ).mappings().all()
-    return {"total": total, "items": [dict(r) for r in rows]}
-
-
-@router.put("/patients/{uid}", summary="Ubah akun pasien & sinkronkan peran staf ke admin_users")
-def update_patient(
-    uid: int,
-    body: PatientPatch,
-    user: dict = Depends(require_perm("user.manage")),
-    db: Session = Depends(get_db),
-):
-    ch = body.model_dump(exclude_unset=True)
-    with tx(db):
-        set_actor(db, user)
-        cur = db.execute(text("SELECT * FROM users WHERE id = :id FOR UPDATE"), {"id": uid}).mappings().first()
-        if not cur:
-            raise HTTPException(404, "Akun pasien tidak ditemukan")
-
-        new_username = ch.get("username", cur["username"])
-        new_email = ch.get("email", cur["email"])
-        if new_email:
-            new_email = new_email.strip().lower()
-        new_nama = ch.get("nama_lengkap", cur["nama_lengkap"])
-        if "no_telp" in ch:
-            new_telp = (ch["no_telp"] or "").strip() or None
-        else:
-            new_telp = cur["no_telp"]
-        new_role = ch.get("role", cur["role"])
-        new_aktif = ch.get("aktif", cur["aktif"])
-
-        if not new_username or not new_email or not new_nama:
-            raise HTTPException(422, "Nama lengkap, username, dan email tidak boleh kosong")
-
-        dup_u = db.execute(
-            text("SELECT id FROM users WHERE lower(username) = lower(:u) AND id <> :id"),
-            {"u": new_username, "id": uid},
-        ).first()
-        if dup_u:
-            raise HTTPException(409, "Username sudah dipakai oleh akun lain")
-
-        dup_e = db.execute(
-            text("SELECT id FROM users WHERE lower(email) = lower(:e) AND id <> :id"),
-            {"e": new_email, "id": uid},
-        ).first()
-        if dup_e:
-            raise HTTPException(409, "Email sudah dipakai oleh akun lain")
-
-        new_pw_hash = hash_password(ch["password"]) if ch.get("password") else cur["password_hash"]
-
-        db.execute(
-            text(
-                "UPDATE users SET username=:u, email=:e, nama_lengkap=:n, no_telp=:t, "
-                "role=:r, aktif=:a, password_hash=:p WHERE id=:id"
-            ),
-            {
-                "u": new_username,
-                "e": new_email,
-                "n": new_nama,
-                "t": new_telp,
-                "r": new_role,
-                "a": new_aktif,
-                "p": new_pw_hash,
-                "id": uid,
-            },
-        )
-
-        # Hapus sesi pasien jika password diganti atau akun dinonaktifkan
-        if ch.get("password") or not new_aktif:
-            db.execute(text("DELETE FROM user_sessions WHERE user_id = :id"), {"id": uid})
-
-        # Sinkronisasi perubahan peran ke tabel admin_users
-        staff_roles = {"viewer", "operator", "superadmin"}
-        if new_role in staff_roles:
-            _check_role(db, new_role)
-            db.execute(
-                text(
-                    "INSERT INTO admin_users (username, password_hash, nama_lengkap, role_kode, aktif) "
-                    "VALUES (:u, :p, :n, :r, :a) "
-                    "ON CONFLICT (username) DO UPDATE SET "
-                    "password_hash = EXCLUDED.password_hash, "
-                    "nama_lengkap = EXCLUDED.nama_lengkap, "
-                    "role_kode = EXCLUDED.role_kode, "
-                    "aktif = EXCLUDED.aktif"
-                ),
-                {
-                    "u": new_username,
-                    "p": new_pw_hash,
-                    "n": new_nama,
-                    "r": new_role,
-                    "a": new_aktif,
-                },
-            )
-        elif new_role == "pasien":
-            adm = db.execute(
-                text(
-                    "SELECT id, role_kode, aktif FROM admin_users "
-                    "WHERE lower(username) IN (lower(:u1), lower(:u2)) FOR UPDATE"
-                ),
-                {"u1": cur["username"], "u2": new_username},
-            ).mappings().first()
-            if adm:
-                if adm["id"] == user["id"]:
-                    raise HTTPException(400, "Tidak dapat menurunkan peran akun admin yang sedang login")
-                if adm["role_kode"] == "superadmin" and adm["aktif"] and _other_superadmins(db, adm["id"]) == 0:
-                    raise HTTPException(400, "Minimal harus ada satu superadmin aktif")
-                db.execute(text("UPDATE admin_users SET aktif = FALSE WHERE id = :aid"), {"aid": adm["id"]})
-                db.execute(text("DELETE FROM admin_sessions WHERE user_id = :aid"), {"aid": adm["id"]})
-
-    return {"message": "Data pasien diperbarui", "id": uid}
-
-
-@router.delete("/patients/{uid}", summary="Hapus akun pasien dari portal")
-def delete_patient(
-    uid: int,
-    user: dict = Depends(require_perm("user.manage")),
-    db: Session = Depends(get_db),
-):
-    with tx(db):
-        set_actor(db, user)
-        n = db.execute(text("DELETE FROM users WHERE id = :id"), {"id": uid}).rowcount
-        if not n:
-            raise HTTPException(404, "Akun pasien tidak ditemukan")
-    return {"message": "Akun pasien dihapus", "id": uid}
-
-
 # ─── Audit log ───────────────────────────────────────────────────────────────
 
 @router.get("/audit", summary="Audit log perubahan data (diisi trigger database)")
@@ -1050,7 +801,6 @@ _ROLLBACK_TABLE_PERM = {
     "poliklinik": "poliklinik.write",
     "ulasan_rs": "ulasan.moderate",
     "admin_users": "user.manage",
-    "users": "user.manage",
 }
 
 
@@ -1170,23 +920,17 @@ def rollback_audit_entry(
 @router.get("/poliklinik", summary="Daftar unit poliklinik beserta okupansi hari ini")
 def list_poliklinik_admin(
     rs_id: str = "",
-    limit: int | None = Query(default=None, ge=1, le=200),
-    offset: int = Query(default=0, ge=0),
     user: dict = Depends(require_perm("poliklinik.read")),
     db: Session = Depends(get_db),
 ):
-    total = db.execute(
-        text("SELECT COUNT(*) FROM v_okupansi_poliklinik WHERE (:rs = '' OR rs_id = :rs)"),
+    rows = db.execute(
+        text(
+            "SELECT * FROM v_okupansi_poliklinik "
+            "WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, nama_poli"
+        ),
         {"rs": rs_id},
-    ).scalar_one()
-    sql = "SELECT * FROM v_okupansi_poliklinik WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, nama_poli"
-    params: dict = {"rs": rs_id}
-    if limit is not None:
-        sql += " LIMIT :limit OFFSET :offset"
-        params["limit"] = limit
-        params["offset"] = offset
-    rows = db.execute(text(sql), params).mappings().all()
-    return {"total": total, "items": _with_names(rows, "rs_id")}
+    ).mappings().all()
+    return {"items": _with_names(rows, "rs_id")}
 
 
 @router.post("/poliklinik", status_code=201, summary="Tambah unit poliklinik baru via SQLAlchemy ORM")
