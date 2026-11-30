@@ -443,7 +443,7 @@ export default function ETicketModal({ open, onClose }) {
 
             <span className="material-symbols-outlined text-[17px]">search</span>
 
-            {loading ? 'Memeriksa database...' : 'Tampilkan E-Ticket QR'}
+            {loading ? 'Memeriksa tiket...' : 'Tampilkan E-Ticket QR'}
 
           </button>
 

@@ -33,7 +33,7 @@ function StatusBadge({ status }) {
 }
 
 export default function DashboardPage() {
-  const { isAuthenticated, token, openLogin, toast } = useApp();
+  const { isAuthenticated, token, setUser, handleSessionExpired, openLogin, toast } = useApp();
   const [data, setData] = useState(null);
   const [rsMap, setRsMap] = useState({});
   const [loading, setLoading] = useState(true);
@@ -51,9 +51,17 @@ export default function DashboardPage() {
         getAllHospitals().catch(() => []),
       ]);
       setData(dash);
+      if (dash?.profil) {
+        setUser(dash.profil);
+      }
       setRsMap(Object.fromEntries((hospitals || []).map((h) => [h.id, h])));
     } catch (err) {
-      toast(`Gagal memuat data akun: ${err.message}`, 'error');
+      if (err.status === 401) {
+        handleSessionExpired();
+        openLogin();
+      } else {
+        toast(`Gagal memuat data akun: ${err.message}`, 'error');
+      }
     } finally {
       setLoading(false);
     }
@@ -149,19 +157,35 @@ export default function DashboardPage() {
         {/* Header Profil Pasien */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-navy text-base font-extrabold text-white">
-              {String(data?.profil?.nama_lengkap || 'P')
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join('')
-                .toUpperCase()}
-            </div>
+            {data?.profil?.avatar_url ? (
+              <img
+                src={data.profil.avatar_url}
+                alt={data?.profil?.nama_lengkap || 'Avatar pasien'}
+                referrerPolicy="no-referrer"
+                className="h-12 w-12 shrink-0 rounded-2xl border border-slate-200 object-cover"
+              />
+            ) : (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-navy text-base font-extrabold text-white">
+                {String(data?.profil?.nama_lengkap || 'P')
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join('')
+                  .toUpperCase()}
+              </div>
+            )}
             <div>
-              <h1 className="font-heading text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                {data?.profil?.nama_lengkap || 'Akun Pasien'}
-              </h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-heading text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                  {data?.profil?.nama_lengkap || 'Akun Pasien'}
+                </h1>
+                {data?.profil?.role && data.profil.role !== 'pasien' ? (
+                  <span className="rounded-full bg-toba-mist px-2.5 py-0.5 text-[11px] font-bold uppercase text-toba-dark ring-1 ring-toba/25">
+                    {data.profil.role}
+                  </span>
+                ) : null}
+              </div>
               <p className="mt-0.5 text-xs text-slate-500">
                 @{data?.profil?.username} · {data?.profil?.email}
                 {data?.profil?.no_telp ? ` · ${data.profil.no_telp}` : ''}
@@ -197,7 +221,7 @@ export default function DashboardPage() {
               {[
                 { label: 'Antrean Aktif', val: stats.antrean_poli_aktif ?? 0, icon: 'confirmation_number', accent: 'text-brand-blue' },
                 { label: 'Total Antrean Poli', val: stats.total_reservasi_poli ?? 0, icon: 'medical_information', accent: 'text-slate-700' },
-                { label: 'Booking Kamar', val: stats.total_booking_kamar ?? 0, icon: 'bed', accent: 'text-emerald-700' },
+                { label: 'Booking Kamar', val: stats.total_booking_kamar ?? kamarList.length, icon: 'bed', accent: 'text-emerald-700' },
                 { label: 'RS Favorit', val: stats.total_favorit ?? 0, icon: 'favorite', accent: 'text-rose-600' },
                 { label: 'Ulasan Dikirim', val: stats.total_ulasan ?? 0, icon: 'rate_review', accent: 'text-amber-600' },
               ].map((s) => (
@@ -370,14 +394,26 @@ export default function DashboardPage() {
 
                                 <Link
                                   to={`/rumah-sakit/${encodeURIComponent(b.rs_id)}`}
-                                  className="mt-2 block text-sm font-bold text-slate-900 hover:text-brand-blue hover:underline"
+                                  className="mt-2 block text-sm font-bold text-slate-900 hover:text-toba hover:underline"
                                 >
-                                  {rs?.nama || b.rs_id}
+                                  {b.nama_rs || rs?.nama || b.rs_id}
                                 </Link>
                                 <p className="mt-0.5 text-xs text-slate-600">
                                   Masuk: <strong className="font-semibold text-slate-800">{b.tanggal_masuk}</strong>
-                                  {b.tanggal_keluar ? ` · Keluar: ${b.tanggal_keluar}` : ''}
+                                  {b.tanggal_keluar ? (
+                                    <>
+                                      {' · '}Keluar:{' '}
+                                      <strong className="font-semibold text-slate-800">{b.tanggal_keluar}</strong>
+                                    </>
+                                  ) : (
+                                    ' · Keluar: Belum ditentukan'
+                                  )}
                                 </p>
+                                {b.catatan ? (
+                                  <p className="mt-1 text-[11px] text-slate-500">
+                                    Catatan: {b.catatan}
+                                  </p>
+                                ) : null}
                               </div>
                             </div>
                           );

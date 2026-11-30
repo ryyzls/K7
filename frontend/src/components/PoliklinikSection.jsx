@@ -202,9 +202,9 @@ export default function PoliklinikSection({ hospital }) {
 
         <p className="mt-1 text-sm text-slate-500">
 
-          Pilih jadwal dokter poliklinik di <strong>{hospital.nama}</strong>. Nomor antrean dan kuota
+          Pilih jadwal dokter poliklinik di <strong>{hospital.nama}</strong>. Nomor antrean dan sisa
 
-          divalidasi secara atomik melalui <code>sp_buat_reservasi_poliklinik</code>.
+          kuota diperbarui otomatis saat pendaftaran.
 
         </p>
 

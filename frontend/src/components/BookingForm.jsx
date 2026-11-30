@@ -52,7 +52,7 @@ function formatRupiahStatus(status) {
 
 export default function BookingForm({ hospital }) {
 
-  const { toast } = useApp();
+  const { toast, token } = useApp();
 
   const [form, setForm] = useState({ ...EMPTY, tanggal_masuk: todayISO() });
 
@@ -164,7 +164,8 @@ export default function BookingForm({ hospital }) {
 
       }
 
-      const response = await createBooking(payload, operationRef.current.key);
+      // Sertakan token login (jika ada) agar booking tertaut ke akun pasien → muncul di Dashboard.
+      const response = await createBooking(payload, operationRef.current.key, token || undefined);
 
       setResult(response);
 
@@ -172,7 +173,7 @@ export default function BookingForm({ hospital }) {
 
       operationRef.current = { body: '', key: '' };
 
-      toast('Reservasi simulasi berhasil dibuat.', 'success');
+      toast('Reservasi kamar berhasil dibuat.', 'success');
 
     } catch (error) {
 
@@ -244,11 +245,9 @@ export default function BookingForm({ hospital }) {
 
         <p className="text-[11.5px] leading-relaxed text-slate-600">
 
-          <strong className="font-bold text-slate-800">Simulasi akademik.</strong> Reservasi ini disimpan
+          <strong className="font-bold text-slate-800">Pendaftaran awal.</strong> Reservasi ini dicatat
 
-          pada sistem CariSehat sebagai simulasi pendaftaran awal dan tidak diteruskan ke sistem
-
-          rumah sakit asli.
+          di CariSehat untuk memudahkan verifikasi saat Anda tiba di rumah sakit.
 
         </p>
 
@@ -278,7 +277,7 @@ export default function BookingForm({ hospital }) {
 
               nama_pasien: result.nama_pasien,
 
-              layanan: `Rawat Inap ? ${result.jenis_kamar}`,
+              layanan: `Rawat Inap · ${result.jenis_kamar}`,
 
               detail_sekunder: `Tanggal masuk ${result.tanggal_masuk}`,
 
@@ -528,7 +527,7 @@ export default function BookingForm({ hospital }) {
 
               <span className="material-symbols-outlined text-[18px]">bed</span>
 
-              Konfirmasi Reservasi Kamar (Simulasi)
+              Konfirmasi Reservasi Kamar
 
             </>
 
