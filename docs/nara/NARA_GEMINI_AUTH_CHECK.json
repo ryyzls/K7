@@ -1,0 +1,9 @@
+{
+  "operation": "GET models metadata; no generation",
+  "generation_requests": 0,
+  "http_status": 200,
+  "status": "OTHER",
+  "categories": [],
+  "model_list_accessible": true,
+  "configured_model_listed": false
+}

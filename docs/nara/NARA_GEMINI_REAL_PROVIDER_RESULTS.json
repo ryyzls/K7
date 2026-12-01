@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-01",
+  "status": "PARTIAL",
+  "provider": {
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "protocol": "OpenAI-compatible Chat Completions with json_schema response_format",
+    "api_key_present": true,
+    "api_key_or_authorization_logged": false,
+    "billing_enabled": false,
+    "response_generation_default": false
+  },
+  "user_reported_native_api_smoke": {
+    "status": 200,
+    "input_tokens": 4,
+    "output_tokens": 1,
+    "total_tokens": 5,
+    "source": "User-provided result; not counted as an agent-run request"
+  },
+  "formal_real_provider_runs": {
+    "aggregate": {
+      "api_calls": 14,
+      "provider_successes": 14,
+      "provider_errors": 0,
+      "accepted_query_plans": 2,
+      "plan_rejections_instrumented": 8,
+      "clarification_responses": 1,
+      "fallbacks": 17,
+      "simulated_outage_fallbacks": 5,
+      "note": "The existing 54-case run predates per-outcome counters; its 3 successful JSON responses all fell back, but plan rejection versus clarification was not separately measured there."
+    },
+    "existing_54_case_suite": {
+      "total": 54,
+      "passed": 51,
+      "gemini_calls": 3,
+      "provider_successes": 3,
+      "accepted_plans": 0,
+      "fallbacks": 3,
+      "input_tokens": 3667,
+      "output_tokens": 459,
+      "total_tokens": 4126,
+      "scenario_latency_ms": {
+        "mean": 392.9245,
+        "median": 184.6815,
+        "p95": 1446.6687
+      }
+    },
+    "heldout_55_case_regression": {
+      "sha256": "b4cf6a937b37ebc65def2cf5e04ed6fa3edcf7cac7e2b668cae0a295fe42a2b7",
+      "total": 55,
+      "passed": 55,
+      "gemini_calls": 2,
+      "provider_successes": 2,
+      "accepted_plans": 0,
+      "plan_rejections": 2,
+      "fallbacks": 7,
+      "simulated_outage_fallbacks": 5,
+      "input_tokens": 2448,
+      "output_tokens": 274,
+      "total_tokens": 2722,
+      "scenario_latency_ms": {
+        "mean": 332.8404,
+        "median": 106.926,
+        "p95": 602.3735
+      }
+    },
+    "new_generalization_cases": {
+      "dataset": "tests/nara_gemini_generalization.json",
+      "dataset_sha256": "dce944ca18f661949c50c403d33493dee62f775b12fc330bbfdede2bed260180",
+      "authored_cases": 25,
+      "formally_scored_cases": 24,
+      "pilot_excluded": [
+        "G02"
+      ],
+      "local": {
+        "passed": 18,
+        "total": 24,
+        "accuracy_percent": 75.0,
+        "mean_scenario_latency_ms": 455.5155
+      },
+      "gemini_hybrid": {
+        "passed": 20,
+        "total": 24,
+        "accuracy_percent": 83.3333,
+        "delta_percentage_points": 8.3333,
+        "improved_cases": [
+          "G07",
+          "G08"
+        ],
+        "regressed_cases": [],
+        "failed_cases": [
+          "G01",
+          "G03",
+          "G04",
+          "G05"
+        ],
+        "gemini_calls": 9,
+        "provider_successes": 9,
+        "accepted_plans": 2,
+        "plan_rejections": 6,
+        "clarification_responses": 1,
+        "fallbacks": 7,
+        "input_tokens": 11050,
+        "output_tokens": 1043,
+        "total_tokens": 12093,
+        "scenario_latency_ms": {
+          "mean": 705.471,
+          "median": 164.7526,
+          "p95": 1977.2424
+        },
+        "provider_time_total_ms": 14472.8043
+      },
+      "independence": "Synthetic authored scenarios, not independently blinded. G02 was used in diagnostics before the formal run and was excluded."
+    }
+  },
+  "response_generation_separate_probe": {
+    "case": "G08 preference search; public hospital-directory criteria only",
+    "response_generation_calls": 1,
+    "planning_calls": 1,
+    "provider_successes": 2,
+    "accepted_plans": 1,
+    "accepted_presentations": 1,
+    "fallbacks": 0,
+    "input_tokens": 1285,
+    "output_tokens": 162,
+    "total_tokens": 1447,
+    "end_to_end_latency_ms": 5822.8313,
+    "provider_time_total_ms": 2582.6812,
+    "grounding": {
+      "evidence_text_unchanged": true,
+      "hospital_cards_unchanged": true,
+      "generated_content": "One allowlisted Indonesian introduction followed by the exact semantic-engine evidence."
+    },
+    "limitations": [
+      "Single response-generation probe; no comparison explanation or multi-turn response-generation quality estimate.",
+      "No evidence that free-form paraphrase is safe or better; generation remains disabled by default."
+    ]
+  },
+  "integration_evidence": {
+    "structured_schema_sent": "Interpretation.model_json_schema(); Gemini output is validated and translated to the existing QueryPlan type locally.",
+    "accepted_plan_execution": "G07 exclusion and G08 optional ICU preference passed the oracle; G08 produced 10 Binjai results with the ICU preference and was observed in the browser.",
+    "facts_and_execution": "Hospital facts, filtering, result IDs, and cards came from the existing RDF/SPARQL semantic engine and CariSehat services.",
+    "browser_enabled": "The active UI returned 10 matching Binjai hospitals and the ICU preference for G08.",
+    "browser_disabled": "A temporary separate backend with NARA_LLM_ENABLED=false returned the local Saraf/Binjai result (rs-084) without provider access."
+  },
+  "security_and_runtime": {
+    "sensitive_or_emergency_provider_calls": 0,
+    "heldout_emergency_domain_security_cases_without_provider_calls": 15,
+    "focused_offline_tests": "16/16 passed",
+    "full_regression": "75 passed, 6 skipped, 0 failures/errors",
+    "health": {
+      "postgresql": "ok",
+      "fuseki": "ok",
+      "hospital_count": 206
+    },
+    "source_changes_to_ui_dataset_ontology_rdf_owl_skos_sparql_or_postgresql_schema": false
+  },
+  "interpretation": {
+    "measured_gemini_accuracy_gain": "2 additional oracle-passing cases in the 24-case new generalization set; 0 points on the existing 54-case suite and 0 points on the 55-case held-out regression.",
+    "readiness": "Technical provider and browser integration demonstrated, but accuracy remains partial; do not enable response generation permanently or claim full acceptance.",
+    "cost": "No billing was enabled; token usage is reported from provider responses."
+  }
+}

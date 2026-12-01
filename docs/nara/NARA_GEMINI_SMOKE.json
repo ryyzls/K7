@@ -1,0 +1,15 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "key_present": true,
+  "billing_changes": false,
+  "data": "Synthetic public hospital-directory criteria only",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "status": "BLOCKED",
+  "http_status": 403,
+  "error_type": "HTTPStatusError",
+  "metrics": {
+    "calls": 1,
+    "errors": 1,
+    "provider_ms": 671.9704759998422
+  }
+}

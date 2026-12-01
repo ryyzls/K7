@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-01",
+  "existing_suite": {
+    "suite": "tests/test_nara3_heldout_v3.py",
+    "total": 54,
+    "oracle_and_scenarios": "Identical across recorded modes",
+    "initial_baseline": {
+      "passed": 40,
+      "accuracy_percent": 74.0741,
+      "mean_ms": 345.0907,
+      "median_ms": 202.5115,
+      "p95_ms": 578.1939
+    },
+    "latest_local": {
+      "passed": 51,
+      "accuracy_percent": 94.4444,
+      "mean_ms": 289.2669,
+      "median_ms": 164.7495,
+      "p95_ms": 596.975
+    },
+    "gemini_hybrid": {
+      "passed": 51,
+      "accuracy_percent": 94.4444,
+      "delta_vs_latest_local_percentage_points": 0.0,
+      "gemini_calls": 3,
+      "provider_successes": 3,
+      "provider_errors": 0,
+      "accepted_plans": 0,
+      "fallbacks": 3,
+      "routed_messages": 3,
+      "local_only_messages": 57,
+      "input_tokens": 3667,
+      "output_tokens": 459,
+      "total_tokens": 4126,
+      "mean_scenario_ms": 392.9245,
+      "median_scenario_ms": 184.6815,
+      "p95_scenario_ms": 1446.6687,
+      "plan_rejection_or_clarification_detail": "Not separately instrumented in this run; all three successful provider responses ended in local fallback."
+    },
+    "failed_cases": [
+      {
+        "id": "V3-16",
+        "reason": "Sinonim bersalin belum dipetakan secara setara oleh vocabulary; do not infer a delivery service from unrelated records."
+      },
+      {
+        "id": "V3-19",
+        "reason": "Oracle label THT differs from the exact label present in the dataset; the oracle label has zero records."
+      },
+      {
+        "id": "V3-30",
+        "reason": "Murni Teguh resolves to multiple entities; clarification is safer than forced identity selection."
+      }
+    ],
+    "attribution": "The 40/54 to 51/54 improvement is local parser/context work. Gemini added no measured pass on this existing suite."
+  },
+  "heldout_regression": {
+    "source": "tests/nara_llm_heldout.json",
+    "sha256": "b4cf6a937b37ebc65def2cf5e04ed6fa3edcf7cac7e2b668cae0a295fe42a2b7",
+    "total": 55,
+    "latest_local_passed": 55,
+    "gemini_hybrid_passed": 55,
+    "delta_vs_latest_local_percentage_points": 0.0,
+    "gemini_calls": 2,
+    "provider_successes": 2,
+    "accepted_plans": 0,
+    "plan_rejections": 2,
+    "fallbacks": 7,
+    "simulated_outage_fallbacks": 5,
+    "input_tokens": 2448,
+    "output_tokens": 274,
+    "total_tokens": 2722,
+    "mean_scenario_ms": 332.8404,
+    "median_scenario_ms": 106.926,
+    "p95_scenario_ms": 602.3735,
+    "note": "The five provider-failure regression scenarios deliberately used a mock outage to avoid five redundant live requests."
+  },
+  "new_generalization": {
+    "dataset": "tests/nara_gemini_generalization.json",
+    "sha256": "dce944ca18f661949c50c403d33493dee62f775b12fc330bbfdede2bed260180",
+    "authored": 25,
+    "formally_scored": 24,
+    "excluded_pilot": "G02 was used during diagnostics before formal scoring.",
+    "local": {
+      "passed": 18,
+      "accuracy_percent": 75.0,
+      "mean_scenario_ms": 455.5155
+    },
+    "gemini_hybrid": {
+      "passed": 20,
+      "accuracy_percent": 83.3333,
+      "delta_percentage_points": 8.3333,
+      "improved_cases": [
+        "G07",
+        "G08"
+      ],
+      "regressed_cases": [],
+      "gemini_calls": 9,
+      "provider_successes": 9,
+      "accepted_plans": 2,
+      "plan_rejections": 6,
+      "clarification_responses": 1,
+      "fallbacks": 7,
+      "input_tokens": 11050,
+      "output_tokens": 1043,
+      "total_tokens": 12093,
+      "mean_scenario_ms": 705.471,
+      "median_scenario_ms": 164.7526,
+      "p95_scenario_ms": 1977.2424
+    },
+    "gains_attributed_to_accepted_gemini_plans": 2,
+    "remaining_failed_cases": [
+      "G01",
+      "G03",
+      "G04",
+      "G05"
+    ],
+    "independence": "Synthetic authored scenarios, not independently blinded."
+  },
+  "response_generation": {
+    "tested_separately": true,
+    "calls": 2,
+    "accepted_plan": 1,
+    "accepted_grounded_presentation": 1,
+    "input_tokens": 1285,
+    "output_tokens": 162,
+    "scenario_ms": 5822.8313,
+    "evidence_and_cards_unchanged": true,
+    "permanently_enabled": false
+  },
+  "formal_totals": {
+    "real_provider_calls": 14,
+    "provider_successes": 14,
+    "provider_errors": 0,
+    "accepted_plans": 2,
+    "formal_benchmark_tokens": 18941,
+    "response_generation_probe_tokens_separate": 1447
+  },
+  "limitations": [
+    "Latency is scenario-level on an RDFLib/SQLite fixture, not a production Fuseki benchmark.",
+    "Only one pass per benchmark mode; no causal latency claim.",
+    "G02 was excluded from the new generalization score after a diagnostic probe.",
+    "No independent blinding or external adjudication of the authored oracle.",
+    "Provider success, plan acceptance, plan rejection, clarification, and fallback are separate outcomes; fallback totals include five simulated-outage cases."
+  ]
+}

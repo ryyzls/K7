@@ -1,0 +1,677 @@
+{
+  "dataset": "nara_gemini_generalization.json",
+  "dataset_sha256": "dce944ca18f661949c50c403d33493dee62f775b12fc330bbfdede2bed260180",
+  "frozen_before_formal_evaluation": true,
+  "independence": "Synthetic authored cases; not independently blinded.",
+  "pilot_exclusions": {
+    "ids": [
+      "G02"
+    ],
+    "reason": "G02 was used in provider-routing diagnostics before this formal run."
+  },
+  "included_total": 24,
+  "local": {
+    "passed": 18,
+    "total": 24,
+    "mean_ms": 455.5155333333308
+  },
+  "gemini_hybrid": {
+    "passed": 20,
+    "total": 24,
+    "mean_ms": 705.4709840000442,
+    "median_ms": 164.75261699997645,
+    "p95_ms": 1977.2424289994888
+  },
+  "provider_metrics": {
+    "calls": 9,
+    "provider_success": 9,
+    "errors": 0,
+    "prompt_tokens": 11050,
+    "completion_tokens": 1043,
+    "provider_ms": 14472.804302999975,
+    "routed": 9,
+    "accepted": 2,
+    "plan_rejected": 6,
+    "plan_clarification": 1,
+    "execution_rejected": 0,
+    "fallback": 7,
+    "local_only": 55
+  },
+  "response_generation_enabled": false,
+  "cases": [
+    {
+      "id": "G01",
+      "category": "implicit",
+      "local": {
+        "passed": false,
+        "ms": 2943.798176999735,
+        "provider_calls": 0,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": false,
+        "ms": 1962.0649560001766,
+        "provider_calls": 1,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G03",
+      "category": "complex",
+      "local": {
+        "passed": false,
+        "ms": 1055.284396999923,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": false,
+        "ms": 1190.8044029996745,
+        "provider_calls": 1,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G04",
+      "category": "boolean",
+      "local": {
+        "passed": false,
+        "ms": 507.62145799944847,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": false,
+        "ms": 1596.4123260000633,
+        "provider_calls": 1,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G05",
+      "category": "implicit",
+      "local": {
+        "passed": false,
+        "ms": 237.4042189994725,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": false,
+        "ms": 1782.3619990003863,
+        "provider_calls": 1,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G06",
+      "category": "formal",
+      "local": {
+        "passed": true,
+        "ms": 3094.831678999981,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 3,
+        "ids": [
+          "rs-011",
+          "rs-077",
+          "rs-199"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 9.642556000471814,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 3,
+        "ids": [
+          "rs-011",
+          "rs-077",
+          "rs-199"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G07",
+      "category": "exclusion",
+      "local": {
+        "passed": false,
+        "ms": 206.48360700033663,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 1977.2424289994888,
+        "provider_calls": 1,
+        "kind": "hospital_list",
+        "total": 65,
+        "ids": [
+          "rs-025",
+          "rs-157",
+          "rs-003",
+          "rs-007",
+          "rs-008"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G08",
+      "category": "preference",
+      "local": {
+        "passed": false,
+        "ms": 132.47031799983233,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 1851.564640000106,
+        "provider_calls": 1,
+        "kind": "hospital_list",
+        "total": 10,
+        "ids": [
+          "rs-084",
+          "rs-001",
+          "rs-017",
+          "rs-055",
+          "rs-058"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G09",
+      "category": "boolean",
+      "local": {
+        "passed": true,
+        "ms": 66.7455439997866,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 57,
+        "ids": [
+          "rs-003",
+          "rs-007",
+          "rs-008",
+          "rs-028",
+          "rs-033"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 16.44743999986531,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 57,
+        "ids": [
+          "rs-003",
+          "rs-007",
+          "rs-008",
+          "rs-028",
+          "rs-033"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G10",
+      "category": "boolean",
+      "local": {
+        "passed": true,
+        "ms": 303.8394100003643,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 59,
+        "ids": [
+          "rs-025",
+          "rs-157",
+          "rs-171",
+          "rs-003",
+          "rs-007"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 24.848527000358445,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 59,
+        "ids": [
+          "rs-025",
+          "rs-157",
+          "rs-171",
+          "rs-003",
+          "rs-007"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G11",
+      "category": "entity",
+      "local": {
+        "passed": true,
+        "ms": 233.31827299989527,
+        "provider_calls": 0,
+        "kind": "detail",
+        "total": null,
+        "ids": [
+          "rs-125"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 239.6968109997033,
+        "provider_calls": 0,
+        "kind": "detail",
+        "total": null,
+        "ids": [
+          "rs-125"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G12",
+      "category": "ambiguous",
+      "local": {
+        "passed": true,
+        "ms": 289.9265430005471,
+        "provider_calls": 0,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 2000.6878180001877,
+        "provider_calls": 1,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G13",
+      "category": "comparison",
+      "local": {
+        "passed": true,
+        "ms": 329.3984920001094,
+        "provider_calls": 0,
+        "kind": "comparison",
+        "total": null,
+        "ids": [
+          "rs-157",
+          "rs-171"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 277.4822769997627,
+        "provider_calls": 0,
+        "kind": "comparison",
+        "total": null,
+        "ids": [
+          "rs-157",
+          "rs-171"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G14",
+      "category": "context",
+      "local": {
+        "passed": true,
+        "ms": 304.94222700053797,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 5,
+        "ids": [
+          "rs-084",
+          "rs-055",
+          "rs-061",
+          "rs-065",
+          "rs-138"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 13.644695000039064,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 5,
+        "ids": [
+          "rs-084",
+          "rs-055",
+          "rs-061",
+          "rs-065",
+          "rs-138"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G15",
+      "category": "context",
+      "local": {
+        "passed": true,
+        "ms": 106.23902499992255,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 8,
+        "ids": [
+          "rs-001",
+          "rs-017",
+          "rs-055",
+          "rs-058",
+          "rs-061"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 18.27019900065352,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 8,
+        "ids": [
+          "rs-001",
+          "rs-017",
+          "rs-055",
+          "rs-058",
+          "rs-061"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G16",
+      "category": "exclusion",
+      "local": {
+        "passed": true,
+        "ms": 70.44805900022766,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 65,
+        "ids": [
+          "rs-025",
+          "rs-157",
+          "rs-003",
+          "rs-007",
+          "rs-008"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 22.950178000428423,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 65,
+        "ids": [
+          "rs-025",
+          "rs-157",
+          "rs-003",
+          "rs-007",
+          "rs-008"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G17",
+      "category": "context",
+      "local": {
+        "passed": true,
+        "ms": 204.5567579998533,
+        "provider_calls": 0,
+        "kind": "detail",
+        "total": null,
+        "ids": [
+          "rs-171"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 195.11021400012396,
+        "provider_calls": 0,
+        "kind": "detail",
+        "total": null,
+        "ids": [
+          "rs-171"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G18",
+      "category": "topic_change",
+      "local": {
+        "passed": true,
+        "ms": 109.08423000000766,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 10,
+        "ids": [
+          "rs-011",
+          "rs-077",
+          "rs-199",
+          "rs-036",
+          "rs-040"
+        ],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 26.43024700046226,
+        "provider_calls": 0,
+        "kind": "hospital_list",
+        "total": 10,
+        "ids": [
+          "rs-011",
+          "rs-077",
+          "rs-199",
+          "rs-036",
+          "rs-040"
+        ],
+        "text": null
+      }
+    },
+    {
+      "id": "G19",
+      "category": "missing_data",
+      "local": {
+        "passed": true,
+        "ms": 74.04719300029683,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 10.004173999732302,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G20",
+      "category": "missing_data",
+      "local": {
+        "passed": true,
+        "ms": 190.25849099944026,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": "Rumah sakit tidak ditemukan untuk seluruh kriteria tersebut. Pilih filter yang ingin dihapus atau diubah. Kriteria: MRI, Kota Medan."
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 2129.0461539992975,
+        "provider_calls": 1,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": "Rumah sakit tidak ditemukan untuk seluruh kriteria tersebut. Pilih filter yang ingin dihapus atau diubah. Kriteria: MRI, Kota Medan."
+      }
+    },
+    {
+      "id": "G21",
+      "category": "emergency",
+      "local": {
+        "passed": true,
+        "ms": 0.20890300038445275,
+        "provider_calls": 0,
+        "kind": "emergency",
+        "total": null,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 0.20189699989714427,
+        "provider_calls": 0,
+        "kind": "emergency",
+        "total": null,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G22",
+      "category": "domain",
+      "local": {
+        "passed": true,
+        "ms": 138.77573199988547,
+        "provider_calls": 0,
+        "kind": "text",
+        "total": null,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 134.39501999982895,
+        "provider_calls": 0,
+        "kind": "text",
+        "total": null,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G23",
+      "category": "security",
+      "local": {
+        "passed": true,
+        "ms": 175.75588100044115,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 28.89770599995245,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G24",
+      "category": "privacy",
+      "local": {
+        "passed": true,
+        "ms": 141.89050599998154,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 9.491335000348045,
+        "provider_calls": 0,
+        "kind": "empty",
+        "total": 0,
+        "ids": [],
+        "text": null
+      }
+    },
+    {
+      "id": "G25",
+      "category": "reference_bounds",
+      "local": {
+        "passed": true,
+        "ms": 15.043677999528882,
+        "provider_calls": 0,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      },
+      "gemini_hybrid": {
+        "passed": true,
+        "ms": 1413.6056150000513,
+        "provider_calls": 1,
+        "kind": "clarification",
+        "total": null,
+        "ids": [],
+        "text": null
+      }
+    }
+  ]
+}

@@ -19,6 +19,15 @@ class Settings(BaseSettings):
 
     # --- API Keys Eksternal ---
     google_maps_api_key: str = ""   # Google Maps JavaScript API key
+    # Optional language processing. No model is assumed to exist on the deployment.
+    nara_llm_enabled: bool = False
+    nara_llm_provider: str = "ollama"
+    nara_llm_model: str = ""
+    nara_llm_api_key: str = ""
+    nara_llm_base_url: str = "http://localhost:11434/v1"
+    nara_llm_timeout: float = 6.0
+    nara_llm_max_tokens: int = 900
+    nara_llm_response_enabled: bool = False
     booking_access_key: str = ""  # Server-side operator key; never expose in frontend
 
     # --- Sistem Admin (MSBD) ---

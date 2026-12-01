@@ -1,0 +1,32 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "key_present": true,
+  "billing_changes": false,
+  "data": "Synthetic public hospital-directory criteria only",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "status": "PASS",
+  "query_plan": {
+    "version": 3,
+    "intent": "SEARCH_FILTER",
+    "condition": {
+      "op": "atom",
+      "field": "region",
+      "value": "Kota Medan",
+      "children": []
+    },
+    "hospital_ids": [],
+    "excluded_ids": [],
+    "requested_attributes": [],
+    "sorting": "relevance",
+    "limit": 3,
+    "operation": "new",
+    "clarification": null,
+    "preferences": []
+  },
+  "metrics": {
+    "calls": 1,
+    "prompt_tokens": 39,
+    "completion_tokens": 93,
+    "provider_ms": 1590.4483920003258
+  }
+}

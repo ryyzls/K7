@@ -1,0 +1,26 @@
+{
+  "frontend_build": {
+    "status": "PASS",
+    "command": "node node_modules/vite/bin/vite.js build --outDir ../scratch/nara-llm-dist",
+    "warning": "bundle above 500 kB"
+  },
+  "legacy_frontend_script": {
+    "status": "FAIL",
+    "command": "node tests/test_chat_frontend.cjs",
+    "error": "Cannot read properties of undefined (reading handler)",
+    "note": "Targets old inline HTML; frontend source unchanged"
+  },
+  "browser_e2e": {
+    "status": "PASS",
+    "method": "Chrome CDP, Node built-ins; no Playwright installation",
+    "evidence": "NARA_GEMINI_BROWSER_RESULTS.json",
+    "steps": 3
+  },
+  "journal_pdf": {
+    "status": "BLOCKED",
+    "reason": "Kelompok7_Jurnal_TubesWebSemantik..pdf not present"
+  },
+  "dataset_changes": false,
+  "postgres_schema_changes": false,
+  "frontend_source_changes": false
+}

@@ -1,0 +1,27 @@
+{
+  "provider_calls": 0,
+  "service_counts": {
+    "Telinga Hidung Tenggorok - Bedah Kepala Leher": 0,
+    "Telinga Hidung Tenggorok Kepala Leher": 132,
+    "Obstetri dan Ginekologi": 186
+  },
+  "murni_resolution": "disambiguate",
+  "murni_candidates": [
+    {
+      "id": "rs-020",
+      "nama": "RS Ibu Dan Anak Murni Teguh Rosiva"
+    },
+    {
+      "id": "rs-040",
+      "nama": "RS Murni Teguh Horas Insani"
+    },
+    {
+      "id": "rs-041",
+      "nama": "RS Murni Teguh Pematang Siantar"
+    },
+    {
+      "id": "rs-157",
+      "nama": "RS Umum Murni Teguh Memorial Hospital"
+    }
+  ]
+}

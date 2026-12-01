@@ -1,6 +1,6 @@
 """Layanan Chatbot Asisten Semantik CariSehat.
 
-100% lokal rule-based menggunakan ontologi RDF & SPARQL tanpa dependensi API eksternal.
+Semantic engine lokal menggunakan ontologi RDF & SPARQL; pemahaman bahasa LLM opsional.
 Mendukung:
 - Resolusi nama toleran typo, singkatan, dan alias
 - Whitelist scope classifier

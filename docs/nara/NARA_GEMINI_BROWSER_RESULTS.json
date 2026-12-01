@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "browser": "Chrome headless CDP",
+  "provider_enabled_e2e": {
+    "endpoint": "http://localhost:8000",
+    "nara_llm_enabled": true,
+    "nara_llm_response_enabled": false,
+    "prompt": "Temukan rs di Binjai, kalau bisa ada ICU",
+    "http_status": 200,
+    "duration_ms": 6350,
+    "response": {
+      "kind": "hospital_list",
+      "total": 10,
+      "preferred": "ICU",
+      "first_result_ids": [
+        "rs-084",
+        "rs-001",
+        "rs-017",
+        "rs-055",
+        "rs-058"
+      ],
+      "oracle_passed": true
+    },
+    "grounding": "Result IDs, count, preference application, and cards came from the existing CariSehat semantic engine."
+  },
+  "llm_disabled_fallback_e2e": {
+    "endpoint": "http://localhost:8001",
+    "nara_llm_enabled": false,
+    "prompt": "cari rumah sakit spesialis saraf daerah Binjai",
+    "http_status": 200,
+    "duration_ms": 181,
+    "response": {
+      "kind": "hospital_list",
+      "total": 1,
+      "result_ids": [
+        "rs-084"
+      ]
+    },
+    "runtime": "Temporary separate backend instance; primary backend configuration was not changed."
+  },
+  "ui_changed": false,
+  "data_or_schema_changed": false,
+  "credential_output": false
+}

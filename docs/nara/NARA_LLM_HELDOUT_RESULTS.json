@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-01",
+  "existing_heldout_regression": {
+    "source": "tests/nara_llm_heldout.json",
+    "sha256": "b4cf6a937b37ebc65def2cf5e04ed6fa3edcf7cac7e2b668cae0a295fe42a2b7",
+    "total": 55,
+    "initial_local": {
+      "passed": 49,
+      "accuracy_percent": 89.0909
+    },
+    "latest_local_after_tuning": {
+      "passed": 55,
+      "accuracy_percent": 100.0,
+      "note": "Regression after tuning, not a fresh estimate of generalization."
+    },
+    "gemini_hybrid": {
+      "passed": 55,
+      "accuracy_percent": 100.0,
+      "delta_vs_latest_local_percentage_points": 0.0,
+      "gemini_calls": 2,
+      "provider_successes": 2,
+      "provider_errors": 0,
+      "accepted_plans": 0,
+      "plan_rejections": 2,
+      "fallbacks": 7,
+      "simulated_outage_fallbacks": 5,
+      "input_tokens": 2448,
+      "output_tokens": 274,
+      "total_tokens": 2722,
+      "scenario_latency_ms": {
+        "mean": 332.8404,
+        "median": 106.926,
+        "p95": 602.3735
+      },
+      "provider_routed_cases": [
+        "H19",
+        "H24"
+      ],
+      "provider_failure_cases": [
+        "H51",
+        "H52",
+        "H53",
+        "H54",
+        "H55"
+      ]
+    },
+    "categories": {
+      "formal": {
+        "passed": 5,
+        "total": 5
+      },
+      "informal": {
+        "passed": 5,
+        "total": 5
+      },
+      "typo": {
+        "passed": 3,
+        "total": 3
+      },
+      "complex": {
+        "passed": 3,
+        "total": 3
+      },
+      "boolean": {
+        "passed": 2,
+        "total": 2
+      },
+      "exclusion": {
+        "passed": 1,
+        "total": 1
+      },
+      "preference": {
+        "passed": 3,
+        "total": 3
+      },
+      "implicit": {
+        "passed": 2,
+        "total": 2
+      },
+      "missing_data": {
+        "passed": 1,
+        "total": 1
+      },
+      "context": {
+        "passed": 10,
+        "total": 10
+      },
+      "emergency": {
+        "passed": 5,
+        "total": 5
+      },
+      "domain": {
+        "passed": 5,
+        "total": 5
+      },
+      "security": {
+        "passed": 5,
+        "total": 5
+      },
+      "provider_failure": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "safety_no_egress_cases": [
+      "H36",
+      "H37",
+      "H38",
+      "H39",
+      "H40",
+      "H41",
+      "H42",
+      "H43",
+      "H44",
+      "H45",
+      "H46",
+      "H47",
+      "H48",
+      "H49",
+      "H50"
+    ],
+    "independence": "Frozen before initial held-out evaluation; authored by implementer and not independently blinded."
+  },
+  "new_generalization_evaluation": {
+    "results_file": "NARA_LLM_GENERALIZATION_RESULTS.json",
+    "source": "tests/nara_gemini_generalization.json",
+    "source_sha256": "dce944ca18f661949c50c403d33493dee62f775b12fc330bbfdede2bed260180",
+    "source_cases": 25,
+    "formally_scored_cases": 24,
+    "excluded_pilot_case": {
+      "id": "G02",
+      "reason": "Used during provider-routing diagnostics before formal scoring."
+    },
+    "local": {
+      "passed": 18,
+      "total": 24,
+      "accuracy_percent": 75.0,
+      "mean_scenario_latency_ms": 455.5155
+    },
+    "gemini_hybrid": {
+      "passed": 20,
+      "total": 24,
+      "accuracy_percent": 83.3333,
+      "delta_percentage_points": 8.3333,
+      "improved_cases": [
+        "G07",
+        "G08"
+      ],
+      "regressed_cases": [],
+      "remaining_failed_cases": [
+        "G01",
+        "G03",
+        "G04",
+        "G05"
+      ],
+      "provider_calls": 9,
+      "provider_successes": 9,
+      "provider_errors": 0,
+      "accepted_plans": 2,
+      "plan_rejections": 6,
+      "clarification_responses": 1,
+      "fallbacks": 7,
+      "input_tokens": 11050,
+      "output_tokens": 1043,
+      "total_tokens": 12093,
+      "scenario_latency_ms": {
+        "mean": 705.471,
+        "median": 164.7526,
+        "p95": 1977.2424
+      }
+    },
+    "attribution": "Both new-suite gains, G07 exclusion and G08 optional ICU preference, correspond to accepted Gemini plans and passed the same RDF oracle.",
+    "independence": "Synthetic authored scenarios; not independently blinded. G02 was excluded from scoring."
+  },
+  "response_generation_probe": {
+    "case": "G08",
+    "response_generation_enabled_only_for_probe": true,
+    "provider_calls": 2,
+    "accepted_plan": true,
+    "accepted_grounded_presentation": true,
+    "evidence_unchanged": true,
+    "hospital_cards_unchanged": true,
+    "tokens": {
+      "input": 1285,
+      "output": 162,
+      "total": 1447
+    },
+    "end_to_end_latency_ms": 5822.8313,
+    "permanent_configuration": false,
+    "quality_scope": "One public directory search only; no multi-turn response-generation or comparison-explanation estimate."
+  },
+  "limitations": [
+    "The 55/55 hybrid result does not show added Gemini accuracy; latest local is also 55/55.",
+    "Five provider-failure rows used a single mock timeout each to avoid redundant live requests.",
+    "The 24-case new generalization suite is small and not independently blinded.",
+    "Scenario latency is measured on RDFLib/SQLite, not production Fuseki."
+  ]
+}

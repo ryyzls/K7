@@ -46,11 +46,13 @@ class QueryPlan(BaseModel):
     hospital_ids: list[str] = Field(default_factory=list, max_length=3)
     excluded_ids: list[str] = Field(default_factory=list, max_length=206)
     requested_attributes: list[str] = Field(default_factory=list, max_length=12)
-    sorting: Literal['relevance', 'distance', 'name'] = 'relevance'
+    sorting: Literal['relevance', 'distance', 'name', 'facilities'] = 'relevance'
     limit: int = Field(default=5, ge=1, le=20)
-    operation: Literal['new', 'add', 'replace', 'remove', 'select'] = 'new'
+    operation: Literal['new', 'add', 'replace', 'remove', 'select', 'expand', 'restore'] = 'new'
     clarification: str | None = Field(default=None, max_length=300)
-    preferences: list[str] = Field(default_factory=list, max_length=8)
+    preferences: list[str] = Field(default_factory=list, max_length=12)
+    mandatory_bpjs: bool = False
+    location_reference: str | None = Field(default=None, max_length=80)
 
     @model_validator(mode='after')
     def bounded(self):
@@ -73,12 +75,18 @@ class OptionalProvider(Protocol):
 def normalize_message(text):
     text = text.casefold().strip()
     replacements = {'yg': 'yang', 'bs': 'bisa', 'gausah': 'hapus', 'gak usah': 'hapus',
+                    'jgn': 'jangan', 'tp': 'tapi', 'klo': 'kalau', 'kalo': 'kalau',
+                    'klas': 'kelas', 'kls': 'kelas', 'mencarikan': 'cari',
                     'nggak usah': 'hapus', 'ga usah': 'hapus', 'jantng': 'jantung',
                     'cuci drah': 'cuci darah', 'siantarr': 'siantar', 'deket': 'dekat',
                     'telpnya': 'teleponnya', 'brp': 'berapa', 'sampe': 'sampai',
-                    'carikan': 'cari', 'sama': 'dan', 'aja': 'saja', 'poliklinik': 'poli'}
+                    'rmh': 'rumah', 'skt': 'sakit', 'pengen': 'ingin', 'ugd': 'igd',
+                    'bandingin': 'bandingkan', 'carikan': 'cari', 'sama': 'dan', 'aja': 'saja', 'poliklinik': 'poli'}
     for old, new in replacements.items():
         text = re.sub(r'\b' + re.escape(old) + r'\b', new, text)
+    # Exclusion is a semantic operator, not a fuzzy hospital-name token.
+    text = re.sub(r'\b(?:tapi\s+)?jangan\b(?!\s+(?:rs\s+|rumah\s+sakit\s+)?(?:yang\s+)?(?:terlalu\s+)?jauh)', 'selain', text)
+    text = re.sub(r'\b(rs|kelas [abcd]) d\b', r'\1 di', text)
     return re.sub(r'\s+', ' ', text)
 
 
@@ -119,7 +127,18 @@ def prune(condition, predicate):
 
 
 def combine(a, b, op='and'):
-    return Condition(op=op, children=[a, b]) if a and b else a or b
+    if not (a and b):
+        return a or b
+    if op == 'and':
+        # Deduplikasi atom identik agar tidak menghasilkan filter chip ganda tanpa mengubah makna Boolean
+        existing_atoms = {(c.field, c.value) for c in leaves(a) if c.op == 'atom'}
+        if b.op == 'atom' and (b.field, b.value) in existing_atoms:
+            return a
+        b_dedup = prune(b, lambda c: c.op == 'atom' and (c.field, c.value) in existing_atoms)
+        if not b_dedup:
+            return a
+        return Condition(op=op, children=[a, b_dedup])
+    return Condition(op=op, children=[a, b])
 
 
 def parse_condition(text, snap, depth=0):
@@ -157,8 +176,8 @@ def parse_condition(text, snap, depth=0):
             result = combine(result, node, connector); connector = 'and'
         return result
     # Exclusion of a hospital name uses the same entity matcher as shared search.
-    exclusion = re.search(r'\b(?:selain|bukan)\s+(.+)$', text)
-    if exclusion and not hs.norm(exclusion[1]) in snap['vocab']:
+    exclusion = re.search(r'\b(?:selain|kecuali|bukan)\s+(.+)$', text)
+    if exclusion and not hs.norm(exclusion[1]) in snap['vocab'] and not re.search(r'\bjauh\b', exclusion[1]):
         excl_tail = exclusion[1].strip()
         # selain kelas A/B/C/D → NOT(class=X) condition
         kelas_match = re.fullmatch(r'kelas\s+([abcd])', excl_tail, re.IGNORECASE)

@@ -82,37 +82,86 @@ def clean_hospital_query(text: str) -> str:
     return t
 
 
-def extract_attribute(text: str) -> str | None:
-    """Ekstraksi atribut spesifik yang ditanyakan pengguna mengenai RS."""
+def clean_attribute_hospital_query(text: str) -> str:
+    """Pembersihan khusus pertanyaan atribut/kontak/eksklusi agar kata kerja perintah tidak dianggap nama RS."""
+    t = normalize(text)
+    # Hapus frasa referensi ordinal ("nomor dua", "pilihan kedua", "yang tadi", "pertama", dll.)
+    t = re.sub(r"\b(?:nomor|pilihan|opsi|urutan)\s+(?:\d{1,2}|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|pertama|kedua|ketiga|keempat|kelima)\b", " ", t)
+    t = re.sub(r"\b(?:yang\s+tadi|tadi|pertama|kedua|ketiga|keempat|kelima|terakhir|tertarik|aku|saya)\b", " ", t)
+    # Hapus kata kerja perintah sopan / tanya di konteks permintaan atribut/kontak
+    # Catatan: "kasih" hanya dihapus jika bertindak sebagai kata kerja perintah (bukan bagian dari "Bina Kasih" / "Kasih Insani")
+    t = re.sub(
+        r"^(?:tolong\s+|boleh\s+|coba\s+|bisa\s+)*(?:kasih|minta|berikan|bagi|tunjukkan|sebutkan|infokan|jelaskan|cek)\b",
+        " ",
+        t,
+    )
+    t = re.sub(
+        r"\b(?:boleh\s+minta|bisa\s+dihubungi|dihubungi|nomor(?:nya)?|no\s*hp(?:nya)?|no\s*telp(?:nya)?|"
+        r"email(?:nya)?|surel(?:nya)?|website(?:nya)?|situs(?:nya)?|web(?:nya)?|"
+        r"jam\s*buka(?:nya)?|buka(?:nya)?|kapan|berapa|apa\s+saja|apa\s+aja|mana|selain|kecuali|bukan|jangan|masukkan|hapus)\b",
+        " ",
+        t,
+    )
+    t = clean_hospital_query(t)
+    # Jika hanya tersisa kata ganti/penunjuk umum, anggap tidak menyebut nama RS baru
+    if not t or re.fullmatch(r"(?:nya|rs|itu|ini|yang|lain|tadi|ada|lagi|saja|dan|nyaa|\s)+", t):
+        return ""
+    return t
+
+
+def extract_attributes(text: str) -> list[str]:
+    """Ekstraksi seluruh atribut spesifik yang ditanyakan pengguna dalam urutan yang jelas."""
     tl = text.lower()
+    attrs: list[str] = []
     if re.search(r"\b(jarak(?:nya)?|seberapa\s+jauh|berapa\s+jauh)\b", tl):
-        return "jarak"
-    tl = re.sub(r"\b(telepon|telp|alamat|lokasi|layanan|fasilitas|kelas|jenis|pemilik)nya\b", r"\1", tl)
-    if re.search(r"\b(telepon|telp|nomor|kontak|hubungi|no telp|no hp|hotline)\b", tl):
-        return "telepon"
-    if re.search(r"\b(alamat|lokasi|dimana|di mana|letak|posisi|berada|letaknya|dimanakah|di manakah)\b", tl):
-        return "alamat"
-    if re.search(r"\b(bpjs|askes|kis|kartu indonesia sehat|jaminan kesehatan)\b", tl):
-        return "bpjs"
-    if re.search(r"\b(jam|buka|jadwal|operasional|waktu buka|hari kerja)\b", tl):
-        return "jam_buka"
-    if re.search(r"\b(icu|iccu|nicu|picu)\b", tl):
-        return "icu"
-    if re.search(r"\b(layanan|poli|spesialis|poliklinik|dokter)\b", tl):
-        return "layanan"
-    if re.search(r"\b(fasilitas|ambulans|ambulance|kamar operasi|ruang operasi|laboratorium|radiologi|apotek|farmasi)\b", tl):
-        return "fasilitas"
-    if re.search(r"\b(kelas|tipe|kls)\b", tl):
-        return "kelas"
-    if re.search(r"\b(jenis)\b", tl):
-        return "jenis"
-    if re.search(r"\b(pemilik|milik|swasta|pemerintah|tni|polri|bumn|yayasan)\b", tl):
-        return "pemilik"
-    if re.search(r"\b(foto|gambar|galeri)\b", tl):
-        return "foto"
-    if re.search(r"\b(rute|arah|jarak|ke sana)\b", tl):
-        return "rute"
-    return None
+        attrs.append("jarak")
+    tl_no_ord = re.sub(
+        r"\b(?:nomor|pilihan|opsi|urutan)\s+(?:\d{1,2}|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|pertama|kedua|ketiga|keempat|kelima)\b",
+        " ",
+        tl,
+    )
+    tl_norm = re.sub(
+        r"\b(telepon|telp|alamat|lokasi|layanan|fasilitas|kelas|jenis|pemilik|email|surel|website|situs|web|kontak)nya\b",
+        r"\1",
+        tl_no_ord,
+    )
+    checks = [
+        ("alamat", r"\b(alamat|lokasi|dimana|di mana|letak|posisi|berada|letaknya|dimanakah|di manakah)\b"),
+        ("telepon", r"\b(telepon|telp|no\s*telp|no\s*hp|no\s*telepon|nomor\s*(?:telepon|telp|hp|kontak)|kontak|hubungi|dihubungi|hotline)\b"),
+        ("email", r"\b(email|surel|e-mail)\b"),
+        ("website", r"\b(website|situs|laman|web)\b"),
+        ("bpjs", r"\b(bpjs|askes|kis|kartu indonesia sehat|jaminan kesehatan)\b"),
+        ("icu", r"\b(icu|iccu|nicu|picu)\b"),
+        ("fasilitas", r"\b(fasilitas|ambulans|ambulance|kamar operasi|ruang operasi|laboratorium|radiologi|apotek|farmasi)\b"),
+        ("layanan", r"\b(layanan|poli|spesialis|poliklinik|dokter)\b"),
+        ("kelas", r"\b(kelas|tipe|kls)\b"),
+        ("jenis", r"\b(jenis)\b"),
+        ("pemilik", r"\b(pemilik|milik|swasta|pemerintah|tni|polri|bumn|yayasan)\b"),
+        ("foto", r"\b(foto|gambar|galeri)\b"),
+        ("rute", r"\b(rute|arah|ke sana)\b"),
+    ]
+    for name, pat in checks:
+        if re.search(pat, tl_norm) and name not in attrs:
+            attrs.append(name)
+    if re.search(r"\b(jam|buka|bukanya|jadwal|operasional|waktu buka|hari kerja)\b", tl_norm) and not re.search(
+        r"\b(24 jam|buka sekarang|buka hari)\b", tl_norm
+    ):
+        if "jam_buka" not in attrs:
+            attrs.append("jam_buka")
+    if not attrs and re.search(r"\bnomor\b", tl_norm):
+        attrs.append("telepon")
+    return attrs
+
+
+def extract_attribute(text: str) -> str | None:
+    """Ekstraksi satu atribut utama (kompatibel mundur)."""
+    attrs = extract_attributes(text)
+    if not attrs:
+        return None
+    for preferred in ("jarak", "email", "website", "jam_buka", "telepon", "alamat"):
+        if preferred in attrs:
+            return preferred
+    return attrs[0]
 
 
 def extract_compare_pair(tl: str) -> list[str]:
