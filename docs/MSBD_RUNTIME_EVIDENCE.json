@@ -1,0 +1,3394 @@
+{
+  "server": [
+    {
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "database": "carisehat",
+      "role": "hospital_admin",
+      "schema": "public",
+      "audit_isolation": "repeatable read",
+      "default_isolation": "read committed"
+    }
+  ],
+  "tables": [
+    {
+      "schemaname": "public",
+      "tablename": "admin_sessions",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "admin_users",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 1
+    },
+    {
+      "schemaname": "public",
+      "tablename": "audit_log",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 1
+    },
+    {
+      "schemaname": "public",
+      "tablename": "booking_idempotency",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "booking_kamar",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 1
+    },
+    {
+      "schemaname": "public",
+      "tablename": "jadwal_konsultasi",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kabupaten_kota",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "kuota_kamar",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "provinsi",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 1
+    },
+    {
+      "schemaname": "public",
+      "tablename": "reservasi_konsultasi",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "role_permissions",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 26
+    },
+    {
+      "schemaname": "public",
+      "tablename": "roles",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 3
+    },
+    {
+      "schemaname": "public",
+      "tablename": "rumah_sakit",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 0
+    },
+    {
+      "schemaname": "public",
+      "tablename": "schema_migrations",
+      "tableowner": "hospital_admin",
+      "rowsecurity": false,
+      "rows": 1
+    }
+  ],
+  "columns": [
+    {
+      "table_schema": "public",
+      "table_name": "admin_sessions",
+      "column_name": "token_hash",
+      "ordinal_position": 1,
+      "data_type": "character",
+      "udt_name": "bpchar",
+      "character_maximum_length": 64,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_sessions",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_sessions",
+      "column_name": "created_at",
+      "ordinal_position": 3,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_sessions",
+      "column_name": "expires_at",
+      "ordinal_position": 4,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('admin_users_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "username",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "password_hash",
+      "ordinal_position": 3,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "nama_lengkap",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "role_kode",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "aktif",
+      "ordinal_position": 6,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "failed_attempts",
+      "ordinal_position": 7,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "0",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "locked_until",
+      "ordinal_position": 8,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "last_login",
+      "ordinal_position": 9,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "created_at",
+      "ordinal_position": 10,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "admin_users",
+      "column_name": "updated_at",
+      "ordinal_position": 11,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('audit_log_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "waktu",
+      "ordinal_position": 2,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "aktor",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "aksi",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 10,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "tabel",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "record_id",
+      "ordinal_position": 6,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "data_lama",
+      "ordinal_position": 7,
+      "data_type": "jsonb",
+      "udt_name": "jsonb",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "audit_log",
+      "column_name": "data_baru",
+      "ordinal_position": 8,
+      "data_type": "jsonb",
+      "udt_name": "jsonb",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_idempotency",
+      "column_name": "scope",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 32,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_idempotency",
+      "column_name": "key_hash",
+      "ordinal_position": 2,
+      "data_type": "character",
+      "udt_name": "bpchar",
+      "character_maximum_length": 64,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_idempotency",
+      "column_name": "payload_hash",
+      "ordinal_position": 3,
+      "data_type": "character",
+      "udt_name": "bpchar",
+      "character_maximum_length": 64,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_idempotency",
+      "column_name": "booking_id",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('booking_kamar_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "kode_booking",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "kode_rs",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "nama_rs",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "nama_pasien",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "no_telp",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "tanggal_masuk",
+      "ordinal_position": 7,
+      "data_type": "date",
+      "udt_name": "date",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "tanggal_keluar",
+      "ordinal_position": 8,
+      "data_type": "date",
+      "udt_name": "date",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "jenis_kamar",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "catatan",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "status",
+      "ordinal_position": 11,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 15,
+      "is_nullable": "NO",
+      "column_default": "'menunggu'::character varying",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "created_at",
+      "ordinal_position": 12,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "booking_kamar",
+      "column_name": "updated_at",
+      "ordinal_position": 13,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('jadwal_konsultasi_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "rs_id",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "nama_dokter",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "spesialisasi",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 80,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "hari",
+      "ordinal_position": 5,
+      "data_type": "smallint",
+      "udt_name": "int2",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "jam_mulai",
+      "ordinal_position": 6,
+      "data_type": "time without time zone",
+      "udt_name": "time",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "jam_selesai",
+      "ordinal_position": 7,
+      "data_type": "time without time zone",
+      "udt_name": "time",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "kuota_per_sesi",
+      "ordinal_position": 8,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "10",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "aktif",
+      "ordinal_position": 9,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "created_at",
+      "ordinal_position": 10,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "jadwal_konsultasi",
+      "column_name": "updated_at",
+      "ordinal_position": 11,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kabupaten_kota",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('kabupaten_kota_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kabupaten_kota",
+      "column_name": "id_provinsi",
+      "ordinal_position": 2,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kabupaten_kota",
+      "column_name": "nama",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kabupaten_kota",
+      "column_name": "jenis",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 10,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kuota_kamar",
+      "column_name": "rs_id",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kuota_kamar",
+      "column_name": "jenis_kamar",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kuota_kamar",
+      "column_name": "kapasitas",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "kuota_kamar",
+      "column_name": "updated_at",
+      "ordinal_position": 4,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "provinsi",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('provinsi_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "provinsi",
+      "column_name": "nama",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('reservasi_konsultasi_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "kode_reservasi",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "jadwal_id",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "rs_id",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "nama_pasien",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "no_telp",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "tanggal",
+      "ordinal_position": 7,
+      "data_type": "date",
+      "udt_name": "date",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "keluhan",
+      "ordinal_position": 8,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "status",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 15,
+      "is_nullable": "NO",
+      "column_default": "'menunggu'::character varying",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "idempotency_key",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "created_at",
+      "ordinal_position": 11,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "reservasi_konsultasi",
+      "column_name": "updated_at",
+      "ordinal_position": 12,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "role_permissions",
+      "column_name": "role_kode",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "role_permissions",
+      "column_name": "permission",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "roles",
+      "column_name": "kode",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "roles",
+      "column_name": "deskripsi",
+      "ordinal_position": 2,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "nextval('rumah_sakit_id_seq'::regclass)",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "kode_rs",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "id_kabkota",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "nama",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "jenis",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "kelas",
+      "ordinal_position": 6,
+      "data_type": "character",
+      "udt_name": "bpchar",
+      "character_maximum_length": 1,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "alamat",
+      "ordinal_position": 7,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "telepon",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "website",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 255,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "latitude",
+      "ordinal_position": 10,
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "longitude",
+      "ordinal_position": 11,
+      "data_type": "numeric",
+      "udt_name": "numeric",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "rumah_sakit",
+      "column_name": "status",
+      "ordinal_position": 12,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 10,
+      "is_nullable": "NO",
+      "column_default": "'aktif'::character varying",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "schema_migrations",
+      "column_name": "version",
+      "ordinal_position": 1,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "schema_migrations",
+      "column_name": "applied_at",
+      "ordinal_position": 2,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_okupansi_kamar",
+      "column_name": "rs_id",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_okupansi_kamar",
+      "column_name": "jenis_kamar",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_okupansi_kamar",
+      "column_name": "kapasitas",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_okupansi_kamar",
+      "column_name": "terisi_hari_ini",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_okupansi_kamar",
+      "column_name": "sisa_hari_ini",
+      "ordinal_position": 5,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "column_name": "rs_id",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "column_name": "total",
+      "ordinal_position": 2,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "column_name": "menunggu",
+      "ordinal_position": 3,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "column_name": "dikonfirmasi",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "column_name": "dibatalkan",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "total_booking",
+      "ordinal_position": 1,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "booking_menunggu",
+      "ordinal_position": 2,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "booking_dikonfirmasi",
+      "ordinal_position": 3,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "booking_dibatalkan",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "booking_hari_ini",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "jadwal_aktif",
+      "ordinal_position": 6,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "reservasi_aktif",
+      "ordinal_position": 7,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "kuota_diatur",
+      "ordinal_position": 8,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "v_statistik_dashboard",
+      "column_name": "admin_aktif",
+      "ordinal_position": 9,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "admin_sessions",
+      "conname": "admin_sessions_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (token_hash)"
+    },
+    {
+      "table_name": "admin_sessions",
+      "conname": "admin_sessions_user_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "admin_users",
+      "conname": "admin_users_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "admin_users",
+      "conname": "admin_users_role_kode_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (role_kode) REFERENCES roles(kode)"
+    },
+    {
+      "table_name": "admin_users",
+      "conname": "admin_users_username_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((username)::text ~ '^[A-Za-z0-9_.-]{3,50}$'::text))"
+    },
+    {
+      "table_name": "admin_users",
+      "conname": "admin_users_username_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (username)"
+    },
+    {
+      "table_name": "audit_log",
+      "conname": "audit_log_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_idempotency",
+      "conname": "booking_idempotency_booking_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (booking_id) REFERENCES booking_kamar(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "booking_idempotency",
+      "conname": "booking_idempotency_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (scope, key_hash)"
+    },
+    {
+      "table_name": "booking_kamar",
+      "conname": "booking_kamar_jenis_kamar_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((jenis_kamar)::text = ANY ((ARRAY['VIP'::character varying, 'Kelas I'::character varying, 'Kelas II'::character varying, 'Kelas III'::character varying, 'ICU'::character varying])::text[])))"
+    },
+    {
+      "table_name": "booking_kamar",
+      "conname": "booking_kamar_kode_booking_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (kode_booking)"
+    },
+    {
+      "table_name": "booking_kamar",
+      "conname": "booking_kamar_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_kamar",
+      "conname": "booking_kamar_status_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying, 'dibatalkan'::character varying])::text[])))"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "conname": "jadwal_konsultasi_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((jam_selesai > jam_mulai))"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "conname": "jadwal_konsultasi_hari_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((hari >= 1) AND (hari <= 7)))"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "conname": "jadwal_konsultasi_kuota_per_sesi_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((kuota_per_sesi >= 1) AND (kuota_per_sesi <= 500)))"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "conname": "jadwal_konsultasi_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "kabupaten_kota",
+      "conname": "kabupaten_kota_id_provinsi_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (id_provinsi) REFERENCES provinsi(id)"
+    },
+    {
+      "table_name": "kabupaten_kota",
+      "conname": "kabupaten_kota_id_provinsi_nama_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (id_provinsi, nama)"
+    },
+    {
+      "table_name": "kabupaten_kota",
+      "conname": "kabupaten_kota_jenis_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((jenis)::text = ANY ((ARRAY['Kabupaten'::character varying, 'Kota'::character varying])::text[])))"
+    },
+    {
+      "table_name": "kabupaten_kota",
+      "conname": "kabupaten_kota_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "kuota_kamar",
+      "conname": "kuota_kamar_jenis_kamar_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((jenis_kamar)::text = ANY ((ARRAY['VIP'::character varying, 'Kelas I'::character varying, 'Kelas II'::character varying, 'Kelas III'::character varying, 'ICU'::character varying])::text[])))"
+    },
+    {
+      "table_name": "kuota_kamar",
+      "conname": "kuota_kamar_kapasitas_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((kapasitas >= 0) AND (kapasitas <= 1000)))"
+    },
+    {
+      "table_name": "kuota_kamar",
+      "conname": "kuota_kamar_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (rs_id, jenis_kamar)"
+    },
+    {
+      "table_name": "provinsi",
+      "conname": "provinsi_nama_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (nama)"
+    },
+    {
+      "table_name": "provinsi",
+      "conname": "provinsi_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "conname": "reservasi_konsultasi_idempotency_key_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (idempotency_key)"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "conname": "reservasi_konsultasi_jadwal_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (jadwal_id) REFERENCES jadwal_konsultasi(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "conname": "reservasi_konsultasi_kode_reservasi_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (kode_reservasi)"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "conname": "reservasi_konsultasi_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "conname": "reservasi_konsultasi_status_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying, 'selesai'::character varying, 'dibatalkan'::character varying])::text[])))"
+    },
+    {
+      "table_name": "role_permissions",
+      "conname": "role_permissions_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (role_kode, permission)"
+    },
+    {
+      "table_name": "role_permissions",
+      "conname": "role_permissions_role_kode_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (role_kode) REFERENCES roles(kode) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (kode)"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_id_kabkota_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (id_kabkota) REFERENCES kabupaten_kota(id)"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_jenis_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((jenis)::text = ANY ((ARRAY['Umum'::character varying, 'Khusus'::character varying])::text[])))"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_kelas_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((kelas = ANY (ARRAY['A'::bpchar, 'B'::bpchar, 'C'::bpchar, 'D'::bpchar])))"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_kode_rs_key",
+      "contype": "u",
+      "convalidated": true,
+      "definition": "UNIQUE (kode_rs)"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_latitude_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((latitude >= ('-90'::integer)::numeric) AND (latitude <= (90)::numeric)))"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_longitude_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((longitude >= ('-180'::integer)::numeric) AND (longitude <= (180)::numeric)))"
+    },
+    {
+      "table_name": "rumah_sakit",
+      "conname": "rumah_sakit_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (version)"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "admin_sessions",
+      "indexname": "admin_sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX admin_sessions_pkey ON public.admin_sessions USING btree (token_hash)"
+    },
+    {
+      "tablename": "admin_sessions",
+      "indexname": "idx_admin_sessions_user",
+      "indexdef": "CREATE INDEX idx_admin_sessions_user ON public.admin_sessions USING btree (user_id)"
+    },
+    {
+      "tablename": "admin_users",
+      "indexname": "admin_users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX admin_users_pkey ON public.admin_users USING btree (id)"
+    },
+    {
+      "tablename": "admin_users",
+      "indexname": "admin_users_username_key",
+      "indexdef": "CREATE UNIQUE INDEX admin_users_username_key ON public.admin_users USING btree (username)"
+    },
+    {
+      "tablename": "audit_log",
+      "indexname": "audit_log_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_log_pkey ON public.audit_log USING btree (id)"
+    },
+    {
+      "tablename": "audit_log",
+      "indexname": "idx_audit_tabel",
+      "indexdef": "CREATE INDEX idx_audit_tabel ON public.audit_log USING btree (tabel, waktu DESC)"
+    },
+    {
+      "tablename": "audit_log",
+      "indexname": "idx_audit_waktu",
+      "indexdef": "CREATE INDEX idx_audit_waktu ON public.audit_log USING btree (waktu DESC)"
+    },
+    {
+      "tablename": "booking_idempotency",
+      "indexname": "booking_idempotency_pkey",
+      "indexdef": "CREATE UNIQUE INDEX booking_idempotency_pkey ON public.booking_idempotency USING btree (scope, key_hash)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "booking_kamar_kode_booking_key",
+      "indexdef": "CREATE UNIQUE INDEX booking_kamar_kode_booking_key ON public.booking_kamar USING btree (kode_booking)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "booking_kamar_pkey",
+      "indexdef": "CREATE UNIQUE INDEX booking_kamar_pkey ON public.booking_kamar USING btree (id)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "idx_booking_status",
+      "indexdef": "CREATE INDEX idx_booking_status ON public.booking_kamar USING btree (status)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "idx_booking_tanggal",
+      "indexdef": "CREATE INDEX idx_booking_tanggal ON public.booking_kamar USING btree (kode_rs, jenis_kamar, tanggal_masuk)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "ix_booking_kamar_kode_rs",
+      "indexdef": "CREATE INDEX ix_booking_kamar_kode_rs ON public.booking_kamar USING btree (kode_rs)"
+    },
+    {
+      "tablename": "booking_kamar",
+      "indexname": "uq_booking_pasien_aktif",
+      "indexdef": "CREATE UNIQUE INDEX uq_booking_pasien_aktif ON public.booking_kamar USING btree (kode_rs, jenis_kamar, lower((nama_pasien)::text), no_telp, tanggal_masuk) WHERE ((status)::text <> 'dibatalkan'::text)"
+    },
+    {
+      "tablename": "jadwal_konsultasi",
+      "indexname": "idx_jadwal_rs_hari",
+      "indexdef": "CREATE INDEX idx_jadwal_rs_hari ON public.jadwal_konsultasi USING btree (rs_id, hari)"
+    },
+    {
+      "tablename": "jadwal_konsultasi",
+      "indexname": "jadwal_konsultasi_pkey",
+      "indexdef": "CREATE UNIQUE INDEX jadwal_konsultasi_pkey ON public.jadwal_konsultasi USING btree (id)"
+    },
+    {
+      "tablename": "kabupaten_kota",
+      "indexname": "kabupaten_kota_id_provinsi_nama_key",
+      "indexdef": "CREATE UNIQUE INDEX kabupaten_kota_id_provinsi_nama_key ON public.kabupaten_kota USING btree (id_provinsi, nama)"
+    },
+    {
+      "tablename": "kabupaten_kota",
+      "indexname": "kabupaten_kota_pkey",
+      "indexdef": "CREATE UNIQUE INDEX kabupaten_kota_pkey ON public.kabupaten_kota USING btree (id)"
+    },
+    {
+      "tablename": "kuota_kamar",
+      "indexname": "kuota_kamar_pkey",
+      "indexdef": "CREATE UNIQUE INDEX kuota_kamar_pkey ON public.kuota_kamar USING btree (rs_id, jenis_kamar)"
+    },
+    {
+      "tablename": "provinsi",
+      "indexname": "provinsi_nama_key",
+      "indexdef": "CREATE UNIQUE INDEX provinsi_nama_key ON public.provinsi USING btree (nama)"
+    },
+    {
+      "tablename": "provinsi",
+      "indexname": "provinsi_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provinsi_pkey ON public.provinsi USING btree (id)"
+    },
+    {
+      "tablename": "reservasi_konsultasi",
+      "indexname": "idx_reservasi_jadwal",
+      "indexdef": "CREATE INDEX idx_reservasi_jadwal ON public.reservasi_konsultasi USING btree (jadwal_id, tanggal)"
+    },
+    {
+      "tablename": "reservasi_konsultasi",
+      "indexname": "reservasi_konsultasi_idempotency_key_key",
+      "indexdef": "CREATE UNIQUE INDEX reservasi_konsultasi_idempotency_key_key ON public.reservasi_konsultasi USING btree (idempotency_key)"
+    },
+    {
+      "tablename": "reservasi_konsultasi",
+      "indexname": "reservasi_konsultasi_kode_reservasi_key",
+      "indexdef": "CREATE UNIQUE INDEX reservasi_konsultasi_kode_reservasi_key ON public.reservasi_konsultasi USING btree (kode_reservasi)"
+    },
+    {
+      "tablename": "reservasi_konsultasi",
+      "indexname": "reservasi_konsultasi_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reservasi_konsultasi_pkey ON public.reservasi_konsultasi USING btree (id)"
+    },
+    {
+      "tablename": "reservasi_konsultasi",
+      "indexname": "uq_reservasi_pasien_aktif",
+      "indexdef": "CREATE UNIQUE INDEX uq_reservasi_pasien_aktif ON public.reservasi_konsultasi USING btree (jadwal_id, tanggal, no_telp) WHERE ((status)::text <> 'dibatalkan'::text)"
+    },
+    {
+      "tablename": "role_permissions",
+      "indexname": "role_permissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (role_kode, permission)"
+    },
+    {
+      "tablename": "roles",
+      "indexname": "roles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (kode)"
+    },
+    {
+      "tablename": "rumah_sakit",
+      "indexname": "rumah_sakit_kode_rs_key",
+      "indexdef": "CREATE UNIQUE INDEX rumah_sakit_kode_rs_key ON public.rumah_sakit USING btree (kode_rs)"
+    },
+    {
+      "tablename": "rumah_sakit",
+      "indexname": "rumah_sakit_pkey",
+      "indexdef": "CREATE UNIQUE INDEX rumah_sakit_pkey ON public.rumah_sakit USING btree (id)"
+    },
+    {
+      "tablename": "schema_migrations",
+      "indexname": "schema_migrations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX schema_migrations_pkey ON public.schema_migrations USING btree (version)"
+    }
+  ],
+  "views": [
+    {
+      "viewname": "v_ringkasan_booking_per_rs",
+      "definition": " SELECT kode_rs AS rs_id,\n    count(*) AS total,\n    count(*) FILTER (WHERE ((status)::text = 'menunggu'::text)) AS menunggu,\n    count(*) FILTER (WHERE ((status)::text = 'dikonfirmasi'::text)) AS dikonfirmasi,\n    count(*) FILTER (WHERE ((status)::text = 'dibatalkan'::text)) AS dibatalkan\n   FROM booking_kamar\n  GROUP BY kode_rs;"
+    },
+    {
+      "viewname": "v_okupansi_kamar",
+      "definition": " SELECT rs_id,\n    jenis_kamar,\n    kapasitas,\n    fn_terisi_kamar((rs_id)::text, (jenis_kamar)::text, fn_hari_ini_wib(), NULL::date) AS terisi_hari_ini,\n    GREATEST((kapasitas - fn_terisi_kamar((rs_id)::text, (jenis_kamar)::text, fn_hari_ini_wib(), NULL::date)), 0) AS sisa_hari_ini\n   FROM kuota_kamar k;"
+    },
+    {
+      "viewname": "v_statistik_dashboard",
+      "definition": " SELECT ( SELECT count(*) AS count\n           FROM booking_kamar) AS total_booking,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'menunggu'::text)) AS booking_menunggu,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dikonfirmasi'::text)) AS booking_dikonfirmasi,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dibatalkan'::text)) AS booking_dibatalkan,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE (booking_kamar.created_at >= date_trunc('day'::text, now()))) AS booking_hari_ini,\n    ( SELECT count(*) AS count\n           FROM jadwal_konsultasi\n          WHERE jadwal_konsultasi.aktif) AS jadwal_aktif,\n    ( SELECT count(*) AS count\n           FROM reservasi_konsultasi\n          WHERE ((reservasi_konsultasi.status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying])::text[]))) AS reservasi_aktif,\n    ( SELECT count(*) AS count\n           FROM kuota_kamar) AS kuota_diatur,\n    ( SELECT count(*) AS count\n           FROM admin_users\n          WHERE admin_users.aktif) AS admin_aktif;"
+    }
+  ],
+  "matviews": [],
+  "triggers": [
+    {
+      "table_name": "booking_kamar",
+      "tgname": "trg_booking_validasi",
+      "definition": "CREATE TRIGGER trg_booking_validasi BEFORE INSERT OR UPDATE ON public.booking_kamar FOR EACH ROW EXECUTE FUNCTION fn_booking_validasi()"
+    },
+    {
+      "table_name": "booking_kamar",
+      "tgname": "trg_updated_booking",
+      "definition": "CREATE TRIGGER trg_updated_booking BEFORE UPDATE ON public.booking_kamar FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()"
+    },
+    {
+      "table_name": "booking_kamar",
+      "tgname": "trg_audit_booking",
+      "definition": "CREATE TRIGGER trg_audit_booking AFTER INSERT OR DELETE OR UPDATE ON public.booking_kamar FOR EACH ROW EXECUTE FUNCTION fn_audit('kode_booking')"
+    },
+    {
+      "table_name": "admin_users",
+      "tgname": "trg_updated_admin",
+      "definition": "CREATE TRIGGER trg_updated_admin BEFORE UPDATE ON public.admin_users FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()"
+    },
+    {
+      "table_name": "admin_users",
+      "tgname": "trg_audit_admin",
+      "definition": "CREATE TRIGGER trg_audit_admin AFTER INSERT OR DELETE OR UPDATE ON public.admin_users FOR EACH ROW EXECUTE FUNCTION fn_audit('username')"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "tgname": "trg_jadwal_validasi",
+      "definition": "CREATE TRIGGER trg_jadwal_validasi BEFORE INSERT OR UPDATE ON public.jadwal_konsultasi FOR EACH ROW EXECUTE FUNCTION fn_jadwal_validasi()"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "tgname": "trg_updated_jadwal",
+      "definition": "CREATE TRIGGER trg_updated_jadwal BEFORE UPDATE ON public.jadwal_konsultasi FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()"
+    },
+    {
+      "table_name": "jadwal_konsultasi",
+      "tgname": "trg_audit_jadwal",
+      "definition": "CREATE TRIGGER trg_audit_jadwal AFTER INSERT OR DELETE OR UPDATE ON public.jadwal_konsultasi FOR EACH ROW EXECUTE FUNCTION fn_audit('id')"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "tgname": "trg_updated_reservasi",
+      "definition": "CREATE TRIGGER trg_updated_reservasi BEFORE UPDATE ON public.reservasi_konsultasi FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()"
+    },
+    {
+      "table_name": "reservasi_konsultasi",
+      "tgname": "trg_audit_reservasi",
+      "definition": "CREATE TRIGGER trg_audit_reservasi AFTER INSERT OR DELETE OR UPDATE ON public.reservasi_konsultasi FOR EACH ROW EXECUTE FUNCTION fn_audit('kode_reservasi')"
+    },
+    {
+      "table_name": "kuota_kamar",
+      "tgname": "trg_updated_kuota",
+      "definition": "CREATE TRIGGER trg_updated_kuota BEFORE UPDATE ON public.kuota_kamar FOR EACH ROW EXECUTE FUNCTION fn_set_updated_at()"
+    },
+    {
+      "table_name": "kuota_kamar",
+      "tgname": "trg_audit_kuota",
+      "definition": "CREATE TRIGGER trg_audit_kuota AFTER INSERT OR DELETE OR UPDATE ON public.kuota_kamar FOR EACH ROW EXECUTE FUNCTION fn_audit('rs_id')"
+    }
+  ],
+  "routines": [
+    {
+      "proname": "fn_hari_ini_wib",
+      "prokind": "f",
+      "args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_hari_ini_wib()\n RETURNS date\n LANGUAGE sql\n STABLE\nAS $function$ SELECT (now() AT TIME ZONE 'Asia/Jakarta')::date $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_kapasitas_kamar",
+      "prokind": "f",
+      "args": "p_rs text, p_jenis text",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_kapasitas_kamar(p_rs text, p_jenis text)\n RETURNS integer\n LANGUAGE sql\n STABLE\nAS $function$\n  SELECT COALESCE((SELECT kapasitas FROM kuota_kamar WHERE rs_id = p_rs AND jenis_kamar = p_jenis), 5)\n$function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_terisi_kamar",
+      "prokind": "f",
+      "args": "p_rs text, p_jenis text, p_masuk date, p_keluar date, p_exclude integer",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_terisi_kamar(p_rs text, p_jenis text, p_masuk date, p_keluar date, p_exclude integer DEFAULT NULL::integer)\n RETURNS integer\n LANGUAGE sql\n STABLE\nAS $function$\n  SELECT COALESCE(MAX(t.c), 0)::integer FROM (\n    SELECT g.d::date AS hari, COUNT(b.id) AS c\n    FROM generate_series(p_masuk::timestamp,\n                         LEAST(COALESCE(p_keluar, p_masuk), p_masuk + 365)::timestamp,\n                         interval '1 day') AS g(d)\n    LEFT JOIN booking_kamar b\n      ON b.kode_rs = p_rs AND b.jenis_kamar = p_jenis AND b.status <> 'dibatalkan'\n     AND (p_exclude IS NULL OR b.id <> p_exclude)\n     AND g.d::date BETWEEN b.tanggal_masuk AND COALESCE(b.tanggal_keluar, b.tanggal_masuk)\n    GROUP BY g.d\n  ) t\n$function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_sisa_kamar",
+      "prokind": "f",
+      "args": "p_rs text, p_jenis text, p_masuk date, p_keluar date, p_exclude integer",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_sisa_kamar(p_rs text, p_jenis text, p_masuk date, p_keluar date, p_exclude integer DEFAULT NULL::integer)\n RETURNS integer\n LANGUAGE sql\n STABLE\nAS $function$\n  SELECT GREATEST(fn_kapasitas_kamar(p_rs, p_jenis) - fn_terisi_kamar(p_rs, p_jenis, p_masuk, p_keluar, p_exclude), 0)\n$function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "sp_buat_booking",
+      "prokind": "f",
+      "args": "p_kode text, p_rs text, p_pasien text, p_telp text, p_masuk date, p_keluar date, p_jenis text, p_catatan text",
+      "definition": "CREATE OR REPLACE FUNCTION public.sp_buat_booking(p_kode text, p_rs text, p_pasien text, p_telp text, p_masuk date, p_keluar date, p_jenis text, p_catatan text)\n RETURNS integer\n LANGUAGE plpgsql\nAS $function$\nDECLARE v_id integer;\nBEGIN\n  PERFORM pg_advisory_xact_lock(hashtextextended('booking:' || p_rs || ':' || p_jenis, 0));\n  IF fn_sisa_kamar(p_rs, p_jenis, p_masuk, p_keluar, NULL) <= 0 THEN\n    RAISE EXCEPTION 'Kamar % penuh pada periode yang dipilih', p_jenis USING ERRCODE = 'CS409';\n  END IF;\n  INSERT INTO booking_kamar (kode_booking, kode_rs, nama_pasien, no_telp, tanggal_masuk, tanggal_keluar, jenis_kamar, catatan)\n  VALUES (p_kode, p_rs, p_pasien, p_telp, p_masuk, p_keluar, p_jenis, p_catatan)\n  RETURNING id INTO v_id;\n  RETURN v_id;\nEND $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_sisa_kuota_konsultasi",
+      "prokind": "f",
+      "args": "p_jadwal integer, p_tanggal date",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_sisa_kuota_konsultasi(p_jadwal integer, p_tanggal date)\n RETURNS integer\n LANGUAGE sql\n STABLE\nAS $function$\n  SELECT GREATEST(j.kuota_per_sesi - (\n           SELECT COUNT(*) FROM reservasi_konsultasi r\n           WHERE r.jadwal_id = j.id AND r.tanggal = p_tanggal AND r.status <> 'dibatalkan'\n         )::integer, 0)\n  FROM jadwal_konsultasi j WHERE j.id = p_jadwal\n$function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "sp_buat_reservasi_konsultasi",
+      "prokind": "f",
+      "args": "p_kode text, p_jadwal integer, p_pasien text, p_telp text, p_tanggal date, p_keluhan text, p_idem text",
+      "definition": "CREATE OR REPLACE FUNCTION public.sp_buat_reservasi_konsultasi(p_kode text, p_jadwal integer, p_pasien text, p_telp text, p_tanggal date, p_keluhan text, p_idem text)\n RETURNS integer\n LANGUAGE plpgsql\nAS $function$\nDECLARE\n  j jadwal_konsultasi%ROWTYPE;\n  v_id integer;\n  v_sekarang timestamp := (now() AT TIME ZONE 'Asia/Jakarta');\nBEGIN\n  PERFORM pg_advisory_xact_lock(hashtextextended('konsultasi:' || p_jadwal || ':' || p_tanggal, 0));\n  SELECT * INTO j FROM jadwal_konsultasi WHERE id = p_jadwal AND aktif;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Jadwal konsultasi tidak ditemukan atau tidak aktif' USING ERRCODE = 'CS404';\n  END IF;\n  IF EXTRACT(ISODOW FROM p_tanggal)::integer <> j.hari THEN\n    RAISE EXCEPTION 'Tanggal tidak sesuai hari praktik dokter' USING ERRCODE = 'CS422';\n  END IF;\n  IF p_tanggal < v_sekarang::date OR (p_tanggal = v_sekarang::date AND v_sekarang::time >= j.jam_selesai) THEN\n    RAISE EXCEPTION 'Sesi konsultasi sudah berakhir atau tanggal sudah lewat' USING ERRCODE = 'CS422';\n  END IF;\n  IF fn_sisa_kuota_konsultasi(p_jadwal, p_tanggal) <= 0 THEN\n    RAISE EXCEPTION 'Kuota sesi konsultasi pada tanggal tersebut sudah penuh' USING ERRCODE = 'CS409';\n  END IF;\n  INSERT INTO reservasi_konsultasi (kode_reservasi, jadwal_id, rs_id, nama_pasien, no_telp, tanggal, keluhan, idempotency_key)\n  VALUES (p_kode, j.id, j.rs_id, p_pasien, p_telp, p_tanggal, p_keluhan, p_idem)\n  RETURNING id INTO v_id;\n  RETURN v_id;\nEND $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_set_updated_at",
+      "prokind": "f",
+      "args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_set_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$ BEGIN NEW.updated_at := NOW(); RETURN NEW; END $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_audit",
+      "prokind": "f",
+      "args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_audit()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\nDECLARE\n  v_old jsonb; v_new jsonb; v_actor text;\nBEGIN\n  v_actor := COALESCE(NULLIF(current_setting('app.aktor', true), ''), 'system');\n  IF TG_OP IN ('UPDATE', 'DELETE') THEN v_old := to_jsonb(OLD) - 'password_hash'; END IF;\n  IF TG_OP IN ('INSERT', 'UPDATE') THEN v_new := to_jsonb(NEW) - 'password_hash'; END IF;\n  INSERT INTO audit_log (aktor, aksi, tabel, record_id, data_lama, data_baru)\n  VALUES (v_actor, TG_OP, TG_TABLE_NAME, COALESCE(v_new, v_old) ->> TG_ARGV[0], v_old, v_new);\n  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;\n  RETURN NEW;\nEND $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_booking_validasi",
+      "prokind": "f",
+      "args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_booking_validasi()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\nBEGIN\n  IF NEW.tanggal_keluar IS NOT NULL AND NEW.tanggal_keluar < NEW.tanggal_masuk THEN\n    RAISE EXCEPTION 'tanggal_keluar tidak boleh sebelum tanggal_masuk' USING ERRCODE = 'CS422';\n  END IF;\n  IF TG_OP = 'UPDATE' AND OLD.status = 'dibatalkan' AND NEW.status <> 'dibatalkan' THEN\n    RAISE EXCEPTION 'Booking yang sudah dibatalkan tidak dapat diaktifkan kembali' USING ERRCODE = 'CS422';\n  END IF;\n  RETURN NEW;\nEND $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    },
+    {
+      "proname": "fn_jadwal_validasi",
+      "prokind": "f",
+      "args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.fn_jadwal_validasi()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\nBEGIN\n  IF NEW.aktif AND EXISTS (\n    SELECT 1 FROM jadwal_konsultasi o\n    WHERE o.rs_id = NEW.rs_id AND o.nama_dokter = NEW.nama_dokter AND o.hari = NEW.hari AND o.aktif\n      AND o.id IS DISTINCT FROM NEW.id\n      AND o.jam_mulai < NEW.jam_selesai AND NEW.jam_mulai < o.jam_selesai\n  ) THEN\n    RAISE EXCEPTION 'Jadwal dokter bentrok dengan jadwal lain di hari yang sama' USING ERRCODE = 'CS409';\n  END IF;\n  RETURN NEW;\nEND $function$\n",
+      "prosecdef": false,
+      "proacl": null
+    }
+  ],
+  "sequences": [
+    {
+      "sequencename": "provinsi_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "kabupaten_kota_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "rumah_sakit_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "booking_kamar_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "admin_users_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "jadwal_konsultasi_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "reservasi_konsultasi_id_seq",
+      "data_type": "integer",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "cycle": false
+    },
+    {
+      "sequencename": "audit_log_id_seq",
+      "data_type": "bigint",
+      "start_value": 1,
+      "min_value": 1,
+      "max_value": 9223372036854775807,
+      "increment_by": 1,
+      "cycle": false
+    }
+  ],
+  "roles": [
+    {
+      "rolname": "carisehat_viewer",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "hospital_admin",
+      "rolsuper": true,
+      "rolinherit": true,
+      "rolcreaterole": true,
+      "rolcreatedb": true,
+      "rolcanlogin": true,
+      "rolbypassrls": true
+    },
+    {
+      "rolname": "pg_checkpoint",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_create_subscription",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_database_owner",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_execute_server_program",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_maintain",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_monitor",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_read_all_data",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_read_all_settings",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_read_all_stats",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_read_server_files",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_signal_backend",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_stat_scan_tables",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_use_reserved_connections",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_write_all_data",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "pg_write_server_files",
+      "rolsuper": false,
+      "rolinherit": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "rolsuper": false,
+      "rolinherit": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolcanlogin": false,
+      "rolbypassrls": false
+    }
+  ],
+  "memberships": [
+    {
+      "role": "pg_read_all_settings",
+      "member": "pg_monitor"
+    },
+    {
+      "role": "pg_read_all_stats",
+      "member": "pg_monitor"
+    },
+    {
+      "role": "pg_stat_scan_tables",
+      "member": "pg_monitor"
+    }
+  ],
+  "grants": [
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "provinsi",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kabupaten_kota",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "rumah_sakit",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_idempotency",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "schema_migrations",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "booking_kamar",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "roles",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "role_permissions",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_users",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "admin_sessions",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "jadwal_konsultasi",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "reservasi_konsultasi",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "audit_log",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "kuota_kamar",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "carisehat_viewer",
+      "table_name": "v_ringkasan_booking_per_rs",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "carisehat_viewer",
+      "table_name": "v_okupansi_kamar",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "INSERT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "SELECT"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "DELETE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "TRUNCATE"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "REFERENCES"
+    },
+    {
+      "grantee": "hospital_admin",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "TRIGGER"
+    },
+    {
+      "grantee": "carisehat_viewer",
+      "table_name": "v_statistik_dashboard",
+      "privilege_type": "SELECT"
+    }
+  ],
+  "privileges": [
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "admin_sessions",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "admin_users",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "audit_log",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "booking_idempotency",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "booking_kamar",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "jadwal_konsultasi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "kabupaten_kota",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "kuota_kamar",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "provinsi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "reservasi_konsultasi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "role_permissions",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "roles",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "rumah_sakit",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "schema_migrations",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "v_okupansi_kamar",
+      "sel": true,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "v_ringkasan_booking_per_rs",
+      "sel": true,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "carisehat_viewer",
+      "relname": "v_statistik_dashboard",
+      "sel": true,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "admin_sessions",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "admin_users",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "audit_log",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "booking_idempotency",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "booking_kamar",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "jadwal_konsultasi",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "kabupaten_kota",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "kuota_kamar",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "provinsi",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "reservasi_konsultasi",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "role_permissions",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "roles",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "rumah_sakit",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "schema_migrations",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "v_okupansi_kamar",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "v_ringkasan_booking_per_rs",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "hospital_admin",
+      "relname": "v_statistik_dashboard",
+      "sel": true,
+      "ins": true,
+      "upd": true,
+      "del": true
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "admin_sessions",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "admin_users",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "audit_log",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "booking_idempotency",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "booking_kamar",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "jadwal_konsultasi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "kabupaten_kota",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "kuota_kamar",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "provinsi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "reservasi_konsultasi",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "role_permissions",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "roles",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "rumah_sakit",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "schema_migrations",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "v_okupansi_kamar",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "v_ringkasan_booking_per_rs",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    },
+    {
+      "rolname": "phase1e_test_runtime",
+      "relname": "v_statistik_dashboard",
+      "sel": false,
+      "ins": false,
+      "upd": false,
+      "del": false
+    }
+  ],
+  "database_acl": [
+    {
+      "datname": "carisehat",
+      "datacl": null
+    }
+  ],
+  "schema_acl": [
+    {
+      "nspname": "public",
+      "nspacl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner}"
+    }
+  ],
+  "policies": [],
+  "migrations": [
+    {
+      "version": "003_admin_core",
+      "applied_at": "2026-11-23 07:09:17.687549+00:00"
+    }
+  ],
+  "queries": {
+    "Q1": {
+      "sql": "SELECT * FROM v_ringkasan_booking_per_rs ORDER BY total DESC, rs_id LIMIT 5",
+      "rows": [
+        {
+          "rs_id": "rs-042",
+          "total": 1,
+          "menunggu": 1,
+          "dikonfirmasi": 0,
+          "dibatalkan": 0
+        }
+      ]
+    },
+    "Q2": {
+      "sql": "SELECT jenis_kamar, COUNT(*) AS total FROM booking_kamar WHERE status <> 'dibatalkan' GROUP BY jenis_kamar ORDER BY total DESC",
+      "rows": [
+        {
+          "jenis_kamar": "Kelas I",
+          "total": 1
+        }
+      ]
+    },
+    "Q3": {
+      "sql": "SELECT * FROM v_statistik_dashboard",
+      "rows": [
+        {
+          "total_booking": 1,
+          "booking_menunggu": 1,
+          "booking_dikonfirmasi": 0,
+          "booking_dibatalkan": 0,
+          "booking_hari_ini": 0,
+          "jadwal_aktif": 0,
+          "reservasi_aktif": 0,
+          "kuota_diatur": 0,
+          "admin_aktif": 1
+        }
+      ]
+    },
+    "Q4": {
+      "sql": "SELECT * FROM v_okupansi_kamar ORDER BY sisa_hari_ini, rs_id LIMIT 6",
+      "rows": []
+    },
+    "Q5": {
+      "sql": "WITH rekap AS (SELECT j.rs_id,j.spesialisasi,COUNT(r.id) AS total FROM jadwal_konsultasi j LEFT JOIN reservasi_konsultasi r ON r.jadwal_id=j.id AND r.status <> 'dibatalkan' GROUP BY j.rs_id,j.spesialisasi) SELECT *,DENSE_RANK() OVER (ORDER BY total DESC) AS peringkat FROM rekap ORDER BY peringkat,rs_id,spesialisasi",
+      "rows": []
+    }
+  }
+}

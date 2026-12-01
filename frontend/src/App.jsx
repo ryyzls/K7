@@ -6,8 +6,11 @@ import Toasts from './components/Toasts';
 import ChatWidget from './components/ChatWidget';
 import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
+import DashboardPage from './pages/DashboardPage';
+import RankingPage from './pages/RankingPage';
 import DetailPage from './pages/DetailPage';
 import MapPage from './pages/MapPage';
+import AnimatedAIChatPreview from './pages/AnimatedAIChatPreview';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -52,6 +55,9 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isPreview = pathname === '/preview/animated-ai-chat';
+
   return (
     <AppProvider>
       <ScrollToTop />
@@ -63,11 +69,14 @@ export default function App() {
         <Route path="/peta" element={<MapPage />} />
         <Route path="/peta-rs" element={<MapPage />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/peringkat" element={<RankingPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/preview/animated-ai-chat" element={<AnimatedAIChatPreview />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <LoginModal />
-      <Toasts />
-      <ChatWidget />
+      {!isPreview && <LoginModal />}
+      {!isPreview && <Toasts />}
+      {!isPreview && <ChatWidget />}
     </AppProvider>
   );
 }

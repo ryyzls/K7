@@ -1,0 +1,128 @@
+erDiagram
+  admin_users ||--o{ admin_sessions : "user_id"
+  roles ||--o{ admin_users : "role_kode"
+  booking_kamar |o--o{ booking_idempotency : "booking_id"
+  provinsi ||--o{ kabupaten_kota : "id_provinsi"
+  jadwal_konsultasi ||--o{ reservasi_konsultasi : "jadwal_id"
+  roles ||--o{ role_permissions : "role_kode"
+  kabupaten_kota ||--o{ rumah_sakit : "id_kabkota"
+  admin_sessions {
+    bpchar token_hash PK
+    int4 user_id FK
+    timestamptz created_at
+    timestamptz expires_at
+  }
+  admin_users {
+    int4 id PK
+    varchar username UK
+    text password_hash
+    varchar nama_lengkap
+    varchar role_kode FK
+    bool aktif
+    int4 failed_attempts
+    timestamptz locked_until
+    timestamptz last_login
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  audit_log {
+    int8 id PK
+    timestamptz waktu
+    varchar aktor
+    varchar aksi
+    varchar tabel
+    text record_id
+    jsonb data_lama
+    jsonb data_baru
+  }
+  booking_idempotency {
+    varchar scope PK
+    bpchar key_hash PK
+    bpchar payload_hash
+    int4 booking_id FK
+  }
+  booking_kamar {
+    int4 id PK
+    varchar kode_booking UK
+    varchar kode_rs
+    varchar nama_rs
+    varchar nama_pasien
+    varchar no_telp
+    date tanggal_masuk
+    date tanggal_keluar
+    varchar jenis_kamar
+    varchar catatan
+    varchar status
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  jadwal_konsultasi {
+    int4 id PK
+    varchar rs_id
+    varchar nama_dokter
+    varchar spesialisasi
+    int2 hari
+    time jam_mulai
+    time jam_selesai
+    int4 kuota_per_sesi
+    bool aktif
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  kabupaten_kota {
+    int4 id PK
+    int4 id_provinsi FK,UK
+    varchar nama UK
+    varchar jenis
+  }
+  kuota_kamar {
+    varchar rs_id PK
+    varchar jenis_kamar PK
+    int4 kapasitas
+    timestamptz updated_at
+  }
+  provinsi {
+    int4 id PK
+    varchar nama UK
+  }
+  reservasi_konsultasi {
+    int4 id PK
+    varchar kode_reservasi UK
+    int4 jadwal_id FK
+    varchar rs_id
+    varchar nama_pasien
+    varchar no_telp
+    date tanggal
+    text keluhan
+    varchar status
+    varchar idempotency_key UK
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  role_permissions {
+    varchar role_kode PK,FK
+    varchar permission PK
+  }
+  roles {
+    varchar kode PK
+    text deskripsi
+  }
+  rumah_sakit {
+    int4 id PK
+    varchar kode_rs UK
+    int4 id_kabkota FK
+    varchar nama
+    varchar jenis
+    bpchar kelas
+    text alamat
+    varchar telepon
+    varchar website
+    numeric latitude
+    numeric longitude
+    varchar status
+  }
+  schema_migrations {
+    text version PK
+    timestamptz applied_at
+  }
+

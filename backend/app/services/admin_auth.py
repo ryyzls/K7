@@ -60,13 +60,37 @@ def ensure_default_admin() -> None:
     log.warning("Akun admin awal dibuat: username=%s (segera ganti password di menu Pengguna).", settings.admin_username)
 
 
+def ensure_demo_operator() -> None:
+    """Buat akun demo ber-role 'operator' (idempotent: dilewati bila username sudah ada).
+
+    Operator hanya mendapat permission dari role_permissions (booking, kuota kamar,
+    jadwal, reservasi/poliklinik); tidak bisa mengelola pengguna, hapus data, atau audit log.
+    """
+    if not settings.demo_operator_enabled:
+        return
+    with engine.begin() as conn:
+        created = conn.execute(
+            text(
+                "INSERT INTO admin_users (username, password_hash, nama_lengkap, role_kode) "
+                "SELECT :u, :p, 'Operator Demo', 'operator' "
+                "WHERE EXISTS (SELECT 1 FROM roles WHERE kode = 'operator') "
+                "ON CONFLICT (username) DO NOTHING RETURNING id"
+            ),
+            {"u": settings.operator_username, "p": hash_password(settings.operator_password)},
+        ).scalar()
+    if created:
+        log.warning("Akun demo operator dibuat: username=%s", settings.operator_username)
+
+
 def current_admin(authorization: str = Header(default=""), db: Session = Depends(get_db)) -> dict:
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token.strip():
         raise HTTPException(401, "Login admin diperlukan", headers={"WWW-Authenticate": "Bearer"})
+    # Kolom scoped_rs_id sudah ditambahkan oleh migrasi 005_least_privilege.up.sql
+    # Blok ALTER TABLE runtime dihapus agar runtime tidak membutuhkan privilege DDL.
     row = db.execute(
         text(
-            "SELECT u.id, u.username, u.nama_lengkap, u.role_kode "
+            "SELECT u.id, u.username, u.nama_lengkap, u.role_kode, u.scoped_rs_id "
             "FROM admin_sessions s JOIN admin_users u ON u.id = s.user_id "
             "WHERE s.token_hash = :h AND s.expires_at > now() AND u.aktif"
         ),
@@ -77,7 +101,9 @@ def current_admin(authorization: str = Header(default=""), db: Session = Depends
     perms = db.execute(
         text("SELECT permission FROM role_permissions WHERE role_kode = :r"), {"r": row["role_kode"]}
     ).scalars().all()
-    return {**dict(row), "permissions": set(perms)}
+    user_dict = {**dict(row), "permissions": set(perms)}
+    set_rls_context(db, user_dict)
+    return user_dict
 
 
 def require_perm(permission: str):
@@ -89,6 +115,22 @@ def require_perm(permission: str):
     return dependency
 
 
+def set_rls_context(db: Session, user: dict) -> None:
+    """Set konteks RLS transaction-local dari identitas admin terautentikasi."""
+    scoped = (user.get("scoped_rs_id") or "").strip()
+    role_kode = (user.get("role_kode") or "").strip()
+    if scoped:
+        db.execute(
+            text("SELECT set_config('app.rls_mode', 'operator', true), set_config('app.rls_rs_id', :rs, true)"),
+            {"rs": scoped},
+        )
+    elif role_kode == "superadmin" or not scoped:
+        db.execute(
+            text("SELECT set_config('app.rls_mode', 'admin_all', true), set_config('app.rls_rs_id', '', true)")
+        )
+
+
 def set_actor(db: Session, user: dict) -> None:
-    """Catat pelaku perubahan agar trigger audit_log mengisinya (berlaku per transaksi)."""
+    """Catat pelaku perubahan dan pastikan konteks RLS aktif dalam transaksi."""
     db.execute(text("SELECT set_config('app.aktor', :a, true)"), {"a": user["username"]})
+    set_rls_context(db, user)

@@ -1,0 +1,11 @@
+# Analisis Query SQL Lanjutan — CariSehat
+
+Analisis mencakup 3 query utama pada laporan PDF dan 2 query analitik dari migrasi `004` (`v_okupansi_poliklinik`, `v_ringkasan_aktivitas_user`).
+
+| # | Pertanyaan Bisnis | Lokasi Kode / Sumber | Konsep MSBD | Status Eksekusi & Catatan Kritis |
+|---|---|---|---|---|
+| **Q1** | Tren pemesanan kamar & reservasi poliklinik 7 hari terakhir | PDF Bab 3.3.1 (hal. 10); mirip dengan `docs/MSBD_ADVANCED_QUERIES.sql` | CTE (`WITH days`), `generate_series`, Correlated Subquery, `COUNT`, `ORDER BY` | **Query valid** secara sintaks PostgreSQL. Angka di Tabel 3.2 PDF (22–24 Nov 2026: 0/2, 5/9, 4/11) adalah data ilustrasi/snapshot historis saat penulisan laporan, bukan hasil `seed_msbd.py` saat ini. |
+| **Q2** | RS & jenis kamar dengan tingkat keterisian >= 85% | PDF Bab 3.3.2 (hal. 10) menggunakan `v_okupansi_kamar` (`003` L355) | View, `ROUND`, `NULLIF`, `::numeric`, `ORDER BY` | **Query valid**. Namun Tabel 3.3 PDF memakai ID `rs-1275014` & `rs-1275036`, sedangkan dataset RDF/Fuseki CariSehat memakai `rs-001`..`rs-206`. Pada `2228ce44` pra-seed, `v_okupansi_kamar` mengembalikan 0 baris karena `kuota_kamar` kosong. |
+| **Q3** | Peringkat RS berdasarkan rata-rata rating & jumlah ulasan disetujui | PDF Bab 3.3.3 (hal. 11) & `v_peringkat_rs` (`004` L302) + `poliklinik_ulasan.py` | `GROUP BY`, `COUNT`, `AVG`, Window Function `RANK()` / `DENSE_RANK()`, `HAVING` | **Query valid** & diimplementasikan penuh di `v_peringkat_rs` (`004`). Sama seperti Q2, Tabel 3.4 PDF memakai ID ilustrasi `rs-1275014` & `rs-1275025`, sedangkan `seed_msbd.py` mengisi ulasan pada `rs-001`..`rs-004`. |
+| **Q4** | Okupansi harian & pemakaian kuota per unit poliklinik | `v_okupansi_poliklinik` (`004` L280) & `admin.py` | Multi-table `LEFT JOIN` (`poliklinik` -> `jadwal_konsultasi` -> `reservasi_konsultasi`), `COUNT FILTER (WHERE ...)`, `ROUND`, `NULLIF` | Tersedia di migrasi `004`; eksekusi live **BELUM DIUJI** karena `backend` belum di-restart setelah integrasi `004`. |
+| **Q5** | Ringkasan aktivitas pasien (total booking, reservasi poli, favorit, ulasan) | `v_ringkasan_aktivitas_user` (`004` L331) | Scalar Subquery per pengguna, `LEFT JOIN` agregasi | Tersedia di migrasi `004`; halaman `DashboardPage.jsx` memakai `auth_pasien.py` (`/api/pasien/dashboard`). |

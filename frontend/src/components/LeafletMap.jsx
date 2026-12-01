@@ -16,24 +16,52 @@ export function translateInstruction(text) {
     .replace(/^Head\s+east/i, 'Mulai ke arah timur')
     .replace(/^Head\s+west/i, 'Mulai ke arah barat')
     .replace(/^Head/i, 'Mulai perjalanan')
-    .replace(/^Turn\s+sharp\s+right/i, 'Belok kanan tajam')
-    .replace(/^Turn\s+sharp\s+left/i, 'Belok kiri tajam')
-    .replace(/^Turn\s+slight\s+right/i, 'Serong kanan')
-    .replace(/^Turn\s+slight\s+left/i, 'Serong kiri')
-    .replace(/^Turn\s+right/i, 'Belok kanan')
-    .replace(/^Turn\s+left/i, 'Belok kiri')
-    .replace(/^Make\s+a\s+U-turn/i, 'Putar balik')
-    .replace(/^Continue/i, 'Lurus terus')
-    .replace(/^Keep\s+right/i, 'Tetap di lajur kanan')
-    .replace(/^Keep\s+left/i, 'Tetap di lajur kiri')
-    .replace(/\bonto\b/gi, 'ke')
-    .replace(/\bon\b/gi, 'di')
     .replace(/You have arrived at your destination/gi, 'Anda telah tiba di tujuan')
     .replace(/Destination reached/gi, 'Anda telah tiba di tujuan')
+    .replace(/\b(?:on|at|to)\s+the\s+left\b/gi, 'di sebelah kiri')
+    .replace(/\b(?:on|at|to)\s+the\s+right\b/gi, 'di sebelah kanan')
+    .replace(/\bthe\s+left\b/gi, 'sebelah kiri')
+    .replace(/\bthe\s+right\b/gi, 'sebelah kanan')
+    .replace(/\bTurn\s+sharp\s+right\b/gi, 'Belok kanan tajam')
+    .replace(/\bTurn\s+sharp\s+left\b/gi, 'Belok kiri tajam')
+    .replace(/\bTurn\s+slight\s+right\b/gi, 'Serong kanan')
+    .replace(/\bTurn\s+slight\s+left\b/gi, 'Serong kiri')
+    .replace(/\bTurn\s+right\b/gi, 'Belok kanan')
+    .replace(/\bTurn\s+left\b/gi, 'Belok kiri')
+    .replace(/\bMake\s+a\s+U-turn\b/gi, 'Putar balik')
+    .replace(/\bKeep\s+right\b/gi, 'Tetap di lajur kanan')
+    .replace(/\bKeep\s+left\b/gi, 'Tetap di lajur kiri')
+    .replace(/^Continue\b/i, 'Lurus terus')
     .replace(/Take the (\d+)[a-z]* exit/gi, 'Ambil jalan keluar ke-$1')
     .replace(/At the roundabout/gi, 'Di bundaran')
-    .replace(/\s+towards\s+/gi, ' menuju ')
-    .replace(/\s+to\s+/gi, ' ke ');
+    .replace(/\band\s+continue\b/gi, 'dan lanjutkan')
+    .replace(/\bslight\s+right\b/gi, 'serong kanan')
+    .replace(/\bslight\s+left\b/gi, 'serong kiri')
+    .replace(/\bsharp\s+right\b/gi, 'belok kanan tajam')
+    .replace(/\bsharp\s+left\b/gi, 'belok kiri tajam')
+    .replace(/\bnorthwest\b/gi, 'barat laut')
+    .replace(/\bnortheast\b/gi, 'timur laut')
+    .replace(/\bsouthwest\b/gi, 'barat daya')
+    .replace(/\bsoutheast\b/gi, 'tenggara')
+    .replace(/\bnorth\b/gi, 'utara')
+    .replace(/\bsouth\b/gi, 'selatan')
+    .replace(/\beast\b/gi, 'timur')
+    .replace(/\bwest\b/gi, 'barat')
+    .replace(/\btowards\b/gi, 'menuju')
+    .replace(/\bonto\b/gi, 'ke')
+    .replace(/\binto\b/gi, 'ke')
+    .replace(/\balong\b/gi, 'sepanjang')
+    .replace(/\bvia\b/gi, 'melalui')
+    .replace(/\bcontinue\b/gi, 'lanjutkan')
+    .replace(/\buturn\b/gi, 'putar balik')
+    .replace(/\bstraight\b/gi, 'lurus')
+    .replace(/\bright\b/gi, 'kanan')
+    .replace(/\bleft\b/gi, 'kiri')
+    .replace(/\bexit\b/gi, 'keluar')
+    .replace(/\band\b/gi, 'dan')
+    .replace(/\bon\b/gi, 'di')
+    .replace(/\bto\b/gi, 'ke')
+    .replace(/\bat\b/gi, 'di');
 }
 
 export function getUserPosition({ timeout = 10000 } = {}) {
@@ -180,13 +208,13 @@ export default function LeafletMap({
       attribution: '&copy; <a href="https://maps.google.com">Google Maps</a>',
     });
 
-    // Set Google Maps as active layer by default to prevent white/blank tile dropouts
-    gmRoadLayer.addTo(map);
+    // Set OpenStreetMap as active layer by default (persyaratan Web Semantik)
+    osmLayer.addTo(map);
 
     const baseMaps = {
-      'Google Maps': gmRoadLayer,
-      'Peta Voyager': cartoLayer,
       'OpenStreetMap': osmLayer,
+      'Peta Voyager': cartoLayer,
+      'Google Maps': gmRoadLayer,
       'Google Satelit': gmSatLayer,
     };
 
@@ -349,7 +377,8 @@ export default function LeafletMap({
               SlightRight: ['Serong kanan', ' ke {road}'],
               Right: ['Belok kanan', ' ke {road}'],
               SharpRight: ['Belok kanan tajam', ' ke {road}'],
-              TurnAround: ['Putar balik'],
+              TurnAround: ['Putar balik', ' dan lanjutkan di {road}'],
+              Uturn: ['Putar balik', ' dan lanjutkan di {road}'],
               SharpLeft: ['Belok kiri tajam', ' ke {road}'],
               Left: ['Belok kiri', ' ke {road}'],
               SlightLeft: ['Serong kiri', ' ke {road}'],

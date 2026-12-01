@@ -1,0 +1,44 @@
+{
+  "audit_date": "2026-11-28",
+  "branch": "feat/integrasi-msbd-ws",
+  "head_commit": "2228ce44dd5565d2719df0b6c371689610fe52dd",
+  "report_commit": "9f7db1c0b124432dce2dda3aa5201c5e5d197fd8",
+  "environment_limitations": {
+    "docker_pipe_in_sandbox": "BLOCKED (Access denied to npipe:////./pipe/docker_engine)",
+    "localhost_8000_in_sandbox": "BLOCKED (network isolation)",
+    "backend_restart_needed": true
+  },
+  "schema_counts": {
+    "tables_total_code": 20,
+    "tables_active_msbd": 16,
+    "tables_legacy_empty": 3,
+    "tables_migration_meta": 1,
+    "views": 6,
+    "functions": 12,
+    "procedures": 1,
+    "triggers": 17,
+    "rls_policies": 0
+  },
+  "historical_live_evidence_2228ce44": {
+    "backup_restore": "PASS (14 tables, 3 views, 0.21s dump, 0.161s restore)",
+    "concurrency_2workers_room": "PASS (worker1 commit 0.706s, worker2 CS409 rollback 0.708s)",
+    "rollback_on_error": "PASS (booking_absent=true, audit_unchanged=true)",
+    "admin_quota_drop_under_occupancy": "FAIL (capacity=0 while occupied=1)",
+    "admin_reactivate_cancelled_reservasi": "FAIL (capacity=1 while active=2)"
+  },
+  "post_004_integration_tests": {
+    "frontend_build": "PASS (npm run build -> dist/assets/index-CXl5bmFX.js)",
+    "live_004_endpoints": "BLOCKED (requires docker compose restart backend outside sandbox)"
+  },
+  "internal_msbd_score_estimate": {
+    "note": "Internal audit weights (not official lecturer rubric)",
+    "design_integrity_15": 11.5,
+    "sql_objects_20": 17.5,
+    "transactions_concurrency_20": 14.0,
+    "security_15": 10.5,
+    "performance_10": 6.5,
+    "backup_restore_10": 6.5,
+    "integration_readiness_10": 6.5,
+    "total_100": 73.0
+  }
+}

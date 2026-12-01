@@ -207,6 +207,22 @@ async def snapshot():
                 add("toba", "region", region)
             if "Labuhan Batu" in region:
                 add(short.lower().replace("labuhan batu", "labuhanbatu"), "region", region)
+        for cap_alias, cap_region in {
+            "tarutung": "Kab. Tapanuli Utara",
+            "balige": "Kab. Toba Samosir",
+            "kisaran": "Kab. Asahan",
+            "stabat": "Kab. Langkat",
+            "kabanjahe": "Kab. Karo",
+            "berastagi": "Kab. Karo",
+            "sidikalang": "Kab. Dairi",
+            "lubuk pakam": "Kab. Deli Serdang",
+            "rantauprapat": "Kab. Labuhan Batu",
+            "rantau prapat": "Kab. Labuhan Batu",
+            "pangururan": "Kab. Samosir",
+            "panyabungan": "Kab. Mandailing Natal",
+            "doloksanggul": "Kab. Humbang Hasundutan",
+        }.items():
+            add(cap_alias, "region", cap_region)
         add("kepulauan nias", "region_group", "kepulauan_nias")
 
         # Services & Specialties (SIRS + Curated 16 + SKOS altLabels)
@@ -548,12 +564,18 @@ def parse(q: str, snap: dict):
     for i, a in enumerate(atoms):
         gap = text[atoms[i - 1].end if i else 0 : a.start]
         neg = bool(re.search(r"\b(bukan|tanpa|selain|not)\b", gap))
-        if neg and a.field in ("service", "facility", "concept", "hours"):
+        if neg and a.field == "facility" and a.value.lower() in ("icu", "nicu", "picu", "hcu", "iccu"):
+            notices.append(
+                f"Berdasarkan Open World Assumption, pencarian 'tanpa {a.value}' hanya mencocokkan bukti eksplisit kapasitas {a.value} = 0; rumah sakit dengan status {a.value} belum tercatat tidak disimpulkan tidak memiliki {a.value}."
+            )
+            node = ("not", ("atom", a))
+        elif neg and a.field in ("service", "facility", "concept", "hours"):
             notices.append("Data yang tidak tercatat bukan bukti layanan tidak tersedia. Pencarian negatif layanan belum didukung.")
             return ("none",), atoms, corrections, notices, []
-        node: tuple = ("atom", a)
-        if neg:
-            node = ("not", node)
+        else:
+            node: tuple = ("atom", a)
+            if neg:
+                node = ("not", node)
         if i:
             operators.append("or" if re.search(r"\b(atau|or)\b", gap) else "and")
         nodes.append(node)
@@ -722,6 +744,20 @@ def compile_tree(tree, snap: dict, scores: dict, counter: list[int]) -> str:
         counter[0] += 1
         return atom_expr(tree[1], counter[0], snap)
     if op == "not":
+        if tree[1][0] == "atom" and tree[1][1].field == "facility" and tree[1][1].value.lower() in ("icu", "nicu", "picu", "hcu", "iccu"):
+            counter[0] += 1
+            suf = str(counter[0])
+            low = tree[1][1].value.lower()
+            keys = [low + "_dengan_ventilator", low + "_tanpa_ventilator"] if low in ["icu", "nicu", "picu"] else [low]
+            values = " ".join(lit(k) for k in keys)
+            return (
+                f"(EXISTS {{ GRAPH <{F}> {{ ?rs hf:fasilitasKritis ?fneg{suf} . "
+                f"?fneg{suf} <{CS.jenisFasilitas}> ?kneg{suf}; <{CS.kapasitasTerlapor}> ?capneg{suf} . "
+                f"VALUES ?kneg{suf} {{ {values} }} FILTER(?capneg{suf} = 0) }} }} && "
+                f"!EXISTS {{ GRAPH <{F}> {{ ?rs hf:fasilitasKritis ?fpos{suf} . "
+                f"?fpos{suf} <{CS.jenisFasilitas}> ?kpos{suf}; <{CS.kapasitasTerlapor}> ?cappos{suf} . "
+                f"VALUES ?kpos{suf} {{ {values} }} FILTER(?cappos{suf} > 0) }} }})"
+            )
         return "!(" + compile_tree(tree[1], snap, scores, counter) + ")"
     if op in ("and", "or"):
         return (

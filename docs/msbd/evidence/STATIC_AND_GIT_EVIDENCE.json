@@ -1,0 +1,24 @@
+{
+  "audit_timestamp": "2026-11-28T18:50:00+07:00",
+  "active_branch": "feat/integrasi-msbd-ws",
+  "base_commit_main": "2228ce44dd5565d2719df0b6c371689610fe52dd",
+  "pdf_report_commit": "9f7db1c0b124432dce2dda3aa5201c5e5d197fd8",
+  "msbd_branch_head": "070a8909719210928cbcf1cc1b50f47e317a2b8e",
+  "pdf_claims_summary": {
+    "total": 20,
+    "verified": 7,
+    "updated": 2,
+    "partial": 4,
+    "mismatch": 6,
+    "not_reproducible": 1,
+    "strict_compliance_pct": 35.0,
+    "functional_compliance_pct": 65.0
+  },
+  "pdf_score_estimate_of_15": {
+    "completeness_6": 5.5,
+    "evidence_consistency_5": 3.0,
+    "conciseness_clarity_4": 3.8,
+    "total_15": 12.3
+  },
+  "final_verdict": "READY WITH MINOR FIXES"
+}

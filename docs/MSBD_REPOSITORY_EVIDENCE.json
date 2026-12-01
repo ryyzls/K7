@@ -1,0 +1,34 @@
+{
+  "remote": "https://github.com/ryyzls/K7.git",
+  "head": "2228ce44dd5565d2719df0b6c371689610fe52dd",
+  "initial_status": "clean (git status --short sebelum audit tidak menghasilkan output)",
+  "authors": "25\tMuhammad Lukman Toro\n    13\tDennis Pamungkas\n     4\tabdullahzufar2107-droid\n     2\tReynald\n     2\tRizal\n     2\tjuda-rgb\n     2\tryyzls\n     1\tCopilot",
+  "log": "2228ce4|2026-11-25|Dennis Pamungkas|Update CariSehat and clean project artifacts\n587fe9e|2026-11-24|Dennis Pamungkas|Update frontend3\n4bd44ab|2026-11-24|Dennis Pamungkas|Update frontend2\n401f48c|2026-11-24|Dennis Pamungkas|Update frontend\n9205c3f|2026-11-24|Copilot|Fix compare modal\ncca1d09|2026-11-21|abdullahzufar2107-droid|Admin\n464de7a|2026-11-21|abdullahzufar2107-droid|tambah regex\ncb089e2|2026-11-21|Muhammad Lukman Toro|aef\n081e22f|2026-11-21|Muhammad Lukman Toro|chore(cleanup): remove redundant external images folders, keeping only frontend/public/images\ndc800a6|2026-11-21|Muhammad Lukman Toro|clean(footer): remove academic metadata, semantic web links, and system status clutter\nf35de7b|2026-11-21|Muhammad Lukman Toro|feat(navigation): add back to home navigation buttons on search, detail, and map pages\n9d11e1f|2026-11-21|Muhammad Lukman Toro|style(buttons): convert search bar, hero button, and card detail button to capsule/pill-shaped\n4048625|2026-11-21|Muhammad Lukman Toro|style(buttons): unify primary CTA color to brand navy and secondary action to clean light border\ncd71a30|2026-11-21|Muhammad Lukman Toro|style(card): reduce clutter, increase padding, and focus on name, location, and primary CTA with secondary disclosure on hover/click\nf15fb00|2026-11-21|Muhammad Lukman Toro|style(gallery): fix asymmetric image zoom and rebuild bundle with equal 3-col grid\n92c8b15|2026-11-21|Muhammad Lukman Toro|fix(images): swap rs-157 main photo with high-res wide exterior and optimize thumbnail alignment\naa024c6|2026-11-21|Muhammad Lukman Toro|fix(gallery): make photo layout adaptive to photo count without empty placeholder boxes\n1274cbb|2026-11-21|Muhammad Lukman Toro|feat(search): trigger search only on enter or submit button click\nf2aa9d2|2026-11-21|Muhammad Lukman Toro|fix(search): eliminate duplicate native cancel button on search input\nbc5a30d|2026-11-21|Muhammad Lukman Toro|refactor(detail): remove semantic web tab and related components from hospital detail page\ne1a3b2b|2026-11-21|Muhammad Lukman Toro|refactor(ui): remove redundant header search bar and semantic data card from detail page\n1a735b1|2026-11-21|Muhammad Lukman Toro|feat(data): clean, standardize, and integrate hospital contacts (phone, email, website)\n32930cb|2026-11-21|Muhammad Lukman Toro|style(search): place filter pills and active chips directly below search bar\n4a2ce61|2026-11-21|Muhammad Lukman Toro|chore: remove .DS_Store from repository and ignore it\n25da236|2026-11-21|Muhammad Lukman Toro|feat(assets): add layanan images to repository\nb90e18c|2026-11-21|Muhammad Lukman Toro|feat(home): update service cards to use images from public/images/layanan\n0c6d153|2026-11-21|Muhammad Lukman Toro|style(pencarian): move search bar above directory title and result count\n4829f11|2026-11-21|Muhammad Lukman Toro|style(pencarian): remove duplicate header search and verified badge\n0886a79|2026-11-21|Muhammad Lukman Toro|fix(search-filter): integrate SIRS graph, add direct omnibox search with live debounce, and fix image serving\nbbf1d5b|2026-11-21|Muhammad Lukman Toro|build: update dist assets\nf044521|2026-11-21|Muhammad Lukman Toro|Merge branch 'react-migration' into main\n348bbe0|2026-11-21|Muhammad Lukman Toro|feat(frontend): migrasi frontend ke React 18 + Vite\n86c9e78|2026-11-21|Dennis Pamungkas|Update CariSehat project data and implementation\n5a1ac37|2026-11-21|Dennis Pamungkas|Update IGD 24 jam rumah sakit data\ne872468|2026-11-19|juda-rgb|Merge branch 'main' of https://github.com/ryyzls/K7\n93d3ef7|2026-11-19|juda-rgb|fitur chatbot advance\n7f30f8f|2026-11-19|abdullahzufar2107-droid|Pebaikan mekanisme navigasi\n544dcb1|2026-11-19|Dennis Pamungkas|Rapikan tampilan, logo, peta dan navigasi CariSehat\n6fccdf9|2026-11-18|Reynald|Add the semnatic and hospital aliases\n89903e6|2026-11-18|abdullahzufar2107-droid|feat: tambahkan pagination pada katalog RS (10, 20, 50, 100)\n3758640|2026-11-18|ryyzls|feat: update hospital data and semantic services\nf71455b|2026-11-18|Rizal|Merge pull request #2 from ryyzls/feat/foto-rumah-sakit\n809e4f4|2026-11-18|Rizal|Merge pull request #1 from ryyzls/main\n76d8e62|2026-11-18|ryyzls|feat: integrasi foto rumah sakit hasil scraping gmaps ke RDF dan UI\n74ff69a|2026-11-17|Dennis Pamungkas|Update frontend CariSehat\n6330196|2026-11-10|Dennis Pamungkas|feat: fitur booking kamar rawat inap (PostgreSQL + form UI)\n8061397|2026-11-10|Reynald|update ui dan sparql\n023b6c5|2026-11-09|Dennis Pamungkas|docs: pembagian peran tugas kelompok\n4baf90b|2026-11-09|Dennis Pamungkas|feat: Integrasi chatbot Deep-Chat, rute Leaflet, dan layanan DBpedia\nd8d24c7|2026-11-09|Dennis Pamungkas|Seragamkan akhir baris ke LF\n2d87b4e|2026-11-09|Dennis Pamungkas|Kerangka awal CariSehat",
+  "status_after_generation": "?? docs/MSBD_ADVANCED_QUERIES.sql\n?? docs/MSBD_BACKUP_EVIDENCE.json\n?? docs/MSBD_BACKUP_RESTORE_REPORT.md\n?? docs/MSBD_COLUMN_TYPES.json\n?? docs/MSBD_COMPREHENSIVE_AUDIT.md\n?? docs/MSBD_DATABASE_INVENTORY.md\n?? docs/MSBD_DATA_DICTIONARY.md\n?? docs/MSBD_DOCKER_EVIDENCE.json\n?? docs/MSBD_ERD.mmd\n?? docs/MSBD_ERD.svg\n?? docs/MSBD_FINAL_GIT_STATUS.txt\n?? docs/MSBD_QUERY_RESULTS.md\n?? docs/MSBD_REPORT_EVIDENCE.md\n?? docs/MSBD_REPOSITORY_EVIDENCE.json\n?? docs/MSBD_RESTORE_CHECK.json\n?? docs/MSBD_RUNTIME_EVIDENCE.json\n?? docs/MSBD_RUNTIME_VERSIONS.json\n?? docs/MSBD_TEST_EVIDENCE.json\n?? docs/MSBD_TRANSACTION_SECURITY_REPORT.md\n?? docs/msbd_backup_drill.cjs\n?? docs/msbd_docker_audit.cjs\n?? docs/msbd_finalize_evidence.cjs\n?? docs/msbd_generate_reports.cjs\n?? docs/msbd_job.json\n?? docs/msbd_runtime_tests.py",
+  "source_hash_comparison": [
+    {
+      "file": "backend/app/routers/booking.py",
+      "equal": true
+    },
+    {
+      "file": "backend/app/routers/admin.py",
+      "equal": true
+    },
+    {
+      "file": "backend/app/database/connection.py",
+      "equal": true
+    },
+    {
+      "file": "backend/app/services/admin_auth.py",
+      "equal": true
+    },
+    {
+      "file": "database/schema.sql",
+      "equal": true
+    },
+    {
+      "file": "database/migrations/003_admin_core.up.sql",
+      "equal": true
+    }
+  ]
+}

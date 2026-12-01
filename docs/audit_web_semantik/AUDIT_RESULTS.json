@@ -1,0 +1,71 @@
+{
+  "audit_date": "2026-11-26",
+  "repository": "D:\\TI 26\\Tubes WS MSBD\\K7",
+  "mode": "READ_ONLY",
+  "live_deployment": {
+    "backend_api": "http://localhost:8000 (carisehat-api, Up)",
+    "fuseki": "http://localhost:3030/hospital (carisehat-fuseki, Up)",
+    "postgres": "localhost:5433 -> postgres:5432 (carisehat-db, Up healthy)",
+    "health_check": {"postgres": "ok", "fuseki": "ok", "jumlah_rs": 206}
+  },
+  "compliance_summary": {
+    "total_requirements": 14,
+    "pass": 8,
+    "partial": 4,
+    "fail": 0,
+    "not_tested": 2,
+    "compliance_rate_strict_pct": 57.14,
+    "compliance_rate_with_partial_pct": 71.43
+  },
+  "rdf_dataset": {
+    "hospitals_count": 206,
+    "kabkota_count": 33,
+    "kelas_distribution": {"A": 3, "B": 29, "C": 120, "D": 54},
+    "default_graph_triples": 6132,
+    "named_graphs": {
+      "http://carisehat.id/graph/sirs/2026-11-19": 93595,
+      "http://carisehat.id/graph/search/facilities/2026-11-25": 5581,
+      "http://carisehat.id/graph/enrichment/2026-11-20": 2837,
+      "http://carisehat.id/graph/search/concepts/2026-11-25": 270
+    },
+    "total_triples_fuseki": 108415,
+    "enrichment_ttl_on_disk_triples": 10077,
+    "owl_sameAs_triples": 34,
+    "coordinate_sources": {"kabkota": 65, "nama": 52, "jalan": 41, "osm": 39, "none": 9},
+    "sirs_searchable_hospitals": 200,
+    "sirs_searchable_observations": 1409
+  },
+  "ontology": {
+    "files": [
+      "semantic/rdf/ontologi.ttl",
+      "semantic/rdf/enrichment-ontology.ttl",
+      "semantic/search/search-concepts.ttl",
+      "Kelompok7_CariSehat_KomB_Revisi.rdf (unloaded)"
+    ],
+    "ontologi_ttl": {"classes": 5, "object_properties": 6, "datatype_properties": 13, "unused": 0},
+    "enrichment_ontology_ttl": {"classes": 1, "object_properties": 4, "datatype_properties": 18},
+    "fuseki_reasoner": "None (--tdb2 only, no OWL/RDFS reasoner)"
+  },
+  "sparql": {
+    "demo_queries_executed": 22,
+    "demo_queries_passed": 22,
+    "latency_range_ms": [9.76, 40.44],
+    "sparql_guard_blocked_malicious": "6/6 (HTTP 400)"
+  },
+  "web_semantic_features": {
+    "rdfa": "PASS (live on /rs/{id}, schema.org + hf: + cs:)",
+    "open_graph": "PARTIAL (live on /rs/{id}, missing on / and /pencarian)",
+    "dbpedia": "PARTIAL (live endpoint works for Pematangsiantar 277054, timed out/unavailable on 4/5 tested regions; no cache; unused by frontend)",
+    "openstreetmap": "PARTIAL (tiles/links on /rs/{id} and layer switcher on /peta; default /peta layer uses Google Maps tiles)",
+    "semantic_reasoning": "PARTIAL (SPARQL property path + SKOS hierarchy + rule-based app logic; no formal OWL/RDFS reasoner in Fuseki)",
+    "hybrid_semantic_search": "PASS (SPARQL compilation + SKOS + Fuseki snapshot; 20/20 HTTP 200, mean 60.31 ms, P95 123.62 ms)",
+    "nara_3": "PARTIAL (strong deterministic NL-to-QueryPlan-to-SPARQL & medical safety guard; minor gaps on greeting/ordinal/tarutung/dbpedia timeout)",
+    "postgresql_role": "PASS (0 rows in rumah_sakit & kabupaten_kota; strictly supporting relational data)"
+  },
+  "score_estimation": {
+    "note": "Sub-score breakdown is an audit estimate; official weights are 50% App, 20% Presentation, 30% Documentation.",
+    "application_max_50": 41.5,
+    "presentation_max_20": "NOT TESTED (0/20 - PPT not in repository)",
+    "documentation_max_30": "NOT TESTED (0/30 - Journal paper not in repository)"
+  }
+}

@@ -4,6 +4,8 @@ import { getHospital, getHospitalAlternatives } from '../api';
 import { colorOf } from '../components/HospitalCard';
 import KnowledgeGraphModal from '../components/KnowledgeGraphModal';
 import BookingForm from '../components/BookingForm';
+import PoliklinikSection from '../components/PoliklinikSection';
+import UlasanSection from '../components/UlasanSection';
 import { websiteHref, emailHref } from '../utils';
 
 const DESC = {
@@ -419,13 +421,25 @@ export default function DetailPage() {
                     <div style={{ fontSize: '.85rem', color: 'var(--mute)', marginBottom: '.2rem' }}>Instalasi Gawat Darurat (IGD)</div>
                     <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink)' }}>{igdText}</div>
                   </div>
-                  {(hospital.jam_operasional?.unit_operasional || [{unit:'Poliklinik Rawat Jalan',jadwal_harian:scheduleData}])
-                    .filter(unit=>unit.jadwal_harian).map(unit=><div key={unit.unit} style={{marginBottom:'1.2rem'}}>
-                      <h4 style={{marginBottom:'.6rem'}}>{unit.unit}</h4>
-                      <div className="schedule-table">{unit.jadwal_harian.map(d=><div key={d.hari} className="schedule-row">
-                        <span className="schedule-day">{d.hari}</span><span className={`schedule-time ${d.jam==='Tutup'?'closed':''}`}>{d.jam}</span>
-                      </div>)}</div>
-                    </div>)}
+                  {(() => {
+                    const units = (hospital.jam_operasional?.unit_operasional || [{ unit: 'Poliklinik Rawat Jalan', jadwal_harian: scheduleData }])
+                      .filter((unit) => Array.isArray(unit.jadwal_harian) && unit.jadwal_harian.length > 0);
+                    const populated = units.filter((unit) => unit.jadwal_harian.some((d) => d.jam && d.jam !== 'Belum tersedia'));
+                    const visibleUnits = populated.length > 0 ? populated : units.slice(0, 1);
+                    return visibleUnits.map((unit) => (
+                      <div key={unit.unit} style={{ marginBottom: '1.2rem' }}>
+                        <h4 style={{ marginBottom: '.6rem' }}>{unit.unit}</h4>
+                        <div className="schedule-table">
+                          {unit.jadwal_harian.map((d) => (
+                            <div key={d.hari} className="schedule-row">
+                              <span className="schedule-day">{d.hari}</span>
+                              <span className={`schedule-time ${d.jam === 'Tutup' ? 'closed' : ''}`}>{d.jam}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ));
+                  })()}
                 </div>
               </section>
 
@@ -557,6 +571,16 @@ export default function DetailPage() {
                     <p style={{ margin: 0, color: 'var(--mute)', fontSize: '0.88rem' }}>{altsMessage}</p>
                   )}
                 </div>
+              </section>
+
+              {/* Section: Poliklinik & Antrean (MSBD) */}
+              <section id="sec-poliklinik" className="d-card">
+                <PoliklinikSection hospital={hospital} />
+              </section>
+
+              {/* Section: Ulasan & Rating Pasien (MSBD) */}
+              <section id="sec-ulasan" className="d-card">
+                <UlasanSection hospital={hospital} />
               </section>
 
               {/* Section: Reservasi Rawat Inap (Simulasi) */}

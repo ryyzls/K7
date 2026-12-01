@@ -1,0 +1,132 @@
+erDiagram
+    users ||--o{ user_sessions : "memiliki (ON DELETE CASCADE)"
+    users ||--o{ ulasan_rs : "menulis (ON DELETE CASCADE)"
+    users ||--o{ favorit_rs : "menyimpan (ON DELETE CASCADE)"
+    users ||--o{ booking_kamar : "membuat (ON DELETE SET NULL)"
+    users ||--o{ reservasi_konsultasi : "membuat (ON DELETE SET NULL)"
+
+    poliklinik ||--o{ jadwal_konsultasi : "memiliki (ON DELETE RESTRICT)"
+    jadwal_konsultasi ||--o{ reservasi_konsultasi : "menerima (ON DELETE RESTRICT)"
+
+    booking_kamar ||--o| booking_idempotency : "ledger (ON DELETE RESTRICT)"
+
+    roles ||--o{ role_permissions : "memiliki (ON DELETE CASCADE)"
+    roles ||--o{ admin_users : "mengatur"
+    admin_users ||--o{ admin_sessions : "memiliki (ON DELETE CASCADE)"
+
+    provinsi ||--o{ kabupaten_kota : "legacy_kosong"
+    kabupaten_kota ||--o{ rumah_sakit : "legacy_kosong"
+
+    users {
+        serial id PK
+        varchar username UK
+        varchar email UK
+        text password_hash
+        varchar nama_lengkap
+        boolean aktif
+    }
+    user_sessions {
+        char64 token_hash PK
+        int user_id FK
+        timestamptz expires_at
+    }
+    poliklinik {
+        serial id PK
+        varchar rs_id "Logical FK -> Fuseki"
+        varchar kode_poli
+        varchar spesialisasi
+        int kuota_harian
+        boolean aktif
+    }
+    jadwal_konsultasi {
+        serial id PK
+        int poliklinik_id FK
+        varchar rs_id "Denormalized -> Fuseki"
+        varchar nama_dokter
+        smallint hari
+        time jam_mulai
+        time jam_selesai
+        int kuota_per_sesi
+    }
+    reservasi_konsultasi {
+        serial id PK
+        varchar kode_reservasi UK
+        int jadwal_id FK
+        varchar rs_id "Denormalized -> Fuseki"
+        int user_id FK
+        date tanggal
+        int nomor_antrean
+        varchar kode_tiket UK
+        varchar status
+    }
+    booking_kamar {
+        serial id PK
+        varchar kode_booking UK
+        varchar kode_rs "Logical FK -> Fuseki"
+        int user_id FK
+        date tanggal_masuk
+        date tanggal_keluar
+        varchar jenis_kamar
+        varchar status
+    }
+    booking_idempotency {
+        varchar scope PK
+        char64 key_hash PK
+        char64 payload_hash
+        int booking_id FK
+    }
+    kuota_kamar {
+        varchar rs_id PK
+        varchar jenis_kamar PK
+        int kapasitas
+    }
+    status_igd_rs {
+        varchar rs_id PK
+        varchar status_igd
+        text catatan
+        varchar updated_by
+    }
+    favorit_rs {
+        int user_id PK,FK
+        varchar rs_id PK
+        varchar catatan
+    }
+    ulasan_rs {
+        serial id PK
+        int user_id FK
+        varchar rs_id
+        smallint rating
+        text komentar
+        varchar status_moderasi
+    }
+    roles {
+        varchar kode PK
+        text deskripsi
+    }
+    role_permissions {
+        varchar role_kode PK,FK
+        varchar permission PK
+    }
+    admin_users {
+        serial id PK
+        varchar username UK
+        text password_hash
+        varchar role_kode FK
+        varchar scoped_rs_id
+        boolean aktif
+    }
+    admin_sessions {
+        char64 token_hash PK
+        int user_id FK
+        timestamptz expires_at
+    }
+    audit_log {
+        bigserial id PK
+        timestamptz waktu
+        varchar aktor
+        varchar aksi
+        varchar tabel
+        text record_id
+        jsonb data_lama
+        jsonb data_baru
+    }

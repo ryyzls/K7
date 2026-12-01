@@ -1,0 +1,64 @@
+[
+  {
+    "name": "carisehat-db",
+    "image": "postgres:17",
+    "status": "running",
+    "health": "healthy",
+    "mounts": [
+      {
+        "type": "bind",
+        "destination": "/docker-entrypoint-initdb.d",
+        "readwrite": false
+      },
+      {
+        "type": "volume",
+        "destination": "/var/lib/postgresql/data",
+        "readwrite": true
+      }
+    ],
+    "started": "2026-11-25T13:41:52.368142342Z"
+  },
+  {
+    "name": "carisehat-api",
+    "image": "k7-backend",
+    "status": "running",
+    "health": "not configured",
+    "mounts": [
+      {
+        "type": "bind",
+        "destination": "/code/app",
+        "readwrite": true
+      },
+      {
+        "type": "bind",
+        "destination": "/database",
+        "readwrite": false
+      },
+      {
+        "type": "bind",
+        "destination": "/frontend",
+        "readwrite": false
+      },
+      {
+        "type": "bind",
+        "destination": "/semantic",
+        "readwrite": false
+      }
+    ],
+    "started": "2026-11-25T13:41:52.492201061Z"
+  },
+  {
+    "name": "carisehat-fuseki",
+    "image": "k7-fuseki",
+    "status": "running",
+    "health": "not configured",
+    "mounts": [
+      {
+        "type": "volume",
+        "destination": "/fuseki-data",
+        "readwrite": true
+      }
+    ],
+    "started": "2026-11-25T13:41:52.321344814Z"
+  }
+]

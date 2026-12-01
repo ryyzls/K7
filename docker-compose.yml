@@ -37,7 +37,10 @@ services:
       fuseki:
         condition: service_started
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-hospital_admin}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-carisehat}
+      # DATABASE_URL: koneksi runtime (carisehat_app, least privilege — tanpa fallback ke SUPERUSER)
+      DATABASE_URL: postgresql+psycopg2://${APP_DB_USER:-carisehat_app}:${APP_DB_PASSWORD:?isi APP_DB_PASSWORD di file .env}@postgres:5432/${POSTGRES_DB:-carisehat}
+      # DATABASE_ADMIN_URL hanya digunakan oleh migrate.py & seed (berjalan saat startup via hospital_admin)
+      DATABASE_ADMIN_URL: postgresql+psycopg2://${POSTGRES_USER:-hospital_admin}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-carisehat}
       FUSEKI_URL: http://fuseki:3030/hospital
       BASE_URI: ${BASE_URI:-http://localhost:8000}
       BOOKING_ACCESS_KEY: ${BOOKING_ACCESS_KEY:-}

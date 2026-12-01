@@ -1,0 +1,54 @@
+{
+  "finalization_date": "2026-11-26",
+  "dataset": {
+    "hospitals": 206,
+    "kabkota": 33,
+    "fuseki_default_triples": 6132,
+    "fuseki_named_graphs": {
+      "http://carisehat.id/graph/sirs/2026-11-19": 93595,
+      "http://carisehat.id/graph/enrichment/2026-11-20": 10077,
+      "http://carisehat.id/graph/search/facilities/2026-11-25": 5581,
+      "http://carisehat.id/graph/search/concepts/2026-11-25": 270
+    },
+    "fuseki_total_triples": 115655
+  },
+  "dbpedia": {
+    "total_owl_sameas": 34,
+    "live_success": 33,
+    "live_fail": 1,
+    "failed_entity": "Kab. Batu Bara (http://dbpedia.org/resource/Batu_Bara_Regency)",
+    "avg_live_ms_initial_29": 1251.9,
+    "cache_hit_avg_ms": 18.33,
+    "ui_rendered_on_detail": true
+  },
+  "ogp": {
+    "landing_tags": 7,
+    "search_tags": 7,
+    "detail_tags": 7
+  },
+  "reasoning_experiment": {
+    "explicit_triples": 5971,
+    "inferred_triples": 2108,
+    "total_triples": 8079,
+    "materialization_ms": 6.59,
+    "schema_hospital_before": 0,
+    "schema_hospital_after": 206,
+    "berada_di_provinsi_before": 0,
+    "berada_di_provinsi_after": 206
+  },
+  "sparql_22_queries": {
+    "passed": 22,
+    "total": 22,
+    "min_ms": 8.38,
+    "max_ms": 46.73
+  },
+  "compliance": {
+    "pass": 12,
+    "partial": 0,
+    "fail": 0,
+    "not_tested": 2,
+    "app_only_pass_rate_pct": 100.0,
+    "overall_strict_pass_rate_pct": 85.71,
+    "estimated_app_score_of_50": 47.5
+  }
+}

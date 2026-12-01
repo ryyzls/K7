@@ -1,0 +1,9 @@
+{
+    "output":  "docs/MSBD_COLUMN_TYPES.json",
+    "cmd":  [
+                "python",
+                "-c",
+                "import json\nfrom sqlalchemy import text\nfrom app.database.connection import engine\nwith engine.connect() as c:\n c.execute(text(\u0027BEGIN READ ONLY\u0027))\n rows=[dict(r) for r in c.execute(text(\"SELECT c.relname AS table_name,a.attname AS column_name,format_type(a.atttypid,a.atttypmod) AS formatted_type FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid WHERE c.relnamespace=\u0027public\u0027::regnamespace AND c.relkind=\u0027r\u0027 AND a.attnum\u003e0 AND NOT a.attisdropped\")).mappings()]\n c.rollback()\nprint(json.dumps(rows,indent=2))"
+            ],
+    "container":  "carisehat-api"
+}

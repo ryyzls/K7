@@ -1,0 +1,187 @@
+{
+  "restore_verification": {
+    "source_counts": {
+      "admin_sessions": 0,
+      "admin_users": 1,
+      "audit_log": 1,
+      "booking_idempotency": 0,
+      "booking_kamar": 1,
+      "jadwal_konsultasi": 0,
+      "kabupaten_kota": 0,
+      "kuota_kamar": 0,
+      "provinsi": 1,
+      "reservasi_konsultasi": 0,
+      "role_permissions": 26,
+      "roles": 3,
+      "rumah_sakit": 0,
+      "schema_migrations": 1
+    },
+    "restore_counts": {
+      "admin_sessions": 0,
+      "admin_users": 1,
+      "audit_log": 1,
+      "booking_idempotency": 0,
+      "booking_kamar": 1,
+      "jadwal_konsultasi": 0,
+      "kabupaten_kota": 0,
+      "kuota_kamar": 0,
+      "provinsi": 1,
+      "reservasi_konsultasi": 0,
+      "role_permissions": 26,
+      "roles": 3,
+      "rumah_sakit": 0,
+      "schema_migrations": 1
+    },
+    "all_table_contents_equal": true,
+    "object_comparison": {
+      "constraints": false,
+      "views": false,
+      "triggers": true,
+      "functions": true,
+      "indexes": true,
+      "sequences": true
+    },
+    "object_counts": {
+      "constraints": 42,
+      "views": 3,
+      "triggers": 12,
+      "functions": 11,
+      "indexes": 31,
+      "sequences": 8
+    }
+  },
+  "restore_definition_differences": {
+    "constraints": {
+      "source": [
+        [
+          "booking_kamar",
+          "booking_kamar_jenis_kamar_check",
+          "CHECK (((jenis_kamar)::text = ANY ((ARRAY['VIP'::character varying, 'Kelas I'::character varying, 'Kelas II'::character varying, 'Kelas III'::character varying, 'ICU'::character varying])::text[])))",
+          true
+        ],
+        [
+          "booking_kamar",
+          "booking_kamar_status_check",
+          "CHECK (((status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying, 'dibatalkan'::character varying])::text[])))",
+          true
+        ],
+        [
+          "kabupaten_kota",
+          "kabupaten_kota_jenis_check",
+          "CHECK (((jenis)::text = ANY ((ARRAY['Kabupaten'::character varying, 'Kota'::character varying])::text[])))",
+          true
+        ],
+        [
+          "kuota_kamar",
+          "kuota_kamar_jenis_kamar_check",
+          "CHECK (((jenis_kamar)::text = ANY ((ARRAY['VIP'::character varying, 'Kelas I'::character varying, 'Kelas II'::character varying, 'Kelas III'::character varying, 'ICU'::character varying])::text[])))",
+          true
+        ],
+        [
+          "reservasi_konsultasi",
+          "reservasi_konsultasi_status_check",
+          "CHECK (((status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying, 'selesai'::character varying, 'dibatalkan'::character varying])::text[])))",
+          true
+        ],
+        [
+          "rumah_sakit",
+          "rumah_sakit_jenis_check",
+          "CHECK (((jenis)::text = ANY ((ARRAY['Umum'::character varying, 'Khusus'::character varying])::text[])))",
+          true
+        ]
+      ],
+      "restored": [
+        [
+          "booking_kamar",
+          "booking_kamar_jenis_kamar_check",
+          "CHECK (((jenis_kamar)::text = ANY (ARRAY[('VIP'::character varying)::text, ('Kelas I'::character varying)::text, ('Kelas II'::character varying)::text, ('Kelas III'::character varying)::text, ('ICU'::character varying)::text])))",
+          true
+        ],
+        [
+          "booking_kamar",
+          "booking_kamar_status_check",
+          "CHECK (((status)::text = ANY (ARRAY[('menunggu'::character varying)::text, ('dikonfirmasi'::character varying)::text, ('dibatalkan'::character varying)::text])))",
+          true
+        ],
+        [
+          "kabupaten_kota",
+          "kabupaten_kota_jenis_check",
+          "CHECK (((jenis)::text = ANY (ARRAY[('Kabupaten'::character varying)::text, ('Kota'::character varying)::text])))",
+          true
+        ],
+        [
+          "kuota_kamar",
+          "kuota_kamar_jenis_kamar_check",
+          "CHECK (((jenis_kamar)::text = ANY (ARRAY[('VIP'::character varying)::text, ('Kelas I'::character varying)::text, ('Kelas II'::character varying)::text, ('Kelas III'::character varying)::text, ('ICU'::character varying)::text])))",
+          true
+        ],
+        [
+          "reservasi_konsultasi",
+          "reservasi_konsultasi_status_check",
+          "CHECK (((status)::text = ANY (ARRAY[('menunggu'::character varying)::text, ('dikonfirmasi'::character varying)::text, ('selesai'::character varying)::text, ('dibatalkan'::character varying)::text])))",
+          true
+        ],
+        [
+          "rumah_sakit",
+          "rumah_sakit_jenis_check",
+          "CHECK (((jenis)::text = ANY (ARRAY[('Umum'::character varying)::text, ('Khusus'::character varying)::text])))",
+          true
+        ]
+      ]
+    },
+    "views": {
+      "source": [
+        [
+          "v_statistik_dashboard",
+          " SELECT ( SELECT count(*) AS count\n           FROM booking_kamar) AS total_booking,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'menunggu'::text)) AS booking_menunggu,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dikonfirmasi'::text)) AS booking_dikonfirmasi,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dibatalkan'::text)) AS booking_dibatalkan,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE (booking_kamar.created_at >= date_trunc('day'::text, now()))) AS booking_hari_ini,\n    ( SELECT count(*) AS count\n           FROM jadwal_konsultasi\n          WHERE jadwal_konsultasi.aktif) AS jadwal_aktif,\n    ( SELECT count(*) AS count\n           FROM reservasi_konsultasi\n          WHERE ((reservasi_konsultasi.status)::text = ANY ((ARRAY['menunggu'::character varying, 'dikonfirmasi'::character varying])::text[]))) AS reservasi_aktif,\n    ( SELECT count(*) AS count\n           FROM kuota_kamar) AS kuota_diatur,\n    ( SELECT count(*) AS count\n           FROM admin_users\n          WHERE admin_users.aktif) AS admin_aktif;"
+        ]
+      ],
+      "restored": [
+        [
+          "v_statistik_dashboard",
+          " SELECT ( SELECT count(*) AS count\n           FROM booking_kamar) AS total_booking,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'menunggu'::text)) AS booking_menunggu,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dikonfirmasi'::text)) AS booking_dikonfirmasi,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE ((booking_kamar.status)::text = 'dibatalkan'::text)) AS booking_dibatalkan,\n    ( SELECT count(*) AS count\n           FROM booking_kamar\n          WHERE (booking_kamar.created_at >= date_trunc('day'::text, now()))) AS booking_hari_ini,\n    ( SELECT count(*) AS count\n           FROM jadwal_konsultasi\n          WHERE jadwal_konsultasi.aktif) AS jadwal_aktif,\n    ( SELECT count(*) AS count\n           FROM reservasi_konsultasi\n          WHERE ((reservasi_konsultasi.status)::text = ANY (ARRAY[('menunggu'::character varying)::text, ('dikonfirmasi'::character varying)::text]))) AS reservasi_aktif,\n    ( SELECT count(*) AS count\n           FROM kuota_kamar) AS kuota_diatur,\n    ( SELECT count(*) AS count\n           FROM admin_users\n          WHERE admin_users.aktif) AS admin_aktif;"
+        ]
+      ]
+    }
+  },
+  "booking_race": [
+    {
+      "worker": 1,
+      "result": "commit",
+      "seconds": 0.706
+    },
+    {
+      "worker": 2,
+      "result": "rollback",
+      "pgcode": "CS409",
+      "seconds": 0.708
+    }
+  ],
+  "booking_final": {
+    "rows": 1,
+    "remaining": 0
+  },
+  "rollback": {
+    "booking_absent": true,
+    "audit_unchanged": true
+  },
+  "quota_reduction": {
+    "capacity": 0,
+    "occupied": 1
+  },
+  "reservation_reactivation": {
+    "capacity": 1,
+    "active": 2
+  },
+  "production_unchanged": true,
+  "legacy_mock": {
+    "exception_type": "ValidationError",
+    "flush_calls": 0,
+    "rollback_calls": 0
+  },
+  "corrected_failure_injection": {
+    "http_status": 503,
+    "rollback_calls": 1,
+    "commit_calls": 0
+  }
+}

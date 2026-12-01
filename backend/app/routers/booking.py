@@ -19,12 +19,21 @@ from sqlalchemy.exc import DBAPIError, IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.database.connection import get_db
+from app.database.connection import (
+    get_db,
+    public_rls_context,
+    set_patient_rls,
+    set_public_rls,
+    set_ticket_lookup_rls,
+)
+from app.services.admin_auth import set_rls_context as _set_admin_rls_ctx
 from app.database.models import BookingKamar
+from app.database.orm_models import User
+from app.routers.auth_pasien import get_optional_user
 from app.services import sparql_service as sp
 from app.services.availability_service import hospital_name, kamar_availability
 
-router = APIRouter(prefix="/api", tags=["Booking"])
+router = APIRouter(prefix="/api", tags=["Booking"], dependencies=[Depends(public_rls_context)])
 
 _SCOPE = "POST:/api/booking:v1"
 _PGCODE_STATUS = {"CS409": 409, "CS404": 404, "CS422": 422}
@@ -139,12 +148,17 @@ def ketersediaan_kamar(kode_rs: str, tanggal_masuk: datetime.date | None = None,
 @router.post("/booking", status_code=201, response_model=BookingResponse,
              summary="Buat booking kamar rawat inap (transaksi ACID)")
 def buat_booking(data: BookingCreate = Depends(verified_booking), db: Session = Depends(get_db),
-                 idempotency_key: Annotated[str | None, Header(min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")] = None):
+                 idempotency_key: Annotated[str | None, Header(min_length=16, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")] = None,
+                 current_user: User | None = Depends(get_optional_user)):
     """Simpan booking ke PostgreSQL. Ledger idempotency + stored function sp_buat_booking
     berjalan dalam SATU transaksi; kegagalan apa pun di-rollback."""
     for _ in range(5):
         kode = _generate_kode()
         try:
+            if current_user is not None:
+                set_patient_rls(db, current_user.id)
+            else:
+                set_public_rls(db)
             params = None
             if idempotency_key:
                 key_hash = hashlib.sha256(idempotency_key.encode()).hexdigest()
@@ -157,7 +171,12 @@ def buat_booking(data: BookingCreate = Depends(verified_booking), db: Session = 
                     if row["payload_hash"] != payload_hash:
                         db.rollback()
                         raise HTTPException(409, "Idempotency-Key telah digunakan dengan payload berbeda")
-                    previous = db.get(BookingKamar, row["booking_id"]) if row["booking_id"] else None
+                    previous = None
+                    if row["booking_id"]:
+                        kode_prev = db.execute(text("SELECT fn_kode_booking_by_id(:id)"), {"id": row["booking_id"]}).scalar()
+                        if kode_prev:
+                            set_ticket_lookup_rls(db, kode_prev)
+                            previous = db.get(BookingKamar, row["booking_id"])
                     if previous is None:
                         db.rollback()
                         raise HTTPException(503, "Hasil booking belum tersedia")
@@ -177,6 +196,14 @@ def buat_booking(data: BookingCreate = Depends(verified_booking), db: Session = 
                      masuk=data.tanggal_masuk, keluar=data.tanggal_keluar, jenis=data.jenis_kamar,
                      catatan=data.catatan),
             ).scalar_one()
+            if current_user is not None:
+                # Tautkan booking ke akun pasien yang login (transaksi yang sama) agar
+                # muncul di Dashboard Pasien. Tamu tetap user_id = NULL.
+                db.execute(text("SELECT fn_tautkan_booking_user(:id, :uid)"),
+                           dict(uid=current_user.id, id=new_id))
+                set_patient_rls(db, current_user.id)
+            else:
+                set_ticket_lookup_rls(db, kode)
             if params:
                 db.execute(text("UPDATE booking_idempotency SET booking_id=:booking_id WHERE scope=:scope AND key_hash=:key_hash"), dict(params, booking_id=new_id))
             booking = db.get(BookingKamar, new_id)
@@ -220,6 +247,7 @@ def require_booking_access(x_booking_key: str = Header(default="")):
 @router.get("/booking/rs/{kode_rs}", dependencies=[Depends(require_booking_access)],
             response_model=list[BookingResponse], summary="Daftar booking untuk suatu RS (operator)")
 def daftar_booking_rs(kode_rs: str, db: Session = Depends(get_db)):
+    _set_admin_rls_ctx(db, {"scoped_rs_id": None})
     rows = db.query(BookingKamar).filter(BookingKamar.kode_rs == kode_rs).all()
     return [_response(b) for b in rows]
 
@@ -229,6 +257,12 @@ def daftar_booking_rs(kode_rs: str, db: Session = Depends(get_db)):
 def cek_booking(kode_booking: str, db: Session = Depends(get_db),
                 x_booking_key: str = Header(default=""),
                 no_telp: Annotated[str | None, Query(max_length=20)] = None):
+    if _operator_ok(x_booking_key):
+        _set_admin_rls_ctx(db, {"scoped_rs_id": None})
+    elif no_telp and _digits(no_telp):
+        set_ticket_lookup_rls(db, kode_booking.upper())
+    else:
+        raise HTTPException(403, "Kode booking dan nomor telepon pemesan tidak cocok")
     b = db.query(BookingKamar).filter(BookingKamar.kode_booking == kode_booking.upper()).first()
     proof = bool(no_telp) and b is not None and secrets.compare_digest(
         _digits(no_telp).encode(), _digits(b.no_telp).encode()
@@ -245,6 +279,7 @@ def cek_booking(kode_booking: str, db: Session = Depends(get_db),
                summary="Batalkan booking (operator)")
 def batal_booking(kode_booking: str, db: Session = Depends(get_db)):
     try:
+        _set_admin_rls_ctx(db, {"scoped_rs_id": None})
         b = db.query(BookingKamar).filter(BookingKamar.kode_booking == kode_booking.upper()).first()
         if not b:
             raise HTTPException(404, "Kode booking tidak ditemukan")

@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-11-26 06:24:58.437763+00:00",
+  "packages": {
+    "SQLAlchemy": "2.1.8",
+    "psycopg2-binary": "2.9.13",
+    "fastapi": "0.162.2"
+  },
+  "hashes": {
+    "app/routers/booking.py": "0d33c34bcb6f8e9dff59c6773f90ae20e88e7fa2597e6031e41b9a88d13eab5d",
+    "app/routers/admin.py": "c406d2cee621ab9b0e256201052391da5014dfa636857e764de595d78e30e864",
+    "app/database/connection.py": "6f1cfafdcb1b5c860b9ee6a6257cb6aee4670f850600bdfc56940894b1aab7c6",
+    "app/services/admin_auth.py": "0b5682d4cbf4a67e07a0a0edbb9cdf460354a8f24827454467ee3038f38568ea",
+    "/database/schema.sql": "1f2f42834f2a0e2376295bbb74379728235eaeb6f833437f3b01f61a87539eab",
+    "/database/migrations/003_admin_core.up.sql": "306828345ad804e50d32b54bdfe7dc3d7825b44c30e971a8e2bdc2bbbb70c80f"
+  }
+}

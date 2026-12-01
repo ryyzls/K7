@@ -1,0 +1,10 @@
+{
+  "views_equal": {
+    "v_statistik_dashboard": true,
+    "v_ringkasan_booking_per_rs": true,
+    "v_okupansi_kamar": true
+  },
+  "restored_constraint_count": 42,
+  "restored_validated_constraints": 42,
+  "invalid_status_pgcode": "23514"
+}

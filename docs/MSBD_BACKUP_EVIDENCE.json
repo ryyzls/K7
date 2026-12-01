@@ -1,0 +1,47 @@
+{
+  "dump": "/tmp/msbd_audit_1795674159348.dump",
+  "restore_database": "msbd_audit_1795674159348_restore",
+  "test_database": "msbd_audit_1795674159348_test",
+  "format": "PostgreSQL custom (-Fc)",
+  "steps": [
+    {
+      "label": "backup",
+      "seconds": 0.210429,
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "label": "dump_size",
+      "seconds": 0.065485,
+      "exit": 0,
+      "output": "54904\n"
+    },
+    {
+      "label": "create_restore",
+      "seconds": 0.226066,
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "label": "restore",
+      "seconds": 0.16141999999999998,
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "label": "create_test",
+      "seconds": 0.126131,
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "label": "restore_test_schema",
+      "seconds": 0.121473,
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "local_dump": "backups/msbd_audit_1795674159348.dump",
+  "sha256": "c3c85d08f68de30d7fbd33b433ffaf1aad9c450c9c8097afd67ab9ecc15bb121",
+  "local_bytes": 54904
+}

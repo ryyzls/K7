@@ -11,7 +11,8 @@
   <meta property="og:title" content="{{ h.nama }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ h.uri }}">
-  <meta property="og:image" content="{{ base }}{{ h.foto or '/og-default.png' }}">
+  {% set og_img = h.foto if (h.foto and h.foto.startswith('http')) else (base ~ (h.foto or '/og-default.png')) %}
+  <meta property="og:image" content="{{ og_img }}">
   <meta property="og:description" content="Rumah sakit kelas {{ h.kelas }} di {{ h.kabkota }}. {{ h.alamat }}">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="CariSehat">
@@ -473,6 +474,16 @@
         <p><small>Telepon</small><span property="telephone">{% if h.telepon %}<a href="tel:{{ h.telepon }}">{{ h.telepon }}</a>{% else %}Belum tersedia{% endif %}</span></p>
         <p><small>Email</small><span property="email">{% if h.email %}<a href="mailto:{{ h.email }}">{{ h.email }}</a>{% else %}Belum tersedia{% endif %}</span></p>
         <p><small>Website</small><span>{% if h.website %}<a href="{{ h.website }}" target="_blank" rel="noopener noreferrer">{{ h.website }}</a>{% else %}Belum tersedia{% endif %}</span></p>
+        {% if dbpedia and dbpedia.status == 'ok' %}
+        <p><small>Info Wilayah (DBpedia Linked Data)</small>
+          <span>
+            <strong>{{ dbpedia.label or h.kabkota }}</strong>
+            {% if dbpedia.population %} &middot; Populasi: {{ "{:,}".format(dbpedia.population | int).replace(",", ".") }} jiwa{% endif %}
+            {% if dbpedia.area_km2 %} &middot; Luas: {{ dbpedia.area_km2 }} km&sup2;{% endif %}
+            <br><span style="font-size:.8rem;color:var(--mute)">Sumber: <a href="{{ dbpedia.dbpedia_resource }}" target="_blank" rel="noopener noreferrer">DBpedia</a> (<code>owl:sameAs</code>, mode: {{ dbpedia.source_mode }}, diambil: {{ dbpedia.retrieved_at }})</span>
+          </span>
+        </p>
+        {% endif %}
       </div>
     </section>
 

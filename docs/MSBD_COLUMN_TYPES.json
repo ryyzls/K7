@@ -1,0 +1,457 @@
+[
+  {
+    "table_name": "provinsi",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "provinsi",
+    "column_name": "nama",
+    "formatted_type": "character varying(100)"
+  },
+  {
+    "table_name": "kabupaten_kota",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "kabupaten_kota",
+    "column_name": "id_provinsi",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "kabupaten_kota",
+    "column_name": "nama",
+    "formatted_type": "character varying(100)"
+  },
+  {
+    "table_name": "kabupaten_kota",
+    "column_name": "jenis",
+    "formatted_type": "character varying(10)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "kode_rs",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "id_kabkota",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "nama",
+    "formatted_type": "character varying(200)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "jenis",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "kelas",
+    "formatted_type": "character(1)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "alamat",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "telepon",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "website",
+    "formatted_type": "character varying(255)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "latitude",
+    "formatted_type": "numeric(10,7)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "longitude",
+    "formatted_type": "numeric(10,7)"
+  },
+  {
+    "table_name": "rumah_sakit",
+    "column_name": "status",
+    "formatted_type": "character varying(10)"
+  },
+  {
+    "table_name": "booking_idempotency",
+    "column_name": "scope",
+    "formatted_type": "character varying(32)"
+  },
+  {
+    "table_name": "booking_idempotency",
+    "column_name": "key_hash",
+    "formatted_type": "character(64)"
+  },
+  {
+    "table_name": "booking_idempotency",
+    "column_name": "payload_hash",
+    "formatted_type": "character(64)"
+  },
+  {
+    "table_name": "booking_idempotency",
+    "column_name": "booking_id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "version",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "applied_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "kode_booking",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "kode_rs",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "nama_rs",
+    "formatted_type": "character varying(200)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "nama_pasien",
+    "formatted_type": "character varying(100)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "no_telp",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "tanggal_masuk",
+    "formatted_type": "date"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "tanggal_keluar",
+    "formatted_type": "date"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "jenis_kamar",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "catatan",
+    "formatted_type": "character varying"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "status",
+    "formatted_type": "character varying(15)"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "created_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "booking_kamar",
+    "column_name": "updated_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "roles",
+    "column_name": "kode",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "roles",
+    "column_name": "deskripsi",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "role_permissions",
+    "column_name": "role_kode",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "role_permissions",
+    "column_name": "permission",
+    "formatted_type": "character varying(50)"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "username",
+    "formatted_type": "character varying(50)"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "password_hash",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "nama_lengkap",
+    "formatted_type": "character varying(100)"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "role_kode",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "aktif",
+    "formatted_type": "boolean"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "failed_attempts",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "locked_until",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "last_login",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "created_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "admin_users",
+    "column_name": "updated_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "admin_sessions",
+    "column_name": "token_hash",
+    "formatted_type": "character(64)"
+  },
+  {
+    "table_name": "admin_sessions",
+    "column_name": "user_id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "admin_sessions",
+    "column_name": "created_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "admin_sessions",
+    "column_name": "expires_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "rs_id",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "nama_dokter",
+    "formatted_type": "character varying(120)"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "spesialisasi",
+    "formatted_type": "character varying(80)"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "hari",
+    "formatted_type": "smallint"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "jam_mulai",
+    "formatted_type": "time without time zone"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "jam_selesai",
+    "formatted_type": "time without time zone"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "kuota_per_sesi",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "aktif",
+    "formatted_type": "boolean"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "created_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "jadwal_konsultasi",
+    "column_name": "updated_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "kode_reservasi",
+    "formatted_type": "character varying(24)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "jadwal_id",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "rs_id",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "nama_pasien",
+    "formatted_type": "character varying(100)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "no_telp",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "tanggal",
+    "formatted_type": "date"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "keluhan",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "status",
+    "formatted_type": "character varying(15)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "idempotency_key",
+    "formatted_type": "character varying(64)"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "created_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "reservasi_konsultasi",
+    "column_name": "updated_at",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "id",
+    "formatted_type": "bigint"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "waktu",
+    "formatted_type": "timestamp with time zone"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "aktor",
+    "formatted_type": "character varying(50)"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "aksi",
+    "formatted_type": "character varying(10)"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "tabel",
+    "formatted_type": "character varying(50)"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "record_id",
+    "formatted_type": "text"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "data_lama",
+    "formatted_type": "jsonb"
+  },
+  {
+    "table_name": "audit_log",
+    "column_name": "data_baru",
+    "formatted_type": "jsonb"
+  },
+  {
+    "table_name": "kuota_kamar",
+    "column_name": "rs_id",
+    "formatted_type": "character varying(20)"
+  },
+  {
+    "table_name": "kuota_kamar",
+    "column_name": "jenis_kamar",
+    "formatted_type": "character varying(30)"
+  },
+  {
+    "table_name": "kuota_kamar",
+    "column_name": "kapasitas",
+    "formatted_type": "integer"
+  },
+  {
+    "table_name": "kuota_kamar",
+    "column_name": "updated_at",
+    "formatted_type": "timestamp with time zone"
+  }
+]

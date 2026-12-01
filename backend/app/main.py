@@ -11,11 +11,12 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import settings
-from app.database.connection import engine
-from app.database import models  # noqa: F401 — trigger ORM model registration
+from app.database import models, orm_models  # noqa: F401 — trigger ORM model registration
+from app.database.connection import admin_engine, engine
 from app.database.migrate import run_migrations
-from app.routers import admin, api, booking, chat, konsultasi, semantic
-from app.services.admin_auth import ensure_default_admin
+from app.database.seed_msbd import seed_msbd_data
+from app.routers import admin, api, auth_pasien, booking, chat, konsultasi, poliklinik_ulasan, semantic
+from app.services.admin_auth import ensure_default_admin, ensure_demo_operator
 from app.services.rdf_loader import load_all
 
 log = logging.getLogger("carisehat")
@@ -44,10 +45,13 @@ async def _boot():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Auto-create tabel baru (booking_kamar) tanpa perlu rebuild volume PostgreSQL
-    models.Base.metadata.create_all(engine)
+    # Gunakan admin_engine agar runtime (carisehat_app) tidak memerlukan privilege DDL.
+    models.Base.metadata.create_all(admin_engine)
     try:  # migrasi SQL idempotent (admin, kuota, jadwal, trigger, view) + akun admin awal
-        await asyncio.to_thread(run_migrations, engine)
+        await asyncio.to_thread(run_migrations, admin_engine)
         await asyncio.to_thread(ensure_default_admin)
+        await asyncio.to_thread(ensure_demo_operator)
+        await asyncio.to_thread(seed_msbd_data)
     except Exception:
         log.exception("Migrasi/seed admin gagal; fitur admin & kuota tidak aktif sampai diperbaiki.")
     task = asyncio.create_task(_boot()) if settings.auto_load_rdf else None
@@ -70,6 +74,8 @@ async def database_error(request: Request, exc: SQLAlchemyError):
 
 
 app.include_router(api.router)
+app.include_router(auth_pasien.router)
+app.include_router(poliklinik_ulasan.router)
 app.include_router(booking.router)
 app.include_router(konsultasi.router)
 app.include_router(admin.router)

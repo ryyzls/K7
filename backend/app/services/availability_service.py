@@ -30,6 +30,8 @@ def hospital_name(rs_id: str) -> str | None:
 
 def kamar_availability(db: Session, rs_id: str, masuk: datetime.date | None = None,
                        keluar: datetime.date | None = None) -> list[dict]:
+    from app.database.connection import set_public_rls
+    set_public_rls(db)
     masuk = masuk or wib_today()
     rows = db.execute(
         text(

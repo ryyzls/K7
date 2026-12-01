@@ -1,14 +1,30 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  addFavoriteRs,
+  getPatientDashboard,
+  loginPatient,
+  logoutPatient,
+  registerPatient,
+  removeFavoriteRs,
+} from '../api';
 
 const AppContext = createContext(null);
 
 const USER_KEY = 'carisehat_user';
+const TOKEN_KEY = 'carisehat_token';
 const FAVORITES_KEY = 'carisehat_favorites';
+const COMPARE_KEY = 'carisehat_compare';
+const MAX_COMPARE = 3;
 
 function readStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(fallback)) {
+      return Array.isArray(parsed) ? parsed : fallback;
+    }
+    return parsed ?? fallback;
   } catch {
     return fallback;
   }
@@ -16,18 +32,36 @@ function readStorage(key, fallback) {
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(() => readStorage(USER_KEY, null));
+  const [token, setToken] = useState(() => {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
   const [loginOpen, setLoginOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const [favorites, setFavorites] = useState(() => readStorage(FAVORITES_KEY, []));
+  const [compareIds, setCompareIds] = useState(() => readStorage(COMPARE_KEY, []).slice(0, MAX_COMPARE));
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
 
   useEffect(() => {
     try {
       if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
       else localStorage.removeItem(USER_KEY);
     } catch {
-      /* localStorage can be unavailable in private mode */
+      /* ignore */
     }
   }, [user]);
+
+  useEffect(() => {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      /* ignore */
+    }
+  }, [token]);
 
   useEffect(() => {
     try {
@@ -37,6 +71,14 @@ export function AppProvider({ children }) {
     }
   }, [favorites]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(COMPARE_KEY, JSON.stringify(compareIds));
+    } catch {
+      /* ignore */
+    }
+  }, [compareIds]);
+
   const toast = useCallback((message, tone = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     setToasts((current) => [...current, { id, message, tone }]);
@@ -45,45 +87,131 @@ export function AppProvider({ children }) {
     }, 4200);
   }, []);
 
+  const syncServerFavorites = useCallback(async (activeToken) => {
+    if (!activeToken) return;
+    try {
+      const dash = await getPatientDashboard(activeToken);
+      if (dash?.profil) setUser(dash.profil);
+      if (Array.isArray(dash?.favorit_rs)) {
+        setFavorites(dash.favorit_rs.map((item) => item.rs_id));
+      }
+    } catch (err) {
+      if (err.status === 401) {
+        setToken('');
+        setUser(null);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (token) syncServerFavorites(token);
+  }, [token, syncServerFavorites]);
+
   const openLogin = useCallback(() => setLoginOpen(true), []);
   const closeLogin = useCallback(() => setLoginOpen(false), []);
 
   const login = useCallback(
-    (provider = 'Google') => {
-      const simulated = {
-        name: 'Pengguna CariSehat',
-        provider,
-        signedInAt: new Date().toISOString(),
-      };
-      setUser(simulated);
+    async (usernameOrEmail, password) => {
+      const res = await loginPatient({
+        username_or_email: usernameOrEmail,
+        password,
+      });
+      setToken(res.access_token);
+      setUser(res.user);
       setLoginOpen(false);
-      toast(`Masuk sebagai pengguna simulasi via ${provider}.`, 'success');
+      toast(`Selamat datang, ${res.user.nama_lengkap}!`, 'success');
+      return res;
     },
     [toast],
   );
 
-  const logout = useCallback(() => {
+  const registerAndLogin = useCallback(
+    async (payload) => {
+      await registerPatient(payload);
+      return login(payload.username, payload.password);
+    },
+    [login],
+  );
+
+  const logout = useCallback(async () => {
+    const currentToken = token;
+    setToken('');
     setUser(null);
-    toast('Anda telah keluar dari sesi simulasi.', 'info');
-  }, [toast]);
+    setFavorites([]);
+    if (currentToken) {
+      logoutPatient(currentToken).catch(() => {});
+    }
+    toast('Anda telah keluar dari akun pasien.', 'info');
+  }, [token, toast]);
 
   const toggleFavorite = useCallback(
-    (id) => {
+    async (id) => {
+      const exists = favorites.includes(id);
+      if (token) {
+        try {
+          if (exists) {
+            await removeFavoriteRs(id, token);
+            setFavorites((current) => current.filter((item) => item !== id));
+            toast('Rumah sakit dihapus dari daftar favorit akun.', 'info');
+          } else {
+            await addFavoriteRs(id, null, token);
+            setFavorites((current) => [...new Set([...current, id])]);
+            toast('Rumah sakit disimpan ke daftar favorit Anda.', 'success');
+          }
+          return;
+        } catch (err) {
+          toast(`Gagal memperbarui favorit: ${err.message}`, 'error');
+          return;
+        }
+      }
+
       let added = false;
       setFavorites((current) => {
         if (current.includes(id)) return current.filter((item) => item !== id);
         added = true;
         return [...current, id];
       });
-      toast(added ? 'Rumah sakit disimpan ke favorit.' : 'Rumah sakit dihapus dari favorit.', added ? 'success' : 'info');
+      toast(
+        added
+          ? 'Disimpan sementara di peramban. Masuk akun pasien untuk sinkronisasi permanen.'
+          : 'Rumah sakit dihapus dari favorit.',
+        added ? 'success' : 'info',
+      );
     },
-    [toast],
+    [favorites, token, toast],
   );
+
+  const toggleCompare = useCallback(
+    (id) => {
+      if (!id) return;
+      if (compareIds.includes(id)) {
+        setCompareIds((current) => current.filter((item) => item !== id));
+        toast('Rumah sakit dihapus dari daftar perbandingan.', 'info');
+        return;
+      }
+      if (compareIds.length >= MAX_COMPARE) {
+        toast(`Maksimal ${MAX_COMPARE} rumah sakit dapat dibandingkan sekaligus.`, 'info');
+        setCompareModalOpen(true);
+        return;
+      }
+      setCompareIds((current) => [...current, id]);
+      toast('Rumah sakit ditambahkan ke daftar perbandingan.', 'success');
+    },
+    [compareIds, toast],
+  );
+
+  const clearCompare = useCallback(() => {
+    setCompareIds([]);
+    setCompareModalOpen(false);
+  }, []);
 
   const value = useMemo(
     () => ({
       user,
+      token,
+      isAuthenticated: Boolean(user && token),
       login,
+      registerAndLogin,
       logout,
       loginOpen,
       openLogin,
@@ -93,8 +221,32 @@ export function AppProvider({ children }) {
       favorites,
       toggleFavorite,
       isFavorite: (id) => favorites.includes(id),
+      compareIds,
+      maxCompare: MAX_COMPARE,
+      toggleCompare,
+      clearCompare,
+      isCompared: (id) => compareIds.includes(id),
+      compareModalOpen,
+      setCompareModalOpen,
     }),
-    [user, login, logout, loginOpen, openLogin, closeLogin, toasts, toast, favorites, toggleFavorite],
+    [
+      user,
+      token,
+      login,
+      registerAndLogin,
+      logout,
+      loginOpen,
+      openLogin,
+      closeLogin,
+      toasts,
+      toast,
+      favorites,
+      toggleFavorite,
+      compareIds,
+      toggleCompare,
+      clearCompare,
+      compareModalOpen,
+    ],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

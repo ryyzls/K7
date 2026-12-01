@@ -15,10 +15,10 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.database.connection import get_db
+from app.database.connection import get_db, public_rls_context, set_ticket_lookup_rls
 from app.services.availability_service import hospital_name
 
-router = APIRouter(prefix="/api/konsultasi", tags=["Konsultasi"])
+router = APIRouter(prefix="/api/konsultasi", tags=["Konsultasi"], dependencies=[Depends(public_rls_context)])
 _PGCODE_STATUS = {"CS409": 409, "CS404": 404, "CS422": 422}
 
 
@@ -72,6 +72,7 @@ def buat_reservasi(data: ReservasiCreate, db: Session = Depends(get_db),
                 dict(kode=kode, jadwal=data.jadwal_id, pasien=data.nama_pasien, telp=data.no_telp,
                      tgl=data.tanggal, keluhan=data.keluhan, idem=idem),
             ).scalar_one()
+            set_ticket_lookup_rls(db, kode)
             row = db.execute(
                 text("SELECT id, kode_reservasi, jadwal_id, rs_id, nama_pasien, no_telp, tanggal, keluhan, status, created_at "
                      "FROM reservasi_konsultasi WHERE id = :id"), {"id": new_id}).mappings().one()
@@ -105,6 +106,7 @@ def buat_reservasi(data: ReservasiCreate, db: Session = Depends(get_db),
 
 @router.get("/reservasi/{kode}", summary="Cek status reservasi (kode + nomor telepon)")
 def cek_reservasi(kode: str, no_telp: Annotated[str, Query(min_length=5, max_length=20)], db: Session = Depends(get_db)):
+    set_ticket_lookup_rls(db, kode.upper())
     row = db.execute(
         text("SELECT r.kode_reservasi, r.rs_id, r.nama_pasien, r.no_telp, r.tanggal, r.status, "
              "j.nama_dokter, j.spesialisasi, to_char(j.jam_mulai,'HH24:MI') AS jam_mulai, "

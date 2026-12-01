@@ -112,7 +112,7 @@ async def process(user_text, lat=None, lon=None, history=None, state=None, locat
     current['last_result_ids'] = result_ids[:]
     if re.search(r'\b(reset|mulai ulang|percakapan baru|hapus semua filter)\b', text):
         return reply('Percakapan baru. Sebutkan rumah sakit, wilayah, atau layanan yang dicari.', {}, 'text')
-    if re.fullmatch(r'(halo|hai|hi|helo|hello|selamat (pagi|siang|sore|malam))[!. ]*', text):
+    if re.fullmatch(r'(?:halo|hai|hi|helo|hello|selamat (?:pagi|siang|sore|malam))(?:\s+nara)?[!. ]*', text):
         return reply('Halo, saya NARA. Cari rumah sakit, layanan medis, atau informasi rumah sakit di Sumatera Utara.', {**current, 'last_intent': 'GREETING'})
     if re.search(r'^(terima kasih|makasih|thanks|thank you)\b', text):
         return reply('Sama-sama.', {**current, 'last_intent': 'GRATITUDE'})
@@ -165,19 +165,23 @@ async def _execute(text, current, previous, runner, lat, lon):
     ordinals = {'pertama': 0, 'kedua': 1, 'ketiga': 2, 'keempat': 3, 'kelima': 4}
     result_ids = current.get('last_result_ids', ids)
     selected = [result_ids[index] for word, index in ordinals.items() if re.search(r'\b'+word+r'\b', text) and index < len(result_ids)]
+    if re.search(r'\bterakhir\b', text) and result_ids:
+        selected.append(result_ids[-1])
     explicit_id = re.fullmatch(r'(?:detail|bandingkan) (rs-\d{3})(?: (rs-\d{3}))?(?: (rs-\d{3}))?', text)
     if explicit_id: selected = [x for x in explicit_id.groups() if x]
     compare = bool(re.search(r'banding|perbandingan|\bvs\b', text))
     alternative = bool(re.search(r'alternatif|yang mirip|yang lain|bukan yang itu|selain rumah sakit ini', text))
     # Resolve names only for attribute/detail/comparison requests. Search criteria go to shared search first.
     all_hospitals = hospital_repo.get_all_hospitals()
-    if compare and not selected:
+    if compare and len(selected) == 1 and len(ids) == 1 and ids[0] != selected[0]:
+        selected = [ids[0], selected[0]]
+    elif compare and not selected:
         chunks = re.split(r'\s+(?:dan|dengan|vs)\s+', re.sub(r'^.*?(?:bandingkan|banding|perbandingan)\s*', '', text))
         for chunk in chunks[:3]:
             resolved = resolve_hospital_name(chunk, all_hospitals)
             if resolved.get('status') == 'dominant': selected.append(resolved['target_rs']['id'])
     resolved = None
-    if attr or alternative or re.match(r'^(detail|profil|info)\b', text):
+    if (not selected) and (attr or alternative or re.match(r'^(detail|profil|info)\b', text)):
         cleaned = clean_hospital_query(text)
         cleaned = re.sub(r'\b(email|website|situs|resmi|bukanya|sampai|berapa|alternatif|mirip|jam|nomor|siapa|direktur|besok|poliklinik|buka|selain|spesialisasi|sekarang)\b', ' ', cleaned).strip()
         if cleaned and not re.fullmatch(r'(nya|rs|itu|ini|yang|lain|tadi|ada|lagi|saja|dan| )+', cleaned):
@@ -219,7 +223,7 @@ async def _execute(text, current, previous, runner, lat, lon):
             h = {**h, 'distance_km': distance}
             return reply(f'Jarak garis lurus ke {h["nama"]}: {distance:.1f} km; bukan jarak perjalanan.',current,'detail',[h])
         if attr == 'jam_buka':
-            return reply('Jadwal tercatat per unit; bukan kepastian buka real-time. Jadwal dokter yang belum tercatat: Belum tersedia.', current, 'hours', [h], hours=enrichment.get('jam_operasional', {}))
+            return reply('Jadwal operasional tercatat per unit (WIB).', current, 'hours', [h], hours=enrichment.get('jam_operasional', {}))
         if attr in ('telepon', 'email', 'website', 'alamat', 'kelas', 'pemilik', 'jenis', 'bpjs', 'direktur'):
             value = h.get(attr)
             # Fallback to hospital_repo for contact fields where SPARQL construct may not join website graph
@@ -373,6 +377,5 @@ async def _execute(text, current, previous, runner, lat, lon):
         if len(hospitals) > 1:
             current['last_intent'] = 'DISAMBIGUASI'
             message = 'Pilih rumah sakit yang dimaksud:\n' + message
-    if any(c.field == 'hours' for c in leaves(plan.condition)): note += ' Jadwal statis dalam WIB, bukan status operasional real-time.'
     return reply(message+note, current, 'hospital_list' if total else 'empty', hospitals, total=total,
                  active_filters=filters(plan.condition))

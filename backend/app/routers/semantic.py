@@ -44,11 +44,20 @@ async def rs_page(request: Request, rs_id: str):
         alternatives = alt_res.get("alternatives", [])
     except Exception:
         alternatives = []
+    dbpedia_info = None
+    if h.get("kabkota"):
+        try:
+            import asyncio
+            from app.services.dbpedia_service import get_dbpedia_info
+            dbpedia_info = await asyncio.wait_for(get_dbpedia_info(h["kabkota"]), timeout=3.5)
+        except Exception:
+            dbpedia_info = None
     return templates.TemplateResponse(request, "rs_detail.html", {
         "h": h,
         "base": settings.base_uri,
         "onto": settings.onto_ns,
         "alternatives": alternatives,
+        "dbpedia": dbpedia_info,
     })
 
 

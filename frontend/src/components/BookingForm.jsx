@@ -24,7 +24,7 @@ function formatRupiahStatus(status) {
 }
 
 export default function BookingForm({ hospital }) {
-  const { toast } = useApp();
+  const { toast, token } = useApp();
   const [form, setForm] = useState({ ...EMPTY, tanggal_masuk: todayISO() });
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
@@ -97,7 +97,7 @@ export default function BookingForm({ hospital }) {
       if (operationRef.current.body !== body || !operationRef.current.key) {
         operationRef.current = { body, key: crypto.randomUUID() };
       }
-      const response = await createBooking(payload, operationRef.current.key);
+      const response = await createBooking(payload, operationRef.current.key, token || undefined);
       setResult(response);
       setForm({ ...EMPTY, tanggal_masuk: minDate });
       operationRef.current = { body: '', key: '' };
