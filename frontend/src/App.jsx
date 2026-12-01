@@ -12,10 +12,23 @@ import RankingPage from './pages/RankingPage';
 import DetailPage from './pages/DetailPage';
 import MapPage from './pages/MapPage';
 
+function getPageTitle(pathname) {
+  if (pathname === '/') return 'CariSehat';
+  if (pathname === '/pencarian') return 'Direktori CariSehat';
+  if (pathname === '/peta') return 'Peta CariSehat';
+  if (pathname === '/peringkat') return 'Peringkat CariSehat';
+  if (pathname === '/dashboard') return 'Dashboard CariSehat';
+  if (pathname.startsWith('/rumah-sakit/') || pathname.startsWith('/rs/')) {
+    return 'Detail Rumah Sakit CariSehat';
+  }
+  return 'CariSehat';
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    document.title = getPageTitle(pathname);
   }, [pathname]);
   return null;
 }

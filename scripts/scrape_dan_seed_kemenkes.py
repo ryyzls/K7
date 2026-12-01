@@ -558,7 +558,7 @@ def sync_real_data_to_db(
                         """,
                         (rs_id, kode_poli, nama_poli, spes, f"Unit Poliklinik {idx_p:02d}", jam_op, 30),
                     )
-                    poli_id_map[(rs_id, spes)] = cur.fetchone()[0]
+                    poli_id_map[(rs_id, spes.strip().lower())] = cur.fetchone()[0]
                     poli_count += 1
 
             # 4. Masukkan HANYA dokter asli hasil ekstraksi website resmi RS
@@ -572,8 +572,8 @@ def sync_real_data_to_db(
                     continue
                 rs_terisi_dokter += 1
                 for doc in docs:
-                    spes = doc["spesialisasi"]
-                    pid = poli_id_map.get((rs_id, spes))
+                    spes = doc["spesialisasi"].strip()
+                    pid = poli_id_map.get((rs_id, spes.lower()))
                     nama_dokter = doc["nama_dokter"]
                     h1, m1 = map(int, doc["jam_mulai"].split(":"))
                     h2, m2 = map(int, doc["jam_selesai"].split(":"))
@@ -594,6 +594,18 @@ def sync_real_data_to_db(
                             (rs_id, pid, nama_dokter, spes, int(hari), jm, js),
                         )
                         jadwal_count += 1
+
+            # 5. Sinkronisasi defensif agar tidak ada jadwal dokter asli dengan poliklinik_id NULL
+            cur.execute(
+                """
+                UPDATE jadwal_konsultasi j
+                SET poliklinik_id = p.id
+                FROM poliklinik p
+                WHERE j.rs_id = p.rs_id
+                  AND lower(trim(j.spesialisasi)) = lower(trim(p.spesialisasi))
+                  AND j.poliklinik_id IS NULL
+                """
+            )
 
         conn.commit()
         print("\n=== SINKRONISASI DATA ASLI CARISEHAT SUMUT SELESAI ===")

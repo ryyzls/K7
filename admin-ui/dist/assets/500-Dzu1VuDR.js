@@ -1,1 +1,0 @@
-import{v as e}from"./index-BoaevvuS.js";var t=e;export{t as component};

@@ -45,8 +45,6 @@ import PoliklinikSection from '../components/PoliklinikSection';
 
 import UlasanSection from '../components/UlasanSection';
 
-import KnowledgeGraphModal from '../components/KnowledgeGraphModal';
-
 import { MinimalFooter } from '../components/Footer';
 
 
@@ -366,8 +364,6 @@ export default function DetailPage() {
   const [error, setError] = useState('');
 
   const [activeSec, setActiveSec] = useState('sec-profil');
-
-  const [kgOpen, setKgOpen] = useState(false);
 
 
 
@@ -696,22 +692,6 @@ export default function DetailPage() {
 
 
           <div className="flex flex-wrap items-center gap-2">
-
-            <button
-
-              type="button"
-
-              onClick={() => setKgOpen(true)}
-
-              className="inline-flex items-center gap-1.5 rounded-full border border-toba/30 bg-toba-mist px-3.5 py-1.5 text-xs font-bold text-toba-dark transition hover:bg-toba-soft"
-
-            >
-
-              <span className="material-symbols-outlined text-[16px]">hub</span>
-
-              Peta Keterkaitan Layanan
-
-            </button>
 
             <button
 
@@ -1870,8 +1850,6 @@ export default function DetailPage() {
       </main>
 
 
-
-      <KnowledgeGraphModal hospital={hospital} open={kgOpen} onClose={() => setKgOpen(false)} />
 
       <MinimalFooter />
 

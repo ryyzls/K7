@@ -12,6 +12,8 @@ import { todayISO } from '../utils';
 
 const HARI_LABEL = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
+const INITIAL_VISIBLE_POLI = 3;
+
 
 
 export default function PoliklinikSection({ hospital }) {
@@ -21,6 +23,8 @@ export default function PoliklinikSection({ hospital }) {
   const [data, setData] = useState(null);
 
   const [loading, setLoading] = useState(true);
+
+  const [showAllPoli, setShowAllPoli] = useState(false);
 
   const [selectedJadwal, setSelectedJadwal] = useState(null);
 
@@ -41,6 +45,8 @@ export default function PoliklinikSection({ hospital }) {
   const [ticket, setTicket] = useState(null);
 
   const idemRef = useRef({ body: '', key: '' });
+
+  const sectionRef = useRef(null);
 
 
 
@@ -77,6 +83,14 @@ export default function PoliklinikSection({ hospital }) {
       .finally(() => setLoading(false));
 
   };
+
+
+
+  useEffect(() => {
+
+    setShowAllPoli(false);
+
+  }, [hospital.id]);
 
 
 
@@ -192,11 +206,24 @@ export default function PoliklinikSection({ hospital }) {
 
   const poliklinikList = data?.poliklinik || [];
 
+  const visiblePoliklinik = showAllPoli
+    ? poliklinikList
+    : poliklinikList.slice(0, INITIAL_VISIBLE_POLI);
+
+  const handleTogglePoli = () => {
+    if (showAllPoli) {
+      setShowAllPoli(false);
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      setShowAllPoli(true);
+    }
+  };
+
 
 
   return (
 
-    <div className="animate-fade-in space-y-6">
+    <div ref={sectionRef} className="animate-fade-in scroll-mt-24 space-y-6">
 
       <div>
 
@@ -462,7 +489,7 @@ export default function PoliklinikSection({ hospital }) {
 
         <div className="space-y-4">
 
-          {poliklinikList.map((poli) => (
+          {visiblePoliklinik.map((poli) => (
 
             <div
 
@@ -586,6 +613,32 @@ export default function PoliklinikSection({ hospital }) {
             </div>
 
           ))}
+
+          {poliklinikList.length > INITIAL_VISIBLE_POLI ? (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={handleTogglePoli}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-teal-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50/70 hover:text-teal-800"
+              >
+                <span>{showAllPoli ? 'Lihat lebih sedikit' : 'Lihat lebih banyak'}</span>
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-transform duration-200 ${showAllPoli ? 'rotate-180' : ''}`}
+                >
+                  <path
+                    d="M5.5 7.75L10 12.25L14.5 7.75"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          ) : null}
 
         </div>
 
