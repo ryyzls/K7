@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { getAllHospitals, getFilterOptions } from '../api';
 import { colorOf } from '../components/HospitalCard';
-import LeafletMap, { translateInstruction } from '../components/LeafletMap';
+import LeafletMap from '../components/LeafletMap';
+import { formatDistanceId, formatDurationId, formatNavigationStep, translateInstruction } from '../utils/navigationLocalization';
 
 const MODES = [
   { id: 'driving', label: 'Mobil', icon: 'fa-car' },
@@ -10,104 +11,98 @@ const MODES = [
   { id: 'foot', label: 'Jalan Kaki', icon: 'fa-person-walking' },
 ];
 
-function formatDistance(meters) {
-  if (meters == null) return '—';
-  if (meters < 1000) return `${Math.round(meters)} m`;
-  return `${(meters / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} km`;
-}
-
-function formatDuration(seconds) {
-  if (seconds == null) return '—';
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} mnt`;
-  return `${Math.floor(minutes / 60)} j ${minutes % 60} mnt`;
-}
+const formatDistance = formatDistanceId;
+const formatDuration = formatDurationId;
 
 function getDirectionIcon(step) {
-  const text = (step.text || '').toLowerCase();
-  const type = (step.type || '').toLowerCase();
-  const modifier = (step.modifier || '').toLowerCase();
+  const meta = step?.iconKey ? step : formatNavigationStep(step);
+  const iconKey = meta.iconKey || 'straight';
+  const ariaLabel = meta.label || 'Lanjutkan';
 
-  // 1. Putar balik / U-Turn
-  if (
-    type.includes('turnaround') ||
-    type.includes('u-turn') ||
-    modifier.includes('u-turn') ||
-    text.includes('putar balik') ||
-    text.includes('u-turn')
-  ) {
+  // 1. Tiba di tujuan (selalu dicek paling pertama agar tidak tertimpa modifier kanan/kiri)
+  if (iconKey === 'arrive') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Putar balik">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#dc2626" stroke="#991b1b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+        <circle cx="12" cy="9" r="2.5" fill="#fff" />
+      </svg>
+    );
+  }
+
+  // 2. Putar balik / U-Turn
+  if (iconKey === 'uturn') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <path d="M19 20V9a5 5 0 0 0-10 0v11" />
         <polyline points="5 16 9 20 13 16" />
       </svg>
     );
   }
 
-  // 2. Belok kanan tajam
-  if (type.includes('sharpright') || text.includes('kanan tajam')) {
+  // 3. Belok tajam ke kanan
+  if (iconKey === 'sharp_right') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Belok kanan tajam">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <path d="M5 19V11a3 3 0 0 1 3-3h12" />
         <polyline points="15 4 19 8 15 12" />
       </svg>
     );
   }
 
-  // 3. Belok kiri tajam
-  if (type.includes('sharpleft') || text.includes('kiri tajam')) {
+  // 4. Belok tajam ke kiri
+  if (iconKey === 'sharp_left') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Belok kiri tajam">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <path d="M19 19V11a3 3 0 0 0-3-3H4" />
         <polyline points="9 4 5 8 9 12" />
       </svg>
     );
   }
 
-  // 4. Serong kanan
-  if (type.includes('slightright') || text.includes('serong kanan')) {
+  // 5. Serong kanan
+  if (iconKey === 'slight_right') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Serong kanan">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <line x1="7" y1="17" x2="17" y2="7" />
         <polyline points="7 7 17 7 17 17" />
       </svg>
     );
   }
 
-  // 5. Serong kiri
-  if (type.includes('slightleft') || text.includes('serong kiri')) {
+  // 6. Serong kiri
+  if (iconKey === 'slight_left') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Serong kiri">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <line x1="17" y1="17" x2="7" y2="7" />
         <polyline points="17 7 7 7 7 17" />
       </svg>
     );
   }
 
-  // 6. Belok kanan
-  if (type.includes('right') || modifier.includes('right') || text.includes('belok kanan') || text.includes('ke kanan')) {
+  // 7. Belok kanan
+  if (iconKey === 'right') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Belok kanan">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <path d="M6 19V11a3 3 0 0 1 3-3h9" />
         <polyline points="14 4 18 8 14 12" />
       </svg>
     );
   }
 
-  // 7. Belok kiri
-  if (type.includes('left') || modifier.includes('left') || text.includes('belok kiri') || text.includes('ke kiri')) {
+  // 8. Belok kiri
+  if (iconKey === 'left') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Belok kiri">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <path d="M18 19V11a3 3 0 0 0-3-3H9" />
         <polyline points="10 4 6 8 10 12" />
       </svg>
     );
   }
 
-  // 8. Bundaran / Roundabout
-  if (type.includes('roundabout') || text.includes('bundaran')) {
+  // 9. Bundaran
+  if (iconKey === 'roundabout') {
     return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Bundaran">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
         <circle cx="12" cy="12" r="5" />
         <path d="M12 2a10 10 0 0 1 9 6" />
         <polyline points="21 4 21 8 17 8" />
@@ -115,24 +110,9 @@ function getDirectionIcon(step) {
     );
   }
 
-  // 9. Tiba di tujuan
-  if (
-    type.includes('destination') ||
-    type.includes('waypoint') ||
-    text.includes('sampai di tujuan') ||
-    text.includes('tiba di tujuan')
-  ) {
-    return (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="#dc2626" stroke="#991b1b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Tiba di tujuan">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-        <circle cx="12" cy="9" r="2.5" fill="#fff" />
-      </svg>
-    );
-  }
-
-  // 10. Mulai / Lurus / Default
+  // 10. Lurus / Mulai
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label="Lurus">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-label={ariaLabel} title={ariaLabel}>
       <line x1="12" y1="19" x2="12" y2="5" />
       <polyline points="7 10 12 5 17 10" />
     </svg>
@@ -157,6 +137,7 @@ export default function MapPage() {
   const [routeInfo, setRouteInfo] = useState(null);
   const [routeError, setRouteError] = useState('');
   const [originAddress, setOriginAddress] = useState('');
+  const [activeStepIndex, setActiveStepIndex] = useState(null);
 
   // Reverse-geocode origin coordinates to human-readable street/place name
   useEffect(() => {
@@ -205,6 +186,7 @@ export default function MapPage() {
         if (routeActive) {
           setRouteActive(false);
           setRouteInfo(null);
+          setActiveStepIndex(null);
         } else if (selectedId) {
           setSelectedId('');
         } else {
@@ -238,6 +220,7 @@ export default function MapPage() {
     setSelectedId(h.id);
     setRouteActive(true);
     setRouteInfo(null);
+    setActiveStepIndex(null);
     setRouteError('');
   };
 
@@ -256,6 +239,7 @@ export default function MapPage() {
             onClick={() => {
               setRouteActive(false);
               setRouteInfo(null);
+              setActiveStepIndex(null);
             }}
           >
             <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Kembali ke Peta
@@ -288,7 +272,10 @@ export default function MapPage() {
                 key={m.id}
                 type="button"
                 aria-pressed={routeMode === m.id}
-                onClick={() => setRouteMode(m.id)}
+                onClick={() => {
+                  setRouteMode(m.id);
+                  setActiveStepIndex(null);
+                }}
               >
                 <i className={`fa-solid ${m.icon}`} aria-hidden="true" style={{ fontSize: '1.2rem', marginBottom: 4 }} />
                 <span>{m.label}</span>
@@ -319,45 +306,58 @@ export default function MapPage() {
                 Petunjuk Arah Belokan
               </h3>
               <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.6rem' }}>
-                {routeInfo.instructions.map((step, idx) => (
-                  <li
-                    key={idx}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.65rem',
-                      fontSize: '0.82rem',
-                      padding: '0.5rem 0.6rem',
-                      borderRadius: 8,
-                      background: idx % 2 === 0 ? '#f8fafc' : '#fff',
-                      border: '1px solid #f1f5f9',
-                    }}
-                  >
-                    <span
-                      style={{
-                        minWidth: 26,
-                        height: 26,
-                        borderRadius: 6,
-                        background: 'var(--toba-mist)',
-                        color: 'var(--toba-d)',
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                        marginTop: 2,
-                      }}
-                    >
-                      {getDirectionIcon(step)}
-                    </span>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 600, color: 'var(--ink)' }}>{translateInstruction(step.text)}</div>
-                      {step.distance > 0 && (
-                        <div style={{ fontSize: '0.74rem', color: 'var(--mute)', marginTop: 2 }}>
-                          {formatDistance(step.distance)}
+                {routeInfo.instructions.map((step, idx) => {
+                  const isActive = idx === activeStepIndex;
+                  const hasCoord = step.lat != null && step.lon != null;
+                  return (
+                    <li key={idx}>
+                      <button
+                        type="button"
+                        onClick={() => hasCoord && setActiveStepIndex(idx)}
+                        aria-pressed={isActive}
+                        className={`route-step-btn${isActive ? ' is-active' : ''}`}
+                        style={{
+                          width: '100%',
+                          textAlign: 'left',
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '0.65rem',
+                          fontSize: '0.82rem',
+                          padding: '0.55rem 0.65rem',
+                          borderRadius: 8,
+                          background: isActive ? '#f0fdfa' : idx % 2 === 0 ? '#f8fafc' : '#fff',
+                          border: isActive ? '1.5px solid #0f766e' : '1px solid #f1f5f9',
+                          cursor: hasCoord ? 'pointer' : 'default',
+                          transition: 'background 0.15s ease, border-color 0.15s ease',
+                        }}
+                      >
+                        <span
+                          style={{
+                            minWidth: 26,
+                            height: 26,
+                            borderRadius: 6,
+                            background: isActive ? '#0f766e' : 'var(--toba-mist)',
+                            color: isActive ? '#fff' : 'var(--toba-d)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            flexShrink: 0,
+                            marginTop: 2,
+                          }}
+                        >
+                          {getDirectionIcon(step)}
+                        </span>
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontWeight: 600, color: 'var(--ink)' }}>{translateInstruction(step.text)}</div>
+                          {step.distance > 0 && (
+                            <div style={{ fontSize: '0.74rem', color: 'var(--mute)', marginTop: 2 }}>
+                              {formatDistance(step.distance)}
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </div>
-                  </li>
-                ))}
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           )}
@@ -381,8 +381,10 @@ export default function MapPage() {
             showPopup={false}
             routeTarget={selectedHospital}
             routeMode={routeMode}
+            focusedStep={activeStepIndex != null ? routeInfo?.instructions?.[activeStepIndex] || null : null}
             onRouteInfo={(info) => {
               setRouteInfo(info);
+              setActiveStepIndex(null);
               setRouteError('');
             }}
             onRouteError={(err) => setRouteError(err.message || 'Gagal menghitung rute')}

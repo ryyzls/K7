@@ -498,7 +498,7 @@ export default function SearchPage() {
               {hasFilter && (
                 <div className="filter-reset-row">
                   <button
-                    className="link-btn"
+                    className="filter-reset-btn"
                     id="reset"
                     type="button"
                     onClick={handleResetFilters}

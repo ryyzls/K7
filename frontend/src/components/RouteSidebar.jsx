@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react';
+import { formatDistanceId, formatDurationId, formatNavigationStep } from '../utils/navigationLocalization';
 
 const modes = [['driving','Mobil','directions_car'],['foot','Jalan kaki','directions_walk'],['motorcycle','Motor','two_wheeler']];
-const distance = n => n < 1000 ? `${Math.round(n)} m` : `${(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})} km`;
-const duration = n => { const m=Math.round(n/60); return m<60?`${m} mnt`:`${Math.floor(m/60)} j ${m%60} mnt`; };
-function turn(type){const t=String(type).toLowerCase();if(t.includes('turnaround')||t.includes('uturn'))return 'u_turn_left';if(t.includes('right'))return 'turn_right';if(t.includes('left'))return 'turn_left';if(t.includes('reach'))return 'flag';if(t.includes('roundabout'))return 'roundabout_right';return 'straight';}
+function turn(step){
+  const iconKey = step?.iconKey || formatNavigationStep(step).iconKey;
+  if(iconKey==='uturn')return 'u_turn_left';
+  if(iconKey==='sharp_right'||iconKey==='right')return 'turn_right';
+  if(iconKey==='sharp_left'||iconKey==='left')return 'turn_left';
+  if(iconKey==='slight_right')return 'turn_slight_right';
+  if(iconKey==='slight_left')return 'turn_slight_left';
+  if(iconKey==='arrive')return 'flag';
+  if(iconKey==='roundabout')return 'roundabout_right';
+  return 'straight';
+}
 
 export default function RouteSidebar({hospital,mode,info,error,onMode,onClose}) {
   const [address,setAddress]=useState('Menentukan titik berangkat');
@@ -31,9 +40,9 @@ export default function RouteSidebar({hospital,mode,info,error,onMode,onClose}) 
       <div><span className="material-symbols-outlined">location_on</span><div><small>Tujuan</small><strong>{hospital.nama}</strong></div></div>
     </div>
     <section className="parity-route-summary" aria-live="polite">
-      {error?<p role="alert">{error}</p>:info?<><h2>Rute perjalanan</h2><p>{distance(info.distance)} <span className="ml-3">{duration(info.time)}</span></p></>:<p>Menghitung rute dari lokasi Anda...</p>}
+      {error?<p role="alert">{error}</p>:info?<><h2>Rute perjalanan</h2><p>{formatDistanceId(info.distance)} <span className="ml-3">{formatDurationId(info.time)}</span></p></>:<p>Menghitung rute dari lokasi Anda...</p>}
       <p className="parity-route-note">Estimasi tanpa kondisi lalu lintas langsung. Pilihan motor membuka Google Maps.</p>
     </section>
-    {!!info?.instructions?.length&&<ol className="parity-route-steps" aria-label="Petunjuk perjalanan">{info.instructions.map((step,i)=><li key={i}><span className="material-symbols-outlined" aria-hidden="true">{turn(step.type)}</span><span>{step.text}</span><small>{distance(step.distance||0)}</small></li>)}</ol>}
+    {!!info?.instructions?.length&&<ol className="parity-route-steps" aria-label="Petunjuk perjalanan">{info.instructions.map((step,i)=><li key={i}><span className="material-symbols-outlined" aria-hidden="true">{turn(step)}</span><span>{step.text}</span><small>{formatDistanceId(step.distance||0)}</small></li>)}</ol>}
   </aside>;
 }

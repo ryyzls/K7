@@ -1,7 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-
-import { Link } from 'react-router-dom';
 
 import { checkUnifiedTicket } from '../api';
 
@@ -82,18 +80,42 @@ export function ETicketCard({ ticket, onClose }) {
   };
 
   const st = statusMap[ticket.status] || {
-
     label: ticket.status || 'Terdaftar',
-
     cls: 'bg-toba-mist text-toba-dark border-toba/25',
-
   };
 
+  const cardRef = useRef(null);
 
+  const handlePrintTicket = () => {
+    const node = cardRef.current;
+    if (!node) {
+      window.print();
+      return;
+    }
+    const prev = document.getElementById('eticket-print-clone');
+    if (prev) prev.remove();
+
+    const clone = node.cloneNode(true);
+    clone.id = 'eticket-print-clone';
+    clone.querySelectorAll('.eticket-no-print').forEach((el) => el.remove());
+
+    document.body.appendChild(clone);
+    document.body.classList.add('printing-eticket');
+
+    const cleanup = () => {
+      document.body.classList.remove('printing-eticket');
+      const el = document.getElementById('eticket-print-clone');
+      if (el) el.remove();
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    setTimeout(cleanup, 1000);
+  };
 
   return (
 
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+    <div ref={cardRef} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
 
       <div className="ulos" aria-hidden="true" />
 
@@ -187,7 +209,7 @@ export function ETicketCard({ ticket, onClose }) {
 
 
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-slate-200 pt-4">
+        <div className="eticket-no-print mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-slate-200 pt-4">
 
           <button
 
@@ -217,7 +239,7 @@ export function ETicketCard({ ticket, onClose }) {
 
             type="button"
 
-            onClick={() => window.print()}
+            onClick={handlePrintTicket}
 
             className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
 
@@ -228,26 +250,6 @@ export function ETicketCard({ ticket, onClose }) {
             Cetak
 
           </button>
-
-
-
-          {ticket.rs_id ? (
-
-            <Link
-
-              to={`/rumah-sakit/${encodeURIComponent(ticket.rs_id)}`}
-
-              onClick={onClose}
-
-              className="inline-flex items-center justify-center gap-1 rounded-full border border-toba/30 bg-toba-mist px-3.5 py-2 text-xs font-bold text-toba-dark transition hover:bg-toba-soft"
-
-            >
-
-              Profil RS
-
-            </Link>
-
-          ) : null}
 
         </div>
 

@@ -361,6 +361,59 @@
   transform: rotate(45deg);
 }
 
+.carisehat-step-pin-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.carisehat-step-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.carisehat-step-pin-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.25);
+  animation: carisehat-step-pulse 1.6s ease-out infinite;
+}
+
+.carisehat-step-pin-dot {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #0f766e;
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+}
+
+@keyframes carisehat-step-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.route-step-btn:hover:not(:disabled) {
+  border-color: #99f6e4 !important;
+  background: #f0fdfa !important;
+}
+
 .leaflet-popup-close-button {
   right: 6px !important;
   top: 6px !important;
@@ -1804,8 +1857,30 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Reset filter button */
 .filter-reset-row {
+  grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
+  margin-top: 0.15rem;
+}
+.filter-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--toba);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.filter-reset-btn:hover {
+  background: var(--toba);
+  border-color: var(--toba);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
 }
 .link-btn {
   background: none;
@@ -2114,5 +2189,29 @@ ul.clean-bullet-list li {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Cetak khusus E-Ticket saja (1 halaman, tanpa konten halaman lainnya) */
+#eticket-print-clone {
+  display: none;
+}
+@media print {
+  body.printing-eticket {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-eticket > *:not(#eticket-print-clone) {
+    display: none !important;
+  }
+  body.printing-eticket #eticket-print-clone {
+    display: block !important;
+    max-width: 560px;
+    margin: 24px auto;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

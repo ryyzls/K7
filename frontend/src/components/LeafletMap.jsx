@@ -1,68 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { KELAS_COLOR } from '../constants';
 import { cn } from '../utils';
+import { formatNavigationStep, translateInstruction } from '../utils/navigationLocalization';
+
+export { translateInstruction };
 
 let cachedPosition = null;
-
-export function translateInstruction(text) {
-  if (!text) return 'Lanjut di rute';
-  return text
-    .replace(/^Head\s+northwest/i, 'Mulai ke arah barat laut')
-    .replace(/^Head\s+northeast/i, 'Mulai ke arah timur laut')
-    .replace(/^Head\s+southwest/i, 'Mulai ke arah barat daya')
-    .replace(/^Head\s+southeast/i, 'Mulai ke arah tenggara')
-    .replace(/^Head\s+north/i, 'Mulai ke arah utara')
-    .replace(/^Head\s+south/i, 'Mulai ke arah selatan')
-    .replace(/^Head\s+east/i, 'Mulai ke arah timur')
-    .replace(/^Head\s+west/i, 'Mulai ke arah barat')
-    .replace(/^Head/i, 'Mulai perjalanan')
-    .replace(/You have arrived at your destination/gi, 'Anda telah tiba di tujuan')
-    .replace(/Destination reached/gi, 'Anda telah tiba di tujuan')
-    .replace(/\b(?:on|at|to)\s+the\s+left\b/gi, 'di sebelah kiri')
-    .replace(/\b(?:on|at|to)\s+the\s+right\b/gi, 'di sebelah kanan')
-    .replace(/\bthe\s+left\b/gi, 'sebelah kiri')
-    .replace(/\bthe\s+right\b/gi, 'sebelah kanan')
-    .replace(/\bTurn\s+sharp\s+right\b/gi, 'Belok kanan tajam')
-    .replace(/\bTurn\s+sharp\s+left\b/gi, 'Belok kiri tajam')
-    .replace(/\bTurn\s+slight\s+right\b/gi, 'Serong kanan')
-    .replace(/\bTurn\s+slight\s+left\b/gi, 'Serong kiri')
-    .replace(/\bTurn\s+right\b/gi, 'Belok kanan')
-    .replace(/\bTurn\s+left\b/gi, 'Belok kiri')
-    .replace(/\bMake\s+a\s+U-turn\b/gi, 'Putar balik')
-    .replace(/\bKeep\s+right\b/gi, 'Tetap di lajur kanan')
-    .replace(/\bKeep\s+left\b/gi, 'Tetap di lajur kiri')
-    .replace(/^Continue\b/i, 'Lurus terus')
-    .replace(/Take the (\d+)[a-z]* exit/gi, 'Ambil jalan keluar ke-$1')
-    .replace(/At the roundabout/gi, 'Di bundaran')
-    .replace(/\band\s+continue\b/gi, 'dan lanjutkan')
-    .replace(/\bslight\s+right\b/gi, 'serong kanan')
-    .replace(/\bslight\s+left\b/gi, 'serong kiri')
-    .replace(/\bsharp\s+right\b/gi, 'belok kanan tajam')
-    .replace(/\bsharp\s+left\b/gi, 'belok kiri tajam')
-    .replace(/\bnorthwest\b/gi, 'barat laut')
-    .replace(/\bnortheast\b/gi, 'timur laut')
-    .replace(/\bsouthwest\b/gi, 'barat daya')
-    .replace(/\bsoutheast\b/gi, 'tenggara')
-    .replace(/\bnorth\b/gi, 'utara')
-    .replace(/\bsouth\b/gi, 'selatan')
-    .replace(/\beast\b/gi, 'timur')
-    .replace(/\bwest\b/gi, 'barat')
-    .replace(/\btowards\b/gi, 'menuju')
-    .replace(/\bonto\b/gi, 'ke')
-    .replace(/\binto\b/gi, 'ke')
-    .replace(/\balong\b/gi, 'sepanjang')
-    .replace(/\bvia\b/gi, 'melalui')
-    .replace(/\bcontinue\b/gi, 'lanjutkan')
-    .replace(/\buturn\b/gi, 'putar balik')
-    .replace(/\bstraight\b/gi, 'lurus')
-    .replace(/\bright\b/gi, 'kanan')
-    .replace(/\bleft\b/gi, 'kiri')
-    .replace(/\bexit\b/gi, 'keluar')
-    .replace(/\band\b/gi, 'dan')
-    .replace(/\bon\b/gi, 'di')
-    .replace(/\bto\b/gi, 'ke')
-    .replace(/\bat\b/gi, 'di');
-}
 
 export function getUserPosition({ timeout = 10000 } = {}) {
   if (cachedPosition) return Promise.resolve(cachedPosition);
@@ -157,6 +100,7 @@ export default function LeafletMap({
   showPopup = true,
   routeTarget = null,
   routeMode = 'driving',
+  focusedStep = null,
   onRouteInfo = null,
   onRouteError = null,
   onLocate = null,
@@ -166,6 +110,7 @@ export default function LeafletMap({
   const layerRef = useRef(null);
   const markerMapRef = useRef(new Map());
   const routingRef = useRef(null);
+  const stepMarkerRef = useRef(null);
   const callbacksRef = useRef({ onSelect, onRouteInfo, onRouteError, onLocate });
   callbacksRef.current = { onSelect, onRouteInfo, onRouteError, onLocate };
 
@@ -458,23 +403,38 @@ export default function LeafletMap({
           const summary = route?.summary;
           const formatter = control.getFormatter ? control.getFormatter() : (L.Routing?.Formatter ? new L.Routing.Formatter({ language: 'id' }) : null);
           const rawInstructions = route?.instructions || [];
-          const instructions = rawInstructions.map((step) => {
-            let txt = '';
+          const coords = route?.coordinates || [];
+          const instructions = rawInstructions.map((step, idx) => {
+            let rawText = '';
             if (formatter?.formatInstruction) {
               try {
-                txt = formatter.formatInstruction(step);
+                rawText = formatter.formatInstruction(step);
               } catch {
-                txt = step.text || step.road || '';
+                rawText = step.text || step.road || '';
               }
             } else {
-              txt = step.text || step.road || '';
+              rawText = step.text || step.road || '';
             }
+            const coordIdx = Number.isInteger(step.index) ? step.index : null;
+            const rawCoord =
+              coordIdx != null && coords[coordIdx]
+                ? coords[coordIdx]
+                : step.latLng ||
+                  (idx === 0
+                    ? { lat: position[0], lng: position[1] }
+                    : idx === rawInstructions.length - 1
+                      ? { lat: routeTarget.lat, lng: routeTarget.lon }
+                      : null);
+            const lat = rawCoord ? (rawCoord.lat ?? rawCoord[0] ?? null) : null;
+            const lon = rawCoord ? (rawCoord.lng ?? rawCoord.lon ?? rawCoord[1] ?? null) : null;
             return {
-              text: translateInstruction(txt),
-              distance: step.distance,
-              time: step.time,
-              type: step.type,
-              modifier: step.modifier,
+              ...formatNavigationStep({
+                ...step,
+                text: rawText,
+              }),
+              stepNumber: idx + 1,
+              lat,
+              lon,
             };
           });
           if (summary) {
@@ -508,8 +468,69 @@ export default function LeafletMap({
 
     return () => {
       cancelled = true;
+      if (stepMarkerRef.current && mapRef.current) {
+        try {
+          mapRef.current.removeLayer(stepMarkerRef.current);
+        } catch {
+          /* noop */
+        }
+        stepMarkerRef.current = null;
+      }
     };
   }, [routeTarget, routeMode]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const L = window.L;
+    if (!map || !L) return;
+
+    if (stepMarkerRef.current) {
+      map.removeLayer(stepMarkerRef.current);
+      stepMarkerRef.current = null;
+    }
+
+    if (!focusedStep || focusedStep.lat == null || focusedStep.lon == null) return;
+
+    const latLng = [focusedStep.lat, focusedStep.lon];
+    const targetZoom = Math.max(map.getZoom(), 16);
+    map.flyTo(latLng, targetZoom, { duration: 0.55 });
+
+    const stepNumber = focusedStep.stepNumber != null ? String(focusedStep.stepNumber) : '';
+    const pinIcon = L.divIcon({
+      className: 'carisehat-step-pin-wrapper',
+      html: `<div class="carisehat-step-pin"><span class="carisehat-step-pin-pulse"></span><span class="carisehat-step-pin-dot">${stepNumber}</span></div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+    });
+
+    const popupWrap = document.createElement('div');
+    popupWrap.style.cssText = 'font-family:inherit;min-width:160px;max-width:240px;';
+
+    const badge = document.createElement('div');
+    badge.style.cssText =
+      'font-size:11px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:2px;';
+    badge.textContent = stepNumber ? `Langkah ${stepNumber}` : 'Titik Belokan';
+    popupWrap.appendChild(badge);
+
+    const title = document.createElement('div');
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#0f172a;line-height:1.35;';
+    title.textContent = focusedStep.text || 'Titik Navigasi';
+    popupWrap.appendChild(title);
+
+    if (focusedStep.distance > 0) {
+      const dist = document.createElement('div');
+      dist.style.cssText = 'font-size:11px;color:#64748b;margin-top:3px;';
+      dist.textContent =
+        focusedStep.distance >= 1000
+          ? `Jarak segmen: ${(focusedStep.distance / 1000).toFixed(1)} km`
+          : `Jarak segmen: ${Math.round(focusedStep.distance)} m`;
+      popupWrap.appendChild(dist);
+    }
+
+    const marker = L.marker(latLng, { icon: pinIcon, zIndexOffset: 1000 }).addTo(map);
+    marker.bindPopup(popupWrap, { closeButton: true, autoPan: false, offset: [0, -10] }).openPopup();
+    stepMarkerRef.current = marker;
+  }, [focusedStep]);
 
   return (
     <div
