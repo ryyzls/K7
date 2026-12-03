@@ -4,7 +4,6 @@ import {
   getPatientDashboard,
   getPatientMe,
   loginPatient,
-  loginWithGoogle,
   logoutPatient,
   registerPatient,
   removeFavoriteRs,
@@ -136,18 +135,6 @@ export function AppProvider({ children }) {
     [toast],
   );
 
-  const loginGoogle = useCallback(
-    async (credential) => {
-      const res = await loginWithGoogle(credential);
-      setToken(res.access_token);
-      setUser(res.user);
-      setLoginOpen(false);
-      toast(`Selamat datang, ${res.user.nama_lengkap}!`, 'success');
-      return res;
-    },
-    [toast],
-  );
-
   const registerAndLogin = useCallback(
     async (payload) => {
       await registerPatient(payload);
@@ -235,7 +222,6 @@ export function AppProvider({ children }) {
       token,
       isAuthenticated: Boolean(user && token),
       login,
-      loginGoogle,
       registerAndLogin,
       logout,
       handleSessionExpired,
@@ -259,7 +245,6 @@ export function AppProvider({ children }) {
       user,
       token,
       login,
-      loginGoogle,
       registerAndLogin,
       logout,
       handleSessionExpired,

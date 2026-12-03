@@ -3,19 +3,16 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
-import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select, text
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.config import settings
 from app.database.connection import get_db
 from app.database.orm_models import User, UserSession, get_dashboard_user_orm
 from app.services.availability_service import hospital_name
@@ -23,7 +20,6 @@ from app.services.availability_service import hospital_name
 router = APIRouter(prefix="/api", tags=["Auth & Dashboard Pasien"])
 
 SESSION_TTL_HOURS = 24 * 7
-_GOOGLE_ISSUERS = ("accounts.google.com", "https://accounts.google.com")
 
 
 def _hash_password(password: str) -> str:
@@ -55,25 +51,8 @@ def _serialize_user(user: User) -> dict:
         "nama_lengkap": user.nama_lengkap,
         "no_telp": user.no_telp,
         "role": user.role,
-        "auth_provider": user.auth_provider,
-        "avatar_url": user.avatar_url,
         "aktif": user.aktif,
     }
-
-
-def _generate_unique_username(db: Session, email: str) -> str:
-    local_part = email.split("@", 1)[0]
-    base = re.sub(r"[^A-Za-z0-9_.-]", "_", local_part).strip("._-")
-    if len(base) < 3:
-        base = f"user_{base}" if base else "pasien"
-    base = base[:40]
-    candidate = base
-    for _ in range(10):
-        exists = db.scalar(select(User.id).where(func.lower(User.username) == candidate.lower()))
-        if exists is None:
-            return candidate
-        candidate = f"{base[:42]}_{secrets.token_hex(3)}"
-    return f"user_{secrets.token_hex(6)}"
 
 
 def get_optional_user(
@@ -130,143 +109,9 @@ class LoginIn(BaseModel):
     password: str = Field(..., min_length=1, max_length=128)
 
 
-class GoogleAuthIn(BaseModel):
-    credential: str = Field(..., min_length=20)
-
-
 @router.get("/auth/me")
 def get_current_pasien(current_user: User = Depends(require_user)):
     return _serialize_user(current_user)
-
-
-@router.get("/auth/google/config")
-def get_google_auth_config():
-    cid = (settings.google_client_id or "").strip()
-    return {"enabled": bool(cid), "client_id": cid}
-
-
-@router.post("/auth/google")
-def login_or_register_google(payload: GoogleAuthIn, db: Session = Depends(get_db)):
-    cid = (settings.google_client_id or "").strip()
-    if not cid:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Login Google belum diaktifkan. Set GOOGLE_CLIENT_ID pada file .env server.",
-        )
-
-    try:
-        resp = httpx.get(
-            "https://oauth2.googleapis.com/tokeninfo",
-            params={"id_token": payload.credential},
-            timeout=10.0,
-        )
-    except httpx.HTTPError:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Gagal menghubungi server verifikasi Google. Coba beberapa saat lagi.",
-        )
-
-    if resp.status_code != 200:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token Google tidak valid atau sudah kedaluwarsa.",
-        )
-
-    data = resp.json()
-    if data.get("aud") != cid:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token Google tidak sesuai dengan konfigurasi aplikasi ini.",
-        )
-    if data.get("iss") not in _GOOGLE_ISSUERS:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Penerbit token Google tidak valid.",
-        )
-    if str(data.get("email_verified", "")).lower() != "true":
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Email akun Google Anda belum terverifikasi.",
-        )
-    try:
-        exp_ts = int(data.get("exp", 0))
-    except (TypeError, ValueError):
-        exp_ts = 0
-    if exp_ts <= int(datetime.now(timezone.utc).timestamp()):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Sesi token Google sudah kedaluwarsa. Silakan coba lagi.",
-        )
-
-    email = (data.get("email") or "").strip().lower()
-    sub = (data.get("sub") or "").strip()
-    name = (data.get("name") or "").strip()
-    picture = (data.get("picture") or "").strip() or None
-
-    if not email or not sub:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Informasi profil Google tidak lengkap.",
-        )
-
-    user = db.scalar(
-        select(User).where((User.google_sub == sub) | (func.lower(User.email) == email))
-    )
-
-    if user is not None:
-        if not user.aktif:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Akun Anda sedang dinonaktifkan oleh admin.",
-            )
-        changed = False
-        if not user.google_sub:
-            user.google_sub = sub
-            changed = True
-        if picture and not user.avatar_url:
-            user.avatar_url = picture
-            changed = True
-        if changed:
-            db.add(user)
-    else:
-        username = _generate_unique_username(db, email)
-        user = User(
-            username=username,
-            email=email,
-            password_hash=_hash_password(secrets.token_urlsafe(32)),
-            nama_lengkap=(name or username)[:100],
-            no_telp=None,
-            role="pasien",
-            auth_provider="google",
-            google_sub=sub,
-            avatar_url=picture,
-            aktif=True,
-        )
-        db.add(user)
-        try:
-            db.flush()
-        except IntegrityError:
-            db.rollback()
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail="Gagal mendaftarkan akun Google karena konflik data. Silakan coba lagi.",
-            )
-
-    raw_token = secrets.token_urlsafe(32)
-    session_row = UserSession(
-        token_hash=_hash_token(raw_token),
-        user_id=user.id,
-        expires_at=datetime.now(timezone.utc) + timedelta(hours=SESSION_TTL_HOURS),
-    )
-    db.add(session_row)
-    db.commit()
-    db.refresh(user)
-
-    return {
-        "access_token": raw_token,
-        "token_type": "bearer",
-        "user": _serialize_user(user),
-    }
 
 
 @router.post("/auth/register", status_code=status.HTTP_201_CREATED)

@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-Export seluruh konteks proyek CariSehat (K7) ke dalam satu file teks terstruktur
-(CariSehat_Full_Context.txt) agar mudah dibaca dan dipahami secara menyeluruh
-oleh AI agent lain (MSBD, Semantik/RDF, Backend FastAPI, Frontend React/Vite,
-Panel Admin, Infrastruktur Docker, Scripts, Tests, dan Dokumentasi Inti).
+Export konteks proyek CariSehat (K7) berfokus pada Manajemen Sistem Basis Data (MSBD)
+serta jembatan Web Semantik Polyglot ke dalam satu file teks terstruktur
+(`CariSehat_MSBD_Full_Context.txt`).
 
 Pemakaian:
     python scripts/export_full_context.py
-    python scripts/export_full_context.py --output CariSehat_Full_Context.txt
+    python scripts/export_full_context.py --output CariSehat_MSBD_Full_Context.txt
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "CariSehat_Full_Context.txt"
+DEFAULT_OUTPUT = ROOT / "CariSehat_MSBD_Full_Context.txt"
 
 SKIP_DIRS = {
     ".git",
@@ -45,7 +46,8 @@ SKIP_FILENAMES = {
     "skills-lock.json",
     "index.legacy.html",
     "routeTree.gen.ts",
-    "CariSehat_Full_Context.txt",
+    "sidebar-sponsors.tsx",
+    "coming-soon.tsx",
 }
 
 SKIP_EXTS = {
@@ -55,23 +57,84 @@ SKIP_EXTS = {
     ".db", ".sqlite", ".sqlite3", ".dump",
 }
 
-# File data RDF berukuran besar ditampilkan sebagai sampel agar struktur triple/URI/predikat
-# terbaca jelas tanpa membuang puluhan ribu token pada entri RS yang repetitif.
+# Sampel baris untuk file RDF berukuran besar
 SAMPLE_LINE_LIMITS: dict[str, int] = {
-    "semantic/rdf/hospitals-sumut.ttl": 110,
-    "semantic/rdf/hospital-websites.ttl": 50,
-    "Kelompok7_CariSehat_KomB_Revisi.rdf": 120,
+    "semantic/rdf/hospitals-sumut.ttl": 80,
 }
 
-# Daftar file dokumentasi inti di folder docs/
-CORE_DOCS = [
-    "docs/PHASE1D_ROLLOUT_PLAN.md",
-    "docs/CODEX_ASTRA_PHASE1E_HANDOFF.md",
-    "docs/CARISEHAT_SEMANTIC_FINAL_FREEZE.md",
-    "docs/SPARQL_SECURITY_FINAL_REPORT.md",
-    "docs/SIRS_FINALIZATION_REPORT.md",
-    "docs/CARISEHAT_2_FEATURES_REPORT.md",
+# Daftar router & service Backend yang terkait MSBD & jembatan Polyglot (rs_id <-> Fuseki)
+MSBD_BACKEND_ROUTERS = [
+    "backend/app/routers/admin.py",
+    "backend/app/routers/api.py",
+    "backend/app/routers/auth_pasien.py",
+    "backend/app/routers/booking.py",
+    "backend/app/routers/konsultasi.py",
+    "backend/app/routers/poliklinik_ulasan.py",
+    "backend/app/routers/semantic.py",
 ]
+
+MSBD_BACKEND_SERVICES = [
+    "backend/app/services/admin_auth.py",
+    "backend/app/services/availability_service.py",
+    "backend/app/services/alternatives_service.py",
+    "backend/app/services/hospital_repo.py",
+    "backend/app/services/sparql_service.py",
+    "backend/app/services/sparql_guard.py",
+    "backend/app/services/rdf_loader.py",
+]
+
+# Daftar file Frontend Portal Pasien yang berinteraksi dengan API PostgreSQL/MSBD & direktori RS
+MSBD_FRONTEND_FILES = [
+    "frontend/package.json",
+    "frontend/vite.config.js",
+    "frontend/index.html",
+    "frontend/src/api.js",
+    "frontend/src/App.jsx",
+    "frontend/src/context/AppContext.jsx",
+    "frontend/src/constants.js",
+    "frontend/src/components/BookingForm.jsx",
+    "frontend/src/components/ETicketModal.jsx",
+    "frontend/src/components/LoginModal.jsx",
+    "frontend/src/components/PoliklinikSection.jsx",
+    "frontend/src/components/UlasanSection.jsx",
+    "frontend/src/components/SearchFilterPanel.jsx",
+    "frontend/src/components/SiteHeader.jsx",
+    "frontend/src/components/HospitalCard.jsx",
+    "frontend/src/pages/DashboardPage.jsx",
+    "frontend/src/pages/DetailPage.jsx",
+    "frontend/src/pages/RankingPage.jsx",
+    "frontend/src/pages/SearchPage.jsx",
+    "frontend/src/pages/HomePage.jsx",
+]
+
+# Daftar skrip backup/restore, pengujian & dokumentasi inti MSBD
+MSBD_OPS_AND_TESTS = [
+    "scripts/backup_db.sh",
+    "scripts/backup_db.ps1",
+    "scripts/restore_db.sh",
+    "scripts/scrape_dan_seed_kemenkes.py",
+    "backend/tests/test_msbd_poliklinik_pasien.py",
+    "backend/tests/test_sparql_guard.py",
+    "tests/phase1e_postgres.py",
+    "tests/phase1f-booking.cjs",
+    "tests/test_backend.py",
+    "docs/CODEX_ASTRA_PHASE1E_HANDOFF.md",
+    "docs/PHASE1D_ROLLOUT_PLAN.md",
+    "docs/SPARQL_SECURITY_FINAL_REPORT.md",
+]
+
+
+def _is_forbidden_file(rel_path: str) -> bool:
+    name = Path(rel_path).name
+    if name in SKIP_FILENAMES:
+        return True
+    if name.startswith(".env") and name != ".env.example":
+        return True
+    if re.fullmatch(r"CariSehat_.*Context.*\.txt", name, re.IGNORECASE):
+        return True
+    if Path(rel_path).suffix.lower() in SKIP_EXTS:
+        return True
+    return False
 
 
 def _run_git(args: list[str]) -> str:
@@ -84,7 +147,13 @@ def _run_git(args: list[str]) -> str:
         return "-"
 
 
-def _collect_dir(rel_dir: str, *, recursive: bool = True, exclude_subdirs: set[str] | None = None, allowed_exts: set[str] | None = None) -> list[str]:
+def _collect_dir(
+    rel_dir: str,
+    *,
+    recursive: bool = True,
+    exclude_subdirs: set[str] | None = None,
+    allowed_exts: set[str] | None = None,
+) -> list[str]:
     base = ROOT / rel_dir
     if not base.is_dir():
         return []
@@ -94,155 +163,143 @@ def _collect_dir(rel_dir: str, *, recursive: bool = True, exclude_subdirs: set[s
         for root, dirs, files in os.walk(base):
             dirs[:] = sorted(d for d in dirs if d not in ex)
             for fname in sorted(files):
-                if fname in SKIP_FILENAMES:
+                p = Path(root) / fname
+                rel = p.relative_to(ROOT).as_posix()
+                if _is_forbidden_file(rel):
                     continue
-                ext = Path(fname).suffix.lower()
-                if ext in SKIP_EXTS:
-                    continue
+                ext = p.suffix.lower()
                 if allowed_exts is not None and ext not in allowed_exts:
                     continue
-                p = Path(root) / fname
-                found.append(p.relative_to(ROOT).as_posix())
+                if fname.endswith((".test.ts", ".test.tsx")):
+                    continue
+                found.append(rel)
     else:
         for item in sorted(base.iterdir()):
             if not item.is_file():
                 continue
-            if item.name in SKIP_FILENAMES:
+            rel = item.relative_to(ROOT).as_posix()
+            if _is_forbidden_file(rel):
                 continue
             ext = item.suffix.lower()
-            if ext in SKIP_EXTS:
-                continue
             if allowed_exts is not None and ext not in allowed_exts:
                 continue
-            found.append(item.relative_to(ROOT).as_posix())
+            if item.name.endswith((".test.ts", ".test.tsx")):
+                continue
+            found.append(rel)
     return found
 
 
+def _existing(paths: list[str]) -> list[str]:
+    return [p for p in paths if not _is_forbidden_file(p) and (ROOT / p).is_file()]
+
+
 def gather_ordered_files() -> list[tuple[str, list[str]]]:
-    """Mengelompokkan seluruh file penting proyek secara logis per lapisan arsitektur."""
+    """Mengelompokkan seluruh file MSBD & jembatan Polyglot ke dalam BAGIAN 1..7."""
     groups: list[tuple[str, list[str]]] = []
 
-    # 1. Konfigurasi Root & Infrastruktur Docker
-    root_files = [
-        p for p in [
-            "README.md",
-            "docker-compose.yml",
-            ".env.example",
-            "fuseki/Dockerfile",
-            "backend/Dockerfile",
-            "backend/requirements.txt",
-        ]
-        if (ROOT / p).is_file()
-    ]
-    groups.append(("1. INFRASTRUKTUR, DOCKER & KONFIGURASI ROOT", root_files))
+    # BAGIAN 1 — Infrastruktur, Docker & Konfigurasi Root
+    b1 = _existing([
+        "README.md",
+        "docker-compose.yml",
+        ".env.example",
+        "backend/Dockerfile",
+        "backend/requirements.txt",
+        "fuseki/Dockerfile",
+    ])
+    groups.append(("1 — INFRASTRUKTUR, DOCKER & KONFIGURASI ROOT", b1))
 
-    # 2. Manajemen Sistem Basis Data (SQL Schema & Migrasi 001..005)
-    db_files = []
+    # BAGIAN 2 — Skema & Seluruh Migrasi SQL PostgreSQL (Deteksi Dinamis)
+    b2: list[str] = []
     if (ROOT / "database/schema.sql").is_file():
-        db_files.append("database/schema.sql")
-    db_files.extend(_collect_dir("database/migrations", recursive=False, allowed_exts={".sql"}))
-    groups.append(("2. MANAJEMEN SISTEM BASIS DATA (SCHEMA & MIGRASI SQL)", db_files))
+        b2.append("database/schema.sql")
+    b2.extend(_collect_dir("database/migrations", recursive=False, allowed_exts={".sql"}))
+    groups.append(("2 — SKEMA & SELURUH MIGRASI SQL POSTGRESQL", b2))
 
-    # 3. Semantik & Ontologi (RDF / Turtle / OWL)
-    sem_files = [
-        p for p in [
-            "semantic/rdf/ontologi.ttl",
-            "semantic/rdf/hospitals-sumut.ttl",
-            "semantic/rdf/hospital-websites.ttl",
-            "Kelompok7_CariSehat_KomB_Revisi.rdf",
-        ]
-        if (ROOT / p).is_file()
-    ]
-    groups.append(("3. WEB SEMANTIK, ONTOLOGI & SAMPEL DATASET RDF", sem_files))
-
-    # 4. Backend FastAPI (Database Layer, Config, Services, Routers, Panel Admin)
-    be_core = [p for p in ["backend/app/config.py", "backend/app/main.py"] if (ROOT / p).is_file()]
-    be_db = _collect_dir("backend/app/database", recursive=True, allowed_exts={".py"})
-    be_services = _collect_dir("backend/app/services", recursive=True, allowed_exts={".py"})
-    be_routers = _collect_dir("backend/app/routers", recursive=True, allowed_exts={".py"})
-    be_templates = _collect_dir("backend/app/templates", recursive=True, allowed_exts={".html", ".css", ".js"})
+    # BAGIAN 3 — Backend Inti MSBD
+    b3_core = _existing(["backend/app/config.py", "backend/app/main.py"])
+    b3_db = _collect_dir("backend/app/database", recursive=True, allowed_exts={".py"})
+    b3_routers = _existing(MSBD_BACKEND_ROUTERS)
+    b3_services = _existing(MSBD_BACKEND_SERVICES)
     groups.append((
-        "4. BACKEND FASTAPI (CONFIG, ORM, SERVICES, ROUTERS & PANEL ADMIN)",
-        be_core + be_db + be_services + be_routers + be_templates,
+        "3 — BACKEND INTI MSBD (CONFIG, DATABASE/ORM/SEEDER, ROUTERS & SERVICES POLYGLOT)",
+        b3_core + b3_db + b3_routers + b3_services,
     ))
 
-    # 5. Frontend Portal Pasien (React/Vite)
-    fe_cfg = [
-        p for p in [
-            "frontend/package.json",
-            "frontend/vite.config.js",
-            "frontend/tailwind.config.js",
-            "frontend/postcss.config.js",
-            "frontend/index.html",
-        ]
-        if (ROOT / p).is_file()
-    ]
-    fe_src = _collect_dir(
-        "frontend/src",
-        recursive=True,
-        allowed_exts={".js", ".jsx", ".ts", ".tsx", ".css"},
-    )
-    groups.append(("5. FRONTEND PORTAL PASIEN (REACT / VITE / TAILWIND UI/UX)", fe_cfg + fe_src))
+    # BAGIAN 4 — Panel Operasional Admin (Hanya File Aktif Terkait MSBD)
+    b4: list[str] = []
+    if (ROOT / "backend/app/templates/admin.html").is_file():
+        b4.append("backend/app/templates/admin.html")
 
-    # 6. Panel Operasional Admin SPA (admin-ui: React + TypeScript + TanStack Router + Tailwind)
-    adm_cfg = [
-        p for p in [
+    if (ROOT / "admin-ui").is_dir():
+        b4.extend(_existing([
             "admin-ui/package.json",
             "admin-ui/vite.config.ts",
             "admin-ui/index.html",
-            "admin-ui/components.json",
             "admin-ui/src/main.tsx",
-        ]
-        if (ROOT / p).is_file()
-    ]
-    adm_core_dirs = [
-        "admin-ui/src/styles",
-        "admin-ui/src/config",
-        "admin-ui/src/lib",
-        "admin-ui/src/stores",
-        "admin-ui/src/context",
-        "admin-ui/src/hooks",
-        "admin-ui/src/routes",
-        "admin-ui/src/components/layout",
-    ]
-    adm_src: list[str] = []
-    for d in adm_core_dirs:
-        adm_src.extend(_collect_dir(d, recursive=True, allowed_exts={".ts", ".tsx", ".css"}))
+        ]))
+        b4.extend(_collect_dir("admin-ui/src/styles", recursive=True, allowed_exts={".css"}))
+        b4.extend(_existing([
+            "admin-ui/src/lib/admin-api.ts",
+            "admin-ui/src/lib/admin-helpers.ts",
+            "admin-ui/src/lib/handle-server-error.ts",
+            "admin-ui/src/stores/auth-store.ts",
+            "admin-ui/src/components/layout/data/sidebar-data.ts",
+            "admin-ui/src/components/server-pagination.tsx",
+            "admin-ui/src/components/hospital-select.tsx",
+        ]))
 
-    # Komponen kustom admin-ui (kecualikan 30 primitive shadcn ui/ & *.test.tsx)
-    for p in _collect_dir("admin-ui/src/components", recursive=False, allowed_exts={".ts", ".tsx"}):
-        if not p.endswith((".test.ts", ".test.tsx")):
-            adm_src.append(p)
+        # Fitur MSBD di admin-ui/src/features/
+        for feat_dir in [
+            "admin-ui/src/features/dashboard",
+            "admin-ui/src/features/booking",
+            "admin-ui/src/features/kuota",
+            "admin-ui/src/features/poliklinik",
+            "admin-ui/src/features/jadwal",
+            "admin-ui/src/features/reservasi",
+            "admin-ui/src/features/ulasan",
+            "admin-ui/src/features/users",
+            "admin-ui/src/features/audit",
+            "admin-ui/src/features/auth/sign-in",
+        ]:
+            b4.extend(_collect_dir(feat_dir, recursive=True, allowed_exts={".ts", ".tsx", ".css"}))
 
-    # Fitur operasional CariSehat di admin-ui/src/features (kecualikan demo bawaan template)
-    adm_features = [
-        "dashboard", "booking", "kuota", "jadwal", "reservasi",
-        "poliklinik", "ulasan", "users", "audit", "auth", "errors", "settings",
-    ]
-    for feat in adm_features:
-        for p in _collect_dir(f"admin-ui/src/features/{feat}", recursive=True, allowed_exts={".ts", ".tsx", ".css"}):
-            if not p.endswith((".test.ts", ".test.tsx")):
-                adm_src.append(p)
+        # Rute MSBD di admin-ui/src/routes/
+        b4.extend(_existing([
+            "admin-ui/src/routes/__root.tsx",
+            "admin-ui/src/routes/_authenticated/route.tsx",
+            "admin-ui/src/routes/_authenticated/index.tsx",
+            "admin-ui/src/routes/_authenticated/booking.tsx",
+            "admin-ui/src/routes/_authenticated/kuota.tsx",
+            "admin-ui/src/routes/_authenticated/poliklinik.tsx",
+            "admin-ui/src/routes/_authenticated/jadwal.tsx",
+            "admin-ui/src/routes/_authenticated/reservasi.tsx",
+            "admin-ui/src/routes/_authenticated/ulasan.tsx",
+            "admin-ui/src/routes/_authenticated/audit.tsx",
+        ]))
+        b4.extend(
+            _collect_dir(
+                "admin-ui/src/routes/_authenticated/users",
+                recursive=True,
+                allowed_exts={".ts", ".tsx"},
+            )
+        )
 
-    if adm_cfg or adm_src:
-        groups.append(("6. PANEL OPERASIONAL ADMIN SPA (admin-ui: REACT / TS / SHADCN)", adm_cfg + adm_src))
+    groups.append(("4 — PANEL OPERASIONAL ADMIN (HANYA FILE AKTIF TERKAIT MSBD)", b4))
 
-    # 7. Pengujian & Script Operasional (Backup/Restore, Integrasi, Race Condition)
-    ops_scripts = [
-        p for p in [
-            "scripts/backup_db.sh",
-            "scripts/backup_db.ps1",
-            "scripts/restore_db.sh",
-        ]
-        if (ROOT / p).is_file()
-    ]
-    be_tests = _collect_dir("backend/tests", recursive=True, allowed_exts={".py"})
-    root_tests = _collect_dir("tests", recursive=False, allowed_exts={".py", ".js", ".cjs"})
-    groups.append(("7. SCRIPT OPERASIONAL (BACKUP/RESTORE) & PENGUJIAN", ops_scripts + be_tests + root_tests))
+    # BAGIAN 5 — Frontend Portal Pasien Terkait MSBD
+    b5 = _existing(MSBD_FRONTEND_FILES)
+    groups.append(("5 — FRONTEND PORTAL PASIEN TERKAIT MSBD", b5))
 
-    # 8. Dokumentasi Teknis & Laporan Arsitektur Inti
-    doc_files = [p for p in CORE_DOCS if (ROOT / p).is_file()]
-    groups.append(("8. DOKUMENTASI TEKNIS & LAPORAN ARSITEKTUR", doc_files))
+    # BAGIAN 6 — Backup, Restore, Pengujian & Dokumentasi Inti MSBD
+    b6 = _existing(MSBD_OPS_AND_TESTS)
+    groups.append(("6 — BACKUP, RESTORE, PENGUJIAN & DOKUMENTASI INTI MSBD", b6))
+
+    # BAGIAN 7 — Jembatan Web Semantik & Ringkasan Dataset Seeder
+    b7 = _existing([
+        "semantic/rdf/ontologi.ttl",
+        "semantic/rdf/hospitals-sumut.ttl",
+    ])
+    groups.append(("7 — JEMBATAN WEB SEMANTIK & RINGKASAN DATASET SEEDER", b7))
 
     # Deduplikasi sambil menjaga urutan
     seen: set[str] = set()
@@ -258,6 +315,110 @@ def gather_ordered_files() -> list[tuple[str, list[str]]]:
     return cleaned
 
 
+def build_doctor_dataset_summary() -> str | None:
+    """Bangun ringkasan otomatis dataset dokter asli hasil scraping tanpa mencetak seluruh file."""
+    candidates = [
+        ROOT / "backend/app/data/final_info_rs/dokter_asli_website_206.json",
+        ROOT / "data/enrichment/final_info_rs/dokter_asli_website_206.json",
+    ]
+    found_path = next((p for p in candidates if p.is_file()), None)
+    if not found_path:
+        return None
+
+    rel = found_path.relative_to(ROOT).as_posix()
+    size_kb = found_path.stat().st_size / 1024.0
+    try:
+        payload = json.loads(found_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return f"Ringkasan dataset dokter ({rel}): gagal membaca JSON ({exc})."
+
+    if not isinstance(payload, list):
+        return f"Ringkasan dataset dokter ({rel}): format non-list ({size_kb:.1f} KB)."
+
+    total_rs = len(payload)
+    rs_with_docs = [x for x in payload if isinstance(x, dict) and x.get("dokter")]
+    total_docs = sum(len(x.get("dokter") or []) for x in rs_with_docs)
+
+    sample_obj = None
+    for entry in rs_with_docs:
+        docs = entry.get("dokter") or []
+        if docs:
+            sample_obj = {
+                "rs_id": entry.get("rs_id"),
+                "nama": entry.get("nama"),
+                "website_resmi": entry.get("website_resmi"),
+                "status_scrape": entry.get("status_scrape"),
+                "jumlah_dokter_rs_ini": len(docs),
+                "contoh_dokter_pertama": docs[0],
+            }
+            break
+
+    lines = [
+        f"\n{'=' * 80}",
+        f"RINGKASAN OTOMATIS DATASET DOKTER ASLI: {rel}  |  UKURAN ASLI: {size_kb:.1f} KB  |  MODE: RINGKASAN",
+        f"{'=' * 80}",
+        f"- Lokasi file          : {rel}",
+        f"- Total entri RS       : {total_rs} RS",
+        f"- RS punya dokter asli : {len(rs_with_docs)} RS",
+        f"- Total dokter asli    : {total_docs} dokter terverifikasi dari website resmi RS",
+        "- Catatan hybrid seed  : Unit poliklinik yang belum memiliki jadwal dokter asli otomatis diisi",
+        "                         oleh seeder cadangan deterministik (`backend/app/database/doctor_pool.py`).",
+    ]
+    if sample_obj is not None:
+        lines.append("- Contoh 1 objek ringkas:")
+        lines.append(json.dumps(sample_obj, indent=2, ensure_ascii=False))
+    return "\n".join(lines) + "\n"
+
+
+def detect_dynamic_architecture(all_files: list[str]) -> dict[str, str]:
+    """Deteksi fakta arsitektur secara dinamis dari file aktual di repositori."""
+    mig_files = sorted(
+        f for f in all_files if f.startswith("database/migrations/") and f.endswith(".up.sql")
+    )
+    mig_names = [Path(f).name.removesuffix(".up.sql") for f in mig_files]
+    mig_range = (
+        f"{mig_names[0][:3]}..{mig_names[-1][:3]} ({len(mig_names)} migrasi up/down)"
+        if mig_names
+        else "tidak terdeteksi"
+    )
+
+    # Cek keberadaan RLS / Google Auth secara dinamis dari isi file
+    has_rls = any(
+        "ROW LEVEL SECURITY" in (ROOT / f).read_text(encoding="utf-8", errors="ignore").upper()
+        for f in mig_files
+    )
+    auth_file = ROOT / "backend/app/routers/auth_pasien.py"
+    has_google_auth = (
+        auth_file.is_file()
+        and "/auth/google" in auth_file.read_text(encoding="utf-8", errors="ignore")
+    )
+    has_doctor_pool = (ROOT / "backend/app/database/doctor_pool.py").is_file()
+    has_admin_spa = (ROOT / "admin-ui/src/main.tsx").is_file()
+    routers_count = sum(1 for f in all_files if f.startswith("backend/app/routers/"))
+
+    return {
+        "mig_list": ", ".join(mig_names) if mig_names else "-",
+        "mig_range": mig_range,
+        "has_rls": "Ya (Row-Level Security aktif)" if has_rls else "Tidak",
+        "auth_mode": (
+            "Autentikasi lokal (username/email + PBKDF2-SHA256) + Google Auth"
+            if has_google_auth
+            else "Autentikasi lokal murni (username/email + PBKDF2-SHA256, sesi Bearer token)"
+        ),
+        "seeder_mode": (
+            "Hybrid Seeder (data asli Kemenkes/scraping prioritas utama + pool 720 nama dokter cadangan di doctor_pool.py)"
+            if has_doctor_pool
+            else "Seeder MSBD standar (seed_msbd.py)"
+        ),
+        "admin_ui_mode": (
+            "SPA React/TS/Tailwind (`admin-ui/dist`) pada `/admin` dengan fallback `backend/app/templates/admin.html`"
+            if has_admin_spa
+            else "Template tunggal `backend/app/templates/admin.html`"
+        ),
+        "routers_count": str(routers_count),
+    }
+
+
 def build_tree(rel_paths: list[str], root_label: str) -> str:
     tree: dict = {}
     for p in sorted(rel_paths):
@@ -269,7 +430,7 @@ def build_tree(rel_paths: list[str], root_label: str) -> str:
 
     lines = [f"{root_label}/"]
 
-    def _walk(node: dict, prefix: str = ""):
+    def _walk(node: dict, prefix: str = "") -> None:
         keys = sorted(node.keys(), key=lambda k: (node[k] is None, k.lower()))
         for idx, k in enumerate(keys):
             last = idx == len(keys) - 1
@@ -307,6 +468,8 @@ def read_file_content(rel_path: str) -> tuple[str, int, float, str]:
 def generate_export(output_path: Path) -> None:
     groups = gather_ordered_files()
     all_files = [f for _, flist in groups for f in flist]
+    arch = detect_dynamic_architecture(all_files)
+    doctor_summary = build_doctor_dataset_summary()
 
     rendered_sections: list[str] = []
     total_lines_orig = 0
@@ -331,6 +494,10 @@ def generate_export(output_path: Path) -> None:
             )
             rendered_sections.append(header + content + "\n")
 
+        # Tambahkan ringkasan otomatis dataset dokter pada akhir BAGIAN 7
+        if section_title.startswith("7 —") and doctor_summary:
+            rendered_sections.append(doctor_summary)
+
     body_text = "\n".join(rendered_sections)
 
     repo_url = _run_git(["remote", "get-url", "origin"])
@@ -343,72 +510,74 @@ def generate_export(output_path: Path) -> None:
 
     prelim_header = (
         f"{'=' * 80}\n"
-        f"CARISEHAT (K7) — FULL PROJECT CONTEXT EXPORT UNTUK AI AGENT\n"
+        f"CARISEHAT (K7) — MSBD FULL CONTEXT EXPORT UNTUK AI AGENT & PRESENTASI\n"
         f"{'=' * 80}\n"
         f"Waktu Export    : {generated_at}\n"
-        f"Cakupan         : Arsitektur Lengkap Polyglot CariSehat (PostgreSQL 17 MSBD,\n"
-        f"                  Migrasi 001-005, Apache Jena Fuseki / RDF / Ontologi, FastAPI\n"
-        f"                  Backend, Panel Operasional Admin SPA admin-ui/ + fallback\n"
-        f"                  admin.html, Frontend React/Vite/Tailwind Portal Pasien,\n"
-        f"                  Google Auth, Script Backup/Restore, Pengujian, dan Dok Inti).\n"
-        f"Dikecualikan    : .env (kredensial), node_modules/, frontend/dist/, admin-ui/dist/,\n"
-        f"                  admin-ui/src/components/ui/ (shadcn primitives) & demo bawaan\n"
-        f"                  template (apps/chats/tasks), data/ & backend/app/data/ (dump\n"
-        f"                  CSV/JSON massal), semantic/backups/, services-reviewed.ttl,\n"
-        f"                  .git/, dan media/biner.\n"
-        f"Jumlah File     : {len(all_files)} file ({full_count} UTUH, {sample_count} SAMPEL RDF)\n"
+        f"Migrasi SQL     : {arch['mig_range']} [{arch['mig_list']}]\n"
+        f"Cakupan         : Arsitektur MSBD PostgreSQL 17 (Skema, seluruh migrasi SQL dinamis,\n"
+        f"                  ORM/seeder/router/service inti, Panel Admin MSBD, Portal Pasien MSBD,\n"
+        f"                  script backup/restore, pengujian MSBD/keamanan, dokumentasi inti,\n"
+        f"                  serta jembatan Web Semantik Polyglot rs_id <-> Fuseki).\n"
+        f"Dikecualikan    : .env & rahasia, .git/, node_modules/, frontend/dist/, admin-ui/dist/,\n"
+        f"                  media/biner, dump massal data/ & backend/app/data/, semantic/backups/,\n"
+        f"                  boilerplate template admin-ui (components/ui, demo apps/chats/tasks,\n"
+        f"                  settings/errors/forgot-password/otp/sign-up), modul semantik murni\n"
+        f"                  (chatbot, dbpedia, fuzzy_search, sirs, enrichment), serta file *Context*.txt.\n"
+        f"Jumlah File     : {len(all_files)} file ({full_count} UTUH, {sample_count} SAMPEL)\n"
         f"Total Baris Asli: {total_lines_orig:,} baris\n"
     )
 
     meta_block = (
-        f"\n--- METADATA REPOSITORI & ARSITEKTUR ---\n"
+        f"\n--- METADATA REPOSITORI & ARSITEKTUR TERKINI ---\n"
         f"1. Repositori Git:\n"
         f"   - Repository URL : {repo_url}\n"
         f"   - Active Branch  : {branch}\n"
         f"   - Commit Hash    : {commit_hash}\n"
         f"     (Message: \"{commit_msg}\")\n"
         f"   - Branch main    : {main_hash}\n\n"
-        f"2. Ringkasan Stack & Prinsip Arsitektur:\n"
-        f"   - Polyglot Persistence : Data deskriptif 206 RS Sumut (nama, kelas, layanan,\n"
-        f"                            koordinat, BPJS) bersumber dari Apache Jena Fuseki (RDF)\n"
-        f"                            dengan rs_id (rs-001..rs-206) sebagai kunci federasi.\n"
-        f"   - Relational MSBD      : PostgreSQL 17 + SQLAlchemy 2.0 + migrasi SQL idempotent\n"
-        f"                            001..005 (booking kamar, kuota, poliklinik 3NF, jadwal,\n"
-        f"                            reservasi & antrean atomik, akun pasien + Google Auth,\n"
-        f"                            favorit, ulasan, RBAC admin, audit_log + 1-click rollback).\n"
-        f"   - Backend & Panel Admin: FastAPI (port 8000) menyajikan API publik/pasien/admin,\n"
-        f"                            endpoint semantik, SPA Panel Operasional admin-ui/dist\n"
-        f"                            (Clinical Command Center berbasis React/TS/TanStack Router)\n"
-        f"                            pada /admin (dengan fallback admin.html), serta SPA Portal\n"
-        f"                            Pasien (frontend/dist) pada /.\n"
-        f"   - Frontend Portal      : React + Vite + Tailwind CSS (tema hijau medis --toba #0F766E),\n"
-        f"                            Leaflet peta & rute, Radar Darurat IGD, Cek E-Ticket QR,\n"
-        f"                            Perbandingan RS, Peringkat RS, Dashboard Pasien & Google Sign-In.\n\n"
-        f"--- STRUKTUR FILE YANG DISERTAKAN ({len(all_files)} FILE) ---\n"
+        f"2. Ringkasan Arsitektur Terdeteksi Otomatis:\n"
+        f"   - Polyglot Persistence : Data deskriptif 206 RS Sumut di Apache Jena Fuseki (RDF)\n"
+        f"                            terhubung ke PostgreSQL 17 via kunci federasi rs_id (rs-001..rs-206).\n"
+        f"   - Relational MSBD      : PostgreSQL 17 + SQLAlchemy 2.0 + migrasi SQL {arch['mig_range']}.\n"
+        f"                            Row-Level Security (RLS): {arch['has_rls']}.\n"
+        f"                            Router MSBD disertakan: {arch['routers_count']} modul.\n"
+        f"   - Autentikasi Pasien   : {arch['auth_mode']}.\n"
+        f"   - Seeder Jadwal Dokter : {arch['seeder_mode']}.\n"
+        f"   - Panel Operasional    : {arch['admin_ui_mode']}.\n\n"
+        f"--- POHON STRUKTUR FOLDER ({len(all_files)} FILE) ---\n"
         f"{tree_str}\n\n"
-        f"--- ISI LENGKAP KODE, SKEMA SQL, SEMANTIK, UI/UX & DOKUMENTASI ---\n"
+        f"--- ISI LENGKAP KODE, SKEMA SQL, JEMBATAN SEMANTIK & DOKUMENTASI MSBD ---\n"
     )
 
     full_text_prelim = prelim_header + meta_block + body_text
     est_tokens = len(full_text_prelim) // 4
-    final_header = prelim_header + f"Estimasi Token  : ~{est_tokens:,} token (~{len(full_text_prelim)/1024:.1f} KB)\n"
+    size_kb_est = len(full_text_prelim.encode("utf-8")) / 1024.0
+    final_header = (
+        prelim_header
+        + f"Ukuran Output   : ~{size_kb_est:.1f} KB\n"
+        + f"Estimasi Token  : ~{est_tokens:,} token\n"
+    )
     final_text = final_header + meta_block + body_text
 
     output_path.write_text(final_text, encoding="utf-8")
+    actual_kb = output_path.stat().st_size / 1024.0
     print(f"BERHASIL: {output_path}")
     print(f"Jumlah file   : {len(all_files)} ({full_count} UTUH, {sample_count} SAMPEL)")
     print(f"Total baris   : {total_lines_orig:,}")
-    print(f"Ukuran output : {output_path.stat().st_size / 1024:.1f} KB")
-    print(f"Estimasi token: ~{est_tokens:,} token")
+    print(f"Ukuran output : {actual_kb:.1f} KB")
+    print(f"Estimasi token: ~{len(final_text) // 4:,} token")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export konteks lengkap proyek CariSehat (K7).")
+    parser = argparse.ArgumentParser(
+        description="Export konteks lengkap MSBD proyek CariSehat (K7)."
+    )
     parser.add_argument(
-        "-o", "--output",
+        "-o",
+        "--output",
         type=Path,
         default=DEFAULT_OUTPUT,
-        help="Path file output .txt (default: CariSehat_Full_Context.txt di root proyek)",
+        help="Path file output .txt (default: CariSehat_MSBD_Full_Context.txt di root proyek)",
     )
     args = parser.parse_args()
     generate_export(args.output)

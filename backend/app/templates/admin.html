@@ -2115,7 +2115,7 @@ const VIEWS = {
           </div>
           ${tableCard([
             { h: 'Nama & Username', f: r => `<div class="user-cell">${avatarHtml(r.avatar_url, r.nama_lengkap)}<div><span class="fw-med">${esc(r.nama_lengkap)}</span><br><span class="mute small mono">@${esc(r.username)}</span></div></div>` },
-            { h: 'Email & Metode Masuk', f: r => `<span>${esc(r.email)}</span><br><span class="badge ${r.auth_provider === 'google' ? 'b-google' : 'b-local'}" style="margin-top:4px">${r.auth_provider === 'google' ? 'Google' : 'Manual'}</span>` },
+            { h: 'Email', f: r => `<span>${esc(r.email)}</span>` },
             { h: 'No. Telepon', f: r => `<span class="mono small">${esc(r.no_telp || '-')}</span>` },
             { h: 'Peran', f: r => `<span class="badge ${r.role && r.role !== 'pasien' ? 'b-role-staff' : 'b-role-pasien'}">${esc(r.role || 'pasien')}</span>` },
             { h: 'Status', f: r => `<span class="badge ${r.aktif ? 'b-ok' : 'b-off'}"><span class="dot"></span>${r.aktif ? 'aktif' : 'nonaktif'}</span>` },
@@ -2221,7 +2221,7 @@ const VIEWS = {
           const bannerHtml = `<div class="patient-banner">
             ${avatarHtml(r.avatar_url, r.nama_lengkap)}
             <div class="patient-meta">
-              <b>${esc(r.nama_lengkap)}</b> <span class="badge ${r.auth_provider === 'google' ? 'b-google' : 'b-local'}">${r.auth_provider === 'google' ? 'Google' : 'Manual'}</span><br>
+              <b>${esc(r.nama_lengkap)}</b><br>
               <span class="mono">ID #${r.id}</span> &middot; Terdaftar: ${fmtDT(r.created_at)}<br>
               Aktivitas: <span class="mono">${r.total_booking_kamar ?? 0}</span> Booking Kamar &middot; <span class="mono">${r.total_reservasi_poli ?? 0}</span> Reservasi Poli
             </div>

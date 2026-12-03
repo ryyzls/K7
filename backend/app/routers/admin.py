@@ -84,7 +84,6 @@ _CONSTRAINT_MSG.update({
     "jadwal_konsultasi_poliklinik_id_fkey": "Poliklinik masih memiliki jadwal dokter aktif; nonaktifkan poli alih-alih menghapus",
     "users_username_key": "Username pasien sudah dipakai akun lain",
     "users_email_key": "Email pasien sudah dipakai akun lain",
-    "uq_users_google_sub": "Akun Google tersebut sudah terhubung ke pengguna lain",
 })
 _DUMMY_HASH: str | None = None
 
@@ -934,7 +933,7 @@ def delete_user(uid: int, user: dict = Depends(require_perm("user.manage")), db:
 
 # ─── Manajemen Akun Pasien Portal (users) ────────────────────────────────────
 
-@router.get("/patients", summary="Daftar akun pasien portal (registrasi manual & Google)")
+@router.get("/patients", summary="Daftar akun pasien portal")
 def list_patients(
     q: str = "",
     limit: int = Query(20, ge=1, le=200),
