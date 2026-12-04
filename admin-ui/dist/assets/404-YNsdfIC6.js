@@ -1,0 +1,1 @@
+import{_ as e}from"./index-B2305yra.js";var t=e;export{t as component};

@@ -239,7 +239,7 @@ export function Users() {
             role_kode: sRole,
             scoped_rs_id: sScopedRs.trim() === '' ? null : sScopedRs.trim(),
             aktif: sAktif === 'true',
-            ...(sPassword ? { password: sPassword } : {}),
+            ...(sPassword.trim() ? { password: sPassword.trim() } : {}),
           },
         })
         toast.success('Akun staf diperbarui')
@@ -293,7 +293,7 @@ export function Users() {
           no_telp: pTelp.trim() === '' ? null : pTelp.trim(),
           role: pRole,
           aktif: pAktif === 'true',
-          ...(pPassword ? { password: pPassword } : {}),
+          ...(pPassword.trim() ? { password: pPassword.trim() } : {}),
         },
       })
       toast.success('Akun pasien diperbarui')

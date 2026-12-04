@@ -44,7 +44,8 @@ import {
 import { ThemeSwitch } from '@/components/theme-switch'
 
 interface PoliklinikItem {
-  id: number
+  poliklinik_id?: number
+  id?: number
   rs_id: string
   nama_rs?: string
   kode_poli: string
@@ -56,6 +57,12 @@ interface PoliklinikItem {
   terisi_hari_ini?: number
   sisa_hari_ini?: number
   aktif: boolean
+}
+
+function getPoliId(item: PoliklinikItem | null | undefined): number | null {
+  const raw = item?.poliklinik_id ?? item?.id
+  const num = Number(raw)
+  return Number.isInteger(num) && num > 0 ? num : null
 }
 
 export function PoliklinikPage() {
@@ -133,7 +140,7 @@ export function PoliklinikPage() {
     setFNamaPoli(r.nama_poli)
     setFSpesialisasi(r.spesialisasi)
     setFLokasi(r.lokasi_ruangan || '')
-    setFJam(r.jam_operasional || 'Senin-Sabtu, 08:00-15:00 WIB')
+    setFJam(r.jam_operasional || '')
     setFKuota(String(r.kuota_harian ?? 30))
     setFAktif(r.aktif ? 'true' : 'false')
     setFormOpen(true)
@@ -145,6 +152,11 @@ export function PoliklinikPage() {
       toast.error('Pilih rumah sakit terlebih dahulu')
       return
     }
+    const kuotaNum = Number(fKuota)
+    if (!Number.isInteger(kuotaNum) || kuotaNum < 0 || kuotaNum > 1000) {
+      toast.error('Kuota harian harus berupa bilangan bulat 0 hingga 1000')
+      return
+    }
     setSaving(true)
     try {
       const payload = {
@@ -154,11 +166,16 @@ export function PoliklinikPage() {
         spesialisasi: fSpesialisasi.trim(),
         lokasi_ruangan: fLokasi.trim() === '' ? null : fLokasi.trim(),
         jam_operasional: fJam.trim() === '' ? null : fJam.trim(),
-        kuota_harian: Number(fKuota),
+        kuota_harian: kuotaNum,
         aktif: fAktif === 'true',
       }
       if (editing) {
-        await adminApi(`/poliklinik/${editing.id}`, {
+        const pid = getPoliId(editing)
+        if (pid === null) {
+          toast.error('ID unit poliklinik tidak valid')
+          return
+        }
+        await adminApi(`/poliklinik/${pid}`, {
           method: 'PUT',
           body: payload,
         })
@@ -273,7 +290,7 @@ export function PoliklinikPage() {
                   </TableRow>
                 ) : (
                   items.map((r) => (
-                    <TableRow key={r.id}>
+                    <TableRow key={getPoliId(r) ?? `${r.rs_id}-${r.kode_poli}`}>
                       <TableCell className='font-mono text-xs font-semibold'>
                         {r.kode_poli}
                       </TableCell>
@@ -479,8 +496,14 @@ export function PoliklinikPage() {
           destructive
           handleConfirm={async () => {
             if (!deleteTarget) return
+            const pid = getPoliId(deleteTarget)
+            if (pid === null) {
+              toast.error('ID unit poliklinik tidak valid')
+              setDeleteTarget(null)
+              return
+            }
             try {
-              await adminApi(`/poliklinik/${deleteTarget.id}`, {
+              await adminApi(`/poliklinik/${pid}`, {
                 method: 'DELETE',
               })
               toast.success('Unit poliklinik dihapus')

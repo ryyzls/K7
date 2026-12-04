@@ -1231,7 +1231,13 @@ def list_poliklinik_admin(
         text("SELECT COUNT(*) FROM v_okupansi_poliklinik WHERE (:rs = '' OR rs_id = :rs)"),
         {"rs": rs_id},
     ).scalar_one()
-    sql = "SELECT * FROM v_okupansi_poliklinik WHERE (:rs = '' OR rs_id = :rs) ORDER BY rs_id, nama_poli"
+    sql = (
+        "SELECT v.*, v.poliklinik_id AS id, p.jam_operasional "
+        "FROM v_okupansi_poliklinik v "
+        "JOIN poliklinik p ON p.id = v.poliklinik_id "
+        "WHERE (:rs = '' OR v.rs_id = :rs) "
+        "ORDER BY v.rs_id, v.nama_poli"
+    )
     params: dict = {"rs": rs_id}
     if limit is not None:
         sql += " LIMIT :limit OFFSET :offset"
